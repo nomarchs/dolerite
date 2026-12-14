@@ -1,1 +1,1 @@
-nomarchy-input-method configure --seed
+dolerite-input-method configure --seed

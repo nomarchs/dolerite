@@ -1,6 +1,0 @@
-#!/bin/bash
-# nomarchy:summary=Launch the clipboard manager
-# nomarchy:group=menu
-# nomarchy:examples=nomarchy menu clipboard
-
-nomarchy-shell shell toggle nomarchy.clipboard

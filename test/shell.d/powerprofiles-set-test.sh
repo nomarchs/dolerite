@@ -34,41 +34,41 @@ chmod +x "$tmp_dir/bin/busctl"
 
 export PATH="$tmp_dir/bin:$ROOT/bin:$PATH"
 export POWERPROFILES_LOG="$tmp_dir/calls"
-export NOMARCHY_POWERPROFILES_STATE_DIR="$tmp_dir/state"
+export DOLERITE_POWERPROFILES_STATE_DIR="$tmp_dir/state"
 
-"$ROOT/bin/nomarchy-powerprofiles-set" ac balanced
+"$ROOT/bin/dolerite-powerprofiles-set" ac balanced
 [[ $(<"$tmp_dir/state/ac") == "balanced" ]] || fail "power profile stores AC preference"
 [[ $(tail -n 1 "$tmp_dir/calls") == "balanced" ]] || fail "power profile applies selected AC preference"
 pass "power profile stores and applies AC preference"
 
-"$ROOT/bin/nomarchy-powerprofiles-set" ac
+"$ROOT/bin/dolerite-powerprofiles-set" ac
 [[ $(tail -n 1 "$tmp_dir/calls") == "balanced" ]] || fail "power profile restores AC preference"
 pass "power profile restores AC preference"
 
-if POWERPROFILES_SET_FAIL=1 "$ROOT/bin/nomarchy-powerprofiles-set" ac performance; then
+if POWERPROFILES_SET_FAIL=1 "$ROOT/bin/dolerite-powerprofiles-set" ac performance; then
   fail "power profile reports a failed selection"
 fi
 [[ $(<"$tmp_dir/state/ac") == "balanced" ]] || fail "power profile preserves preference after failed selection"
 pass "power profile persists only successful selections"
 
-"$ROOT/bin/nomarchy-powerprofiles-set" battery performance
+"$ROOT/bin/dolerite-powerprofiles-set" battery performance
 [[ $(<"$tmp_dir/state/battery") == "performance" ]] || fail "power profile stores battery preference"
 pass "power profile stores battery preference separately"
 
-"$ROOT/bin/nomarchy-powerprofiles-set" ac
+"$ROOT/bin/dolerite-powerprofiles-set" ac
 [[ $(tail -n 1 "$tmp_dir/calls") == "balanced" ]] || fail "battery preference does not replace AC preference"
 pass "power profile keeps AC and battery preferences separate"
 
-ON_BATTERY=1 "$ROOT/bin/nomarchy-powerprofiles-set"
+ON_BATTERY=1 "$ROOT/bin/dolerite-powerprofiles-set"
 [[ $(tail -n 1 "$tmp_dir/calls") == "performance" ]] || fail "autodetect restores battery preference"
 pass "power profile autodetect restores battery preference"
 
 rm "$tmp_dir/state/ac"
-ON_BATTERY=0 "$ROOT/bin/nomarchy-powerprofiles-set"
+ON_BATTERY=0 "$ROOT/bin/dolerite-powerprofiles-set"
 [[ $(tail -n 1 "$tmp_dir/calls") == "performance" ]] || fail "power profile uses performance as AC default"
 pass "power profile retains performance as AC default"
 
-"$ROOT/bin/nomarchy-powerprofiles-set" ac power-saver
-"$ROOT/bin/nomarchy-powerprofiles-init"
+"$ROOT/bin/dolerite-powerprofiles-set" ac power-saver
+"$ROOT/bin/dolerite-powerprofiles-init"
 [[ $(tail -n 1 "$tmp_dir/calls") == "power-saver" ]] || fail "init restores the autodetected preference"
 pass "power profile init restores the autodetected preference"

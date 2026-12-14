@@ -18,14 +18,14 @@ trap 'rm -rf "$test_tmp"' EXIT
 # $1 name, $2 manifest body. Prints the platform the image setup reads.
 read_manifest() {
   local image_root="$test_tmp/images/$1"
-  mkdir -p "$image_root/var/lib/nomarchy/image"
-  chmod 755 "$image_root/var/lib/nomarchy/image"
-  printf '%s' "$2" >"$image_root/var/lib/nomarchy/image/target"
-  chmod 644 "$image_root/var/lib/nomarchy/image/target"
+  mkdir -p "$image_root/var/lib/dolerite/image"
+  chmod 755 "$image_root/var/lib/dolerite/image"
+  printf '%s' "$2" >"$image_root/var/lib/dolerite/image/target"
+  chmod 644 "$image_root/var/lib/dolerite/image/target"
   (
     source "$ROOT/install/helpers/image-target.sh"
-    NOMARCHY_IMAGE_ROOT=$image_root
-    nomarchy_image_init && nomarchy_image_read_manifest && printf '%s\n' "$nomarchy_image_platform"
+    DOLERITE_IMAGE_ROOT=$image_root
+    dolerite_image_init && dolerite_image_read_manifest && printf '%s\n' "$dolerite_image_platform"
   )
 }
 

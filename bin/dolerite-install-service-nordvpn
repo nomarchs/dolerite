@@ -1,0 +1,18 @@
+#!/bin/bash
+
+# dolerite:summary=Install the NordVPN service with optional GUI.
+# dolerite:requires-sudo=true
+
+echo "Installing NordVPN..."
+dolerite-pkg-aur-add nordvpn-bin
+
+echo "Enabling NordVPN daemon..."
+sudo systemctl enable --now nordvpnd
+
+echo "Adding user to nordvpn group..."
+sudo usermod -aG nordvpn "$USER"
+
+echo -e "\nNordVPN installed! After reboot, run 'nordvpn login' to authenticate."
+
+echo
+gum confirm --affirmative "$(dolerite-i18n common.yes)" --negative "$(dolerite-i18n common.no)" "$(dolerite-i18n nordvpn.rebootNow)" && dolerite-system reboot

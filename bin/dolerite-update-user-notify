@@ -1,0 +1,6 @@
+#!/bin/bash
+
+# dolerite:summary=Compatibility wrapper for dolerite-migrate-notify.
+# dolerite:hidden=true
+
+exec dolerite-migrate-notify "$@"

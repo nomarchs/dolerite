@@ -1,0 +1,5 @@
+#!/bin/bash
+
+# dolerite:summary=Show the current battery status notification
+
+dolerite-notification-send -g 󰁹 -u low "$(dolerite-battery-status)"

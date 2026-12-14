@@ -83,11 +83,11 @@ QtObject {
   }
 
   // Plugin ids written for Omarchy ("omarchy.bar" in a shell.json or in a
-  // third-party plugin) name the Nomarchy plugin of the same suffix. Anything
+  // third-party plugin) name the Dolerite plugin of the same suffix. Anything
   // else, including a bare "omarchy", is left alone.
   function canonicalPluginId(id) {
     var value = String(id || "")
-    return value.indexOf("omarchy.") === 0 ? "n" + value : value
+    return value.indexOf("omarchy.") === 0 ? "dolerite." + value.slice("omarchy.".length) : value
   }
 
   function canonicalWidgetId(id) {

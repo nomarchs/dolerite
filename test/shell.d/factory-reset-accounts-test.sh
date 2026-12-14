@@ -20,7 +20,7 @@ awk '
   /^[a-z_]+\(\) \{/ { copying = 1 }
   copying { print }
   /^}/ { copying = 0 }
-' "$ROOT/bin/nomarchy-system-factory-reset" >"$test_tmp/functions"
+' "$ROOT/bin/dolerite-system-factory-reset" >"$test_tmp/functions"
 
 cat >"$test_tmp/reset" <<'SH'
 #!/bin/bash
@@ -28,8 +28,8 @@ set -euo pipefail
 source "$1/functions"
 TOP_MNT="$2"
 ESP_MNT="$2/esp-mount"
-NEXT_NAME=@nomarchy-reset-next
-PROVISIONING_DIR=/var/lib/nomarchy/provisioning
+NEXT_NAME=@dolerite-reset-next
+PROVISIONING_DIR=/var/lib/dolerite/provisioning
 LOG_FILE="$TOP_MNT/reset.log"
 
 log() { printf '%s\n' "$1" >>"$LOG_FILE"; }
@@ -86,11 +86,11 @@ make_fixture() {
   local top="$1" root_hash="${2:-original-root-hash}"
   local factory="$top/@factory"
   mkdir -p "$top/@" "$factory/etc" "$factory/home/seller" \
-    "$factory/usr/bin" "$factory/usr/share/nomarchy/install/provisioning"
+    "$factory/usr/bin" "$factory/usr/share/dolerite/install/provisioning"
   touch "$top/@/old-system" "$factory/home/seller/private-file" \
-    "$factory/usr/share/nomarchy/install/provisioning/nomarchy-provision-owner.service"
-  printf '#!/bin/bash\n' >"$factory/usr/bin/nomarchy-provision-owner"
-  chmod +x "$factory/usr/bin/nomarchy-provision-owner"
+    "$factory/usr/share/dolerite/install/provisioning/dolerite-provision-owner.service"
+  printf '#!/bin/bash\n' >"$factory/usr/bin/dolerite-provision-owner"
+  chmod +x "$factory/usr/bin/dolerite-provision-owner"
   printf 'true\n' >"$factory/read-only"
   cat >"$factory/etc/passwd" <<'EOF'
 root:x:0:0:root:/root:/bin/bash
@@ -135,7 +135,7 @@ for scenario in normal locked; do
   assert_scrubbed "$top/@factory"
   assert_scrubbed "$top/@"
   [[ $(cat "$top/@factory/read-only") == "true" ]] || fail "baseline returns to read-only"
-  [[ -f $top/@/var/lib/nomarchy/provisioning/pending && -f $top/rebuilt ]] ||
+  [[ -f $top/@/var/lib/dolerite/provisioning/pending && -f $top/rebuilt ]] ||
     fail "reset reaches provisioning after cleanup"
 
   bash "$test_tmp/reset" "$test_tmp" "$top" || fail "$scenario reset can be repeated"
@@ -144,7 +144,7 @@ for scenario in normal locked; do
   pass "$scenario reset scrubs both roots, preserves service accounts, and can be repeated"
 done
 
-for target in @nomarchy-reset-next @factory; do
+for target in @dolerite-reset-next @factory; do
   for command in userdel usermod rm; do
     top="$test_tmp/fail-$target-$command"
     make_fixture "$top"
@@ -161,19 +161,19 @@ done
 
 top="$test_tmp/fail-activate"
 make_fixture "$top"
-if FAIL_MV="$top/@nomarchy-reset-next" bash "$test_tmp/reset" "$test_tmp" "$top"; then
+if FAIL_MV="$top/@dolerite-reset-next" bash "$test_tmp/reset" "$test_tmp" "$top"; then
   fail "reset accepted a failed activation"
 fi
-[[ -f $top/@/old-system ]] && ! compgen -G "$top/@nomarchy-old-*" >/dev/null ||
+[[ -f $top/@/old-system ]] && ! compgen -G "$top/@dolerite-old-*" >/dev/null ||
   fail "a failed activation puts the running root back as @"
-[[ ! -e $top/@nomarchy-reset-next ]] || fail "a failed activation discards the staged root"
+[[ ! -e $top/@dolerite-reset-next ]] || fail "a failed activation discards the staged root"
 pass "a failed activation puts the running root back"
 
 top="$test_tmp/fail-activate-and-restore"
 make_fixture "$top"
-if FAIL_MV="$top/@nomarchy-*" bash "$test_tmp/reset" "$test_tmp" "$top"; then
+if FAIL_MV="$top/@dolerite-*" bash "$test_tmp/reset" "$test_tmp" "$top"; then
   fail "reset accepted a failed activation"
 fi
-[[ ! -e $top/@ && -d $top/@nomarchy-reset-next ]] && compgen -G "$top/@nomarchy-old-*/old-system" >/dev/null ||
+[[ ! -e $top/@ && -d $top/@dolerite-reset-next ]] && compgen -G "$top/@dolerite-old-*/old-system" >/dev/null ||
   fail "with no @ left, cleanup keeps both the running and the staged root"
 pass "a root switch that cannot be undone keeps both roots for recovery"

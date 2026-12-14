@@ -63,14 +63,14 @@ SH
 chmod +x "$stub_bin/git"
 
 run_dev_update() {
-  NOMARCHY_PATH="$1" \
+  DOLERITE_PATH="$1" \
     TEST_GIT_LOG="$git_log" \
     PATH="$stub_bin:$PATH" \
-    "$ROOT/bin/nomarchy-update-dev"
+    "$ROOT/bin/dolerite-update-dev"
 }
 
 : >"$git_log"
-run_dev_update /usr/share/nomarchy
+run_dev_update /usr/share/dolerite
 [[ ! -s $git_log ]] || fail "package-backed updates do not invoke git" "$(cat "$git_log")"
 pass "package-backed updates skip the dev checkout step"
 
@@ -100,6 +100,6 @@ pass "dev checkout without an upstream is skipped safely"
 if TEST_GIT_CHECKOUT=no run_dev_update "$checkout" >"$test_tmp/invalid.out" 2>"$test_tmp/invalid.err"; then
   fail "invalid dev checkout fails the update"
 fi
-grep -F "NOMARCHY_PATH is not a git checkout: $checkout" "$test_tmp/invalid.err" >/dev/null ||
+grep -F "DOLERITE_PATH is not a git checkout: $checkout" "$test_tmp/invalid.err" >/dev/null ||
   fail "invalid dev checkout reports the configured path" "$(cat "$test_tmp/invalid.err")"
 pass "invalid dev checkout fails with a useful error"

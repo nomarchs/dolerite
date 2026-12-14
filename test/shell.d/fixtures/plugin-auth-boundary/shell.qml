@@ -22,14 +22,14 @@ ShellRoot {
 
   FileView {
     id: resultFile
-    path: Quickshell.env("NOMARCHY_QML_TEST_RESULT")
+    path: Quickshell.env("DOLERITE_QML_TEST_RESULT")
     atomicWrites: true
   }
 
   Component.onCompleted: {
     var caller = "example.safe"
-    authStoreOwner.retain("nomarchy.lock", root.ownService)
-    authStoreOwner.updateManifest("nomarchy.lock", { version: "kept" })
+    authStoreOwner.retain("dolerite.lock", root.ownService)
+    authStoreOwner.updateManifest("dolerite.lock", { version: "kept" })
     var api = apiComponent.createObject(null, {
       pluginId: caller,
       idleConfig: { screensaver: 60, lock: 120 },
@@ -63,24 +63,24 @@ ShellRoot {
     var result = {
       detached: api.parent === undefined || api.parent === null,
       ownService: own && own.marker === "own",
-      foreignService: api.serviceFor("nomarchy.lock") === null,
-      firstPartyService: api.firstPartyServiceFor("nomarchy.polkit") === null,
+      foreignService: api.serviceFor("dolerite.lock") === null,
+      firstPartyService: api.firstPartyServiceFor("dolerite.polkit") === null,
       ownSummon: api.summon(caller, "{}") === true,
-      foreignSummon: api.summon("nomarchy.lock", "{}") === false,
+      foreignSummon: api.summon("dolerite.lock", "{}") === false,
       ownHide: api.hide(caller) === true,
-      foreignHide: api.hide("nomarchy.lock") === false,
+      foreignHide: api.hide("dolerite.lock") === false,
       ownToggle: api.toggle(caller, "{}") === true,
-      foreignToggle: api.toggle("nomarchy.lock", "{}") === false,
+      foreignToggle: api.toggle("dolerite.lock", "{}") === false,
       ownOpen: api.isPluginOpen(caller) === true,
-      foreignOpen: api.isPluginOpen("nomarchy.lock") === false,
+      foreignOpen: api.isPluginOpen("dolerite.lock") === false,
       ownSettings: api.updateEntryInline(caller, {}) === true,
-      foreignSettings: api.updateEntryInline("nomarchy.lock", {}) === false,
+      foreignSettings: api.updateEntryInline("dolerite.lock", {}) === false,
       detachedIdleConfig: api.idleConfig.screensaver === 60 && api.idleConfig.lock === 120,
-      authStoreOwnerRetains: authStoreOwner.has("nomarchy.lock") === true,
-      authStoreOwnerRemembersTrust: authStoreOwner.isTrusted("nomarchy.lock") === true,
+      authStoreOwnerRetains: authStoreOwner.has("dolerite.lock") === true,
+      authStoreOwnerRemembersTrust: authStoreOwner.isTrusted("dolerite.lock") === true,
       authStoreOwnerUpdatesManifest: root.ownService.manifest
         && root.ownService.manifest.version === "kept",
-      authStoreImportIsolated: authStoreReader.has("nomarchy.lock") === false,
+      authStoreImportIsolated: authStoreReader.has("dolerite.lock") === false,
       noGenericPluginShellFactory: typeof api.pluginShellForId !== "function",
       calls: root.calls
     }

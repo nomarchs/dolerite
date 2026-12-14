@@ -12,20 +12,20 @@ trap 'rm -rf "$test_tmp"' EXIT
 mock_bin="$test_tmp/bin"
 mkdir -p "$mock_bin"
 
-cat >"$mock_bin/nomarchy-launch-webapp" <<'SH'
+cat >"$mock_bin/dolerite-launch-webapp" <<'SH'
 #!/bin/bash
-printf '%s\n' "$@" >>"$NOMARCHY_TEST_ARGV"
+printf '%s\n' "$@" >>"$DOLERITE_TEST_ARGV"
 SH
 chmod +x "$mock_bin"/*
 
 export HOME="$test_tmp/home"
 export PATH="$mock_bin:$PATH"
-export NOMARCHY_TEST_ARGV="$test_tmp/argv"
+export DOLERITE_TEST_ARGV="$test_tmp/argv"
 
 applications="$HOME/.local/share/applications"
 
 install_webapp() {
-  bash "$ROOT/bin/nomarchy-webapp-install" "$@" >/dev/null
+  bash "$ROOT/bin/dolerite-webapp-install" "$@" >/dev/null
 }
 
 desktop_value() {
@@ -37,14 +37,14 @@ desktop_value() {
 launched_argument() {
   local file="$1" attempt
 
-  : >"$NOMARCHY_TEST_ARGV"
+  : >"$DOLERITE_TEST_ARGV"
   gio launch "$file" >/dev/null 2>&1 || return 1
   for ((attempt = 0; attempt < 200; attempt++)); do
-    [[ -s $NOMARCHY_TEST_ARGV ]] && break
+    [[ -s $DOLERITE_TEST_ARGV ]] && break
     sleep 0.01
   done
 
-  head -1 "$NOMARCHY_TEST_ARGV"
+  head -1 "$DOLERITE_TEST_ARGV"
 }
 
 # The Exec quoting escapes a dollar sign with a backslash, and the file syntax has
@@ -55,7 +55,7 @@ dollar_file="$applications/Dollar App.desktop"
 
 [[ -f $dollar_file ]] || fail "web app install writes a desktop entry"
 
-[[ $(desktop_value "$dollar_file" Exec) == 'nomarchy-launch-webapp "https://example.com/a\\$b"' ]] ||
+[[ $(desktop_value "$dollar_file" Exec) == 'dolerite-launch-webapp "https://example.com/a\\$b"' ]] ||
   fail "Exec escapes the backslash its own quoting introduced" "$(desktop_value "$dollar_file" Exec)"
 pass "Exec escapes the backslash its own quoting introduced"
 

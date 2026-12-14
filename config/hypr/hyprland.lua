@@ -1,19 +1,19 @@
 -- Learn how to configure Hyprland: https://wiki.hypr.land/Configuring/Start/
 
--- Nomarchy's bootstrap keeps path setup out of this user config.
-dofile((os.getenv("NOMARCHY_PATH") or "/usr/share/nomarchy") .. "/default/hypr/bootstrap.lua")
+-- Dolerite's bootstrap keeps path setup out of this user config.
+dofile((os.getenv("DOLERITE_PATH") or "/usr/share/dolerite") .. "/default/hypr/bootstrap.lua")
 
--- Disable all Nomarchy default bindings. Add your own in hypr/bindings.lua.
--- nomarchy_default_bindings = false
+-- Disable all Dolerite default bindings. Add your own in hypr/bindings.lua.
+-- dolerite_default_bindings = false
 --
--- Or disable only bindings for Nomarchy's preinstalled apps/web apps while
+-- Or disable only bindings for Dolerite's preinstalled apps/web apps while
 -- keeping core window-manager bindings:
--- nomarchy_preinstalled_bindings = false
+-- dolerite_preinstalled_bindings = false
 
--- Load Nomarchy defaults.
-require("default.hypr.nomarchy")
+-- Load Dolerite defaults.
+require("default.hypr.dolerite")
 
--- Put your personal overrides in these files. They're loaded after Nomarchy's
+-- Put your personal overrides in these files. They're loaded after Dolerite's
 -- defaults so package updates can improve the defaults without rewriting your
 -- ~/.config/hypr files.
 require("hypr.monitors")

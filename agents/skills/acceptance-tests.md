@@ -4,32 +4,32 @@ Read this before writing or running the graphical acceptance suite under
 `test/acceptance.d/`.
 
 The graphical acceptance suite lives in `test/acceptance` with test files under
-`test/acceptance.d/*-test.sh`. It exercises a real installed Nomarchy desktop,
+`test/acceptance.d/*-test.sh`. It exercises a real installed Dolerite desktop,
 including session health, shell surfaces, panels, keyboard navigation,
 representative applications, and system setup. Source
 `test/acceptance.d/base-test.sh` for the shared helpers.
 
-Run acceptance tests in a disposable VM through the sibling `nomarchy-iso`
+Run acceptance tests in a disposable VM through the sibling `dolerite-iso`
 repository, not in the active development session. The suite opens and closes
 applications and temporarily changes desktop configuration.
 
 For acceptance-test-only changes, reuse an installed base and sync the suite:
 
 ```bash
-cd ../nomarchy-iso
-./bin/nomarchy-iso-test release/<iso>.iso --reuse-base --sync-nomarchy ../nomarchy --no-preview
+cd ../dolerite-iso
+./bin/dolerite-iso-test release/<iso>.iso --reuse-base --sync-dolerite ../dolerite --no-preview
 ```
 
-Use `--sync-all ../nomarchy` instead of `--sync-nomarchy ../nomarchy` when the
+Use `--sync-all ../dolerite` instead of `--sync-dolerite ../dolerite` when the
 acceptance run must exercise local `bin/`, `config/`, or `shell/` source too.
 Changes to package manifests, installation, finalization, or shipped defaults
 require a fresh ISO built from the local checkouts and a run without
 `--reuse-base`:
 
 ```bash
-cd ../nomarchy-iso
-./bin/nomarchy-iso-make --no-boot-offer --local-source ../nomarchy ../nomarchy-pkgs
-./bin/nomarchy-iso-test release/<generated-iso>.iso --no-preview
+cd ../dolerite-iso
+./bin/dolerite-iso-make --no-boot-offer --local-source ../dolerite ../dolerite-pkgs
+./bin/dolerite-iso-test release/<generated-iso>.iso --no-preview
 ```
 
 Keep unrelated acceptance workflows in separate test files. The runner records

@@ -1,0 +1,5 @@
+#!/bin/bash
+
+# dolerite:summary=Detect ASUS ExpertBook B9406 series laptops on Intel Panther Lake.
+
+dolerite-hw-match "B9406" && dolerite-hw-intel-ptl

@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "id": "nomarchy.system-update",
-  "name": "Nomarchy update",
+  "id": "dolerite.system-update",
+  "name": "Dolerite update",
   "version": "1.0.0",
-  "author": "Nomarchy",
-  "description": "Indicates available Nomarchy updates",
+  "author": "Dolerite",
+  "description": "Indicates available Dolerite updates",
   "kinds": [
     "bar-widget"
   ],
@@ -12,8 +12,8 @@
     "barWidget": "SystemUpdate.qml"
   },
   "barWidget": {
-    "displayName": "Nomarchy update",
-    "description": "Indicates available Nomarchy updates",
+    "displayName": "Dolerite update",
+    "description": "Indicates available Dolerite updates",
     "category": "System",
     "allowMultiple": false
   }

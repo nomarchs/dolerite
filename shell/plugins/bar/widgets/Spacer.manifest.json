@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "id": "nomarchy.spacer",
+  "id": "dolerite.spacer",
   "name": "Spacer",
   "version": "1.0.0",
-  "author": "Nomarchy",
+  "author": "Dolerite",
   "description": "Configurable blank space",
   "kinds": [
     "bar-widget"

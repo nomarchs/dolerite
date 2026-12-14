@@ -5,7 +5,7 @@ import "background" as BackgroundPlugin
 
 ShellRoot {
   id: test
-  property var services: ({ "nomarchy.background": background })
+  property var services: ({ "dolerite.background": background })
   property var bar: ({})
   property bool failed: false
   function firstPartyServiceFor(id) { return services[id] || null }

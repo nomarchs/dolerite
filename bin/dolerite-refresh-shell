@@ -1,0 +1,11 @@
+#!/bin/bash
+
+# dolerite:summary=Reset shell.json to Dolerite defaults
+# dolerite:examples=dolerite refresh shell
+
+set -euo pipefail
+
+dolerite-refresh-config dolerite/shell.json
+dolerite-bar defaults
+
+dolerite-restart-shell

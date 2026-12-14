@@ -4,15 +4,15 @@
 # stand-ins. No host sudo, package transaction, namespace root, or exploit runs.
 boundary_tmp=$(mktemp -d)
 trap 'rm -rf "$boundary_tmp"' EXIT
-export SUDO_TEST_ROOT="$boundary_tmp/nomarchy"
+export SUDO_TEST_ROOT="$boundary_tmp/dolerite"
 export SUDO_TEST_LOG="$boundary_tmp/events"
 export SUDO_TEST_CACHE="$boundary_tmp/cache"
-export NOMARCHY_PATH="$SUDO_TEST_ROOT"
+export DOLERITE_PATH="$SUDO_TEST_ROOT"
 export SUDO_TEST_HOME="$boundary_tmp/home"
 # The machine the render reads its region marker from. It starts global; a test
-# writes etc/nomarchy/region here to model a regional install, never the host's.
+# writes etc/dolerite/region here to model a regional install, never the host's.
 export SUDO_TEST_TARGET="$boundary_tmp/target"
-export NOMARCHY_REGION_FILE="$SUDO_TEST_TARGET/etc/nomarchy/region"
+export DOLERITE_REGION_FILE="$SUDO_TEST_TARGET/etc/dolerite/region"
 mkdir -p "$SUDO_TEST_HOME" "$SUDO_TEST_TARGET/etc"
 mkdir -p "$SUDO_TEST_ROOT/bin" "$SUDO_TEST_ROOT/mock" "$SUDO_TEST_ROOT/default"
 : >"$SUDO_TEST_LOG"
@@ -25,10 +25,10 @@ source, target, name = map(Path,sys.argv[1:])
 p=target/name
 p.parent.mkdir(parents=True,exist_ok=True)
 s=(source/name).read_text().replace('$HOME', '$SUDO_TEST_HOME')
-for command in ['sudo','pkexec','pacman','nomarchy-pkg-missing','systemd-inhibit','setpriv','snapper']:
+for command in ['sudo','pkexec','pacman','dolerite-pkg-missing','systemd-inhibit','setpriv','snapper']:
  s=s.replace('/usr/bin/'+command, str(target/'mock'/command))
 s=s.replace('PATH=/usr/bin:/usr/sbin:/bin:/sbin', 'PATH="'+str(target/'bin')+':/usr/bin:/usr/sbin:/bin:/sbin"')
-if name.name == 'nomarchy-apply-pacman':
+if name.name == 'dolerite-apply-pacman':
  render_target='target="${3:-/}"'
  assert s.count(render_target)==1, 'render target lookup moved'
  s=s.replace(render_target, 'target="${3:-$SUDO_TEST_TARGET}"')
@@ -37,18 +37,18 @@ p.chmod((source/name).stat().st_mode & 0o777)
 PY
 }
 
-copy_boundary_file bin/nomarchy-security-functions
-copy_boundary_file bin/nomarchy-update-pacman
+copy_boundary_file bin/dolerite-security-functions
+copy_boundary_file bin/dolerite-update-pacman
 # A refresh renders the pacman templates; the copy itself is a stand-in.
 cp -r "$ROOT/default/pacman" "$SUDO_TEST_ROOT/default/"
 
 # Commands that ask for the platform get x86 unless a test says otherwise, so
 # no test reads the host's hardware.
-cat >"$SUDO_TEST_ROOT/bin/nomarchy-hw-platform" <<'STUB'
+cat >"$SUDO_TEST_ROOT/bin/dolerite-hw-platform" <<'STUB'
 #!/bin/bash
 echo "${SUDO_TEST_PLATFORM:-x86}"
 STUB
-chmod +x "$SUDO_TEST_ROOT/bin/nomarchy-hw-platform"
+chmod +x "$SUDO_TEST_ROOT/bin/dolerite-hw-platform"
 
 cat >"$SUDO_TEST_ROOT/mock/sudo" <<'STUB'
 #!/bin/bash
@@ -97,14 +97,14 @@ set -euo pipefail
 step=${0##*/}
 printf 'step:%s %s\n' "$step" "$*" >>"$SUDO_TEST_LOG"
 if [[ $step == "systemd-run" ]]; then
-  # nomarchy-update-pacman registers the transaction as a PID 1 scope on booted
+  # dolerite-update-pacman registers the transaction as a PID 1 scope on booted
   # hosts. Run the wrapped command in place so the pacman step still executes.
   while (( $# )) && [[ $1 == -* ]]; do shift; done
   exec "$@"
 fi
-# nomarchy update shares one authorization with its post-update hook, mise and
+# dolerite update shares one authorization with its post-update hook, mise and
 # AUR builds, so none of them prompts again.
-if [[ $step == "nomarchy-hook" && ${1:-} == "post-update" ]] || [[ $step == "nomarchy-update-mise" || $step == "yay" ]]; then
+if [[ $step == "dolerite-hook" && ${1:-} == "post-update" ]] || [[ $step == "dolerite-update-mise" || $step == "yay" ]]; then
   [[ -e $SUDO_TEST_CACHE ]] || exit 94
 fi
 if [[ ${SUDO_TEST_FAIL_STEP:-} == "$step" ]]; then
@@ -116,13 +116,13 @@ if [[ ${SUDO_TEST_SIGNAL_STEP:-} == "$step" ]]; then
   exit 0
 fi
 case "$step" in
-  nomarchy-update-system-pkgs|nomarchy-update-keyring|nomarchy-snapshot)
+  dolerite-update-system-pkgs|dolerite-update-keyring|dolerite-snapshot)
     sudo /usr/bin/true
     ;;
 esac
 STUB
 chmod +x "$SUDO_TEST_ROOT/bin/test-step"
-for step in nomarchy-update-lock nomarchy-update-requires-free-space nomarchy-update-confirm nomarchy-update-pkg-prune nomarchy-snapshot nomarchy-update-stay-awake nomarchy-update-dev nomarchy-update-boot nomarchy-update-keyring nomarchy-update-system-pkgs nomarchy-migrate nomarchy-hook nomarchy-update-aur-pkgs nomarchy-update-mise nomarchy-update-orphan-pkgs nomarchy-update-analyze-logs nomarchy-shell nomarchy-update-restart nomarchy-pkg-aur-accessible nomarchy-notification-dismiss nomarchy-restart-shell pacman systemd-run cp yay; do
+for step in dolerite-update-lock dolerite-update-requires-free-space dolerite-update-confirm dolerite-update-pkg-prune dolerite-snapshot dolerite-update-stay-awake dolerite-update-dev dolerite-update-boot dolerite-update-keyring dolerite-update-system-pkgs dolerite-migrate dolerite-hook dolerite-update-aur-pkgs dolerite-update-mise dolerite-update-orphan-pkgs dolerite-update-analyze-logs dolerite-shell dolerite-update-restart dolerite-pkg-aur-accessible dolerite-notification-dismiss dolerite-restart-shell pacman systemd-run cp yay; do
   ln -s test-step "$SUDO_TEST_ROOT/bin/$step"
 done
 ln -s ../bin/test-step "$SUDO_TEST_ROOT/mock/pacman"

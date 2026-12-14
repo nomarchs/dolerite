@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "id": "nomarchy.clipboard",
+  "id": "dolerite.clipboard",
   "name": "Clipboard",
   "version": "1.0.0",
-  "author": "Nomarchy",
+  "author": "Dolerite",
   "description": "A clipboard manager to view and paste history",
   "kinds": [
     "overlay"

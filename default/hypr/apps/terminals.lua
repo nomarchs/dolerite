@@ -1,8 +1,8 @@
--- Define terminal tag so themes and bindings can single terminals out. Nomarchy
+-- Define terminal tag so themes and bindings can single terminals out. Dolerite
 -- launches TUIs and its own terminal windows under dedicated app-ids
--- (org.nomarchy.btop, org.nomarchy.terminal, TUI.float, ...), so match those too.
+-- (org.dolerite.btop, org.dolerite.terminal, TUI.float, ...), so match those too.
 -- The class is matched in full, so foot's other app-id needs spelling out.
 o.window(
-  "(Alacritty|kitty|com.mitchellh.ghostty|foot|org\\.codeberg\\.dnkl\\.foot|wezterm|org\\.nomarchy\\..*|TUI\\..*)",
+  "(Alacritty|kitty|com.mitchellh.ghostty|foot|org\\.codeberg\\.dnkl\\.foot|wezterm|org\\.dolerite\\..*|TUI\\..*)",
   { tag = "+terminal" }
 )

@@ -2,15 +2,15 @@
 -- o.bind or replace defaults with o.rebind.
 
 -- See current bindings and descriptions:
---   nomarchy menu keybindings --print
+--   dolerite menu keybindings --print
 
--- To disable every Nomarchy default binding, set this in
--- ~/.config/hypr/hyprland.lua before require("default.hypr.nomarchy"), then add
+-- To disable every Dolerite default binding, set this in
+-- ~/.config/hypr/hyprland.lua before require("default.hypr.dolerite"), then add
 -- only the bindings you want below:
---   nomarchy_default_bindings = false
+--   dolerite_default_bindings = false
 
 -- To disable all preinstalled app/webapp bindings, set:
---   nomarchy_preinstalled_bindings = false
+--   dolerite_preinstalled_bindings = false
 
 -- Add a new binding.
 -- o.bind("SUPER + SHIFT + R", "SSH", "alacritty -e ssh your-server")
@@ -24,4 +24,4 @@
 
 -- Logitech MX Keys examples:
 -- o.bind("SUPER + H", nil, "voxtype record toggle")
--- o.bind("SUPER + PERIOD", nil, { panel = "nomarchy.emojis" })
+-- o.bind("SUPER + PERIOD", nil, { panel = "dolerite.emojis" })

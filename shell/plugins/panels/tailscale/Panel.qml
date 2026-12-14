@@ -9,8 +9,8 @@ import qs.Ui
 
 Panel {
   id: root
-  moduleName: "nomarchy.tailscale"
-  ipcTarget: "nomarchy.tailscale"
+  moduleName: "dolerite.tailscale"
+  ipcTarget: "dolerite.tailscale"
   manageIpc: false
 
   // Items inside the panel's lazily built content, null until it first

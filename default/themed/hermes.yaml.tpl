@@ -1,5 +1,5 @@
-name: nomarchy
-description: Nomarchy system theme
+name: dolerite
+description: Dolerite system theme
 colors:
   background: "{{ background }}"
   ui_text: "{{ foreground }}"

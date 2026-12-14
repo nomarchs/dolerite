@@ -1,0 +1,22 @@
+#!/bin/bash
+
+# dolerite:summary=Reinstall all default Dolerite packages from the default repositories
+# dolerite:requires-sudo=true
+
+set -e
+
+# Reinstall all default Dolerite packages from the default repositories and
+# downgrade any packages that are too new.
+
+# Restore the default repositories and mirrors
+dolerite-refresh-pacman
+
+# Downgrade any packages to those repositories' versions
+dolerite-update-pacman -Suu --noconfirm
+
+# Ensure this platform's default packages are installed
+default_packages=$(dolerite-pkg-defaults)
+mapfile -t packages <<<"$default_packages"
+# --ask 4 accepts removing a stock package a default replaces, such as
+# power-profiles-daemon for dolerite-power-profiles-daemon.
+dolerite-update-pacman -Syu --noconfirm --ask 4 --needed "${packages[@]}"

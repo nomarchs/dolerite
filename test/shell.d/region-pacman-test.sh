@@ -6,13 +6,13 @@ source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/base-test.sh"
 scratch=$(mktemp -d)
 trap 'rm -rf "$scratch"' EXIT
 export TARGET_ROOT="$scratch/target root"
-mkdir -p "$TARGET_ROOT/etc/nomarchy"
+mkdir -p "$TARGET_ROOT/etc/dolerite"
 
-export NOMARCHY_PATH="$scratch/root"
-mkdir -p "$NOMARCHY_PATH"
-cp -a "$ROOT/default" "$NOMARCHY_PATH/"
+export DOLERITE_PATH="$scratch/root"
+mkdir -p "$DOLERITE_PATH"
+cp -a "$ROOT/default" "$DOLERITE_PATH/"
 
-apply() { "$ROOT/bin/nomarchy-apply-pacman" "$TARGET_ROOT"; }
+apply() { "$ROOT/bin/dolerite-apply-pacman" "$TARGET_ROOT"; }
 
 apply
 cmp "$ROOT/default/pacman/pacman.conf" "$TARGET_ROOT/etc/pacman.conf"
@@ -25,13 +25,13 @@ apply
 chmod 644 "$TARGET_ROOT/etc/pacman.conf"
 pass "refresh keeps existing config file modes"
 
-printf 'cn\n' > "$TARGET_ROOT/etc/nomarchy/region"
+printf 'cn\n' > "$TARGET_ROOT/etc/dolerite/region"
 apply
 cat "$ROOT/default/regions/cn/pacman/mirrorlist.prepend" "$ROOT/default/pacman/mirrorlist" > "$scratch/expected.mirrors"
 cmp "$scratch/expected.mirrors" "$TARGET_ROOT/etc/pacman.d/mirrorlist"
 head -1 "$TARGET_ROOT/etc/pacman.d/mirrorlist" | grep -qxF 'Server = https://mirrors.tuna.tsinghua.edu.cn/archlinux/$repo/os/$arch' ||
   fail "China's Arch mirrors come first, with the variables left for pacman"
-# [nomarchy] has no China replica, so pacman.conf is the template's.
+# [dolerite] has no China replica, so pacman.conf is the template's.
 cmp "$ROOT/default/pacman/pacman.conf" "$TARGET_ROOT/etc/pacman.conf"
 apply
 cmp "$TARGET_ROOT/etc/pacman.conf.bak" "$TARGET_ROOT/etc/pacman.conf"
@@ -41,7 +41,7 @@ pass "China puts its Arch mirrors first, keeps the global ones as fallback, leav
 cp "$TARGET_ROOT/etc/pacman.conf" "$scratch/before.conf"
 cp "$TARGET_ROOT/etc/pacman.d/mirrorlist" "$scratch/before.mirrors"
 for region in '' CN chn zz '../cn' '$(touch NEVER_EXECUTE)'; do
-  printf '%s\n' "$region" > "$TARGET_ROOT/etc/nomarchy/region"
+  printf '%s\n' "$region" > "$TARGET_ROOT/etc/dolerite/region"
   if apply > "$scratch/error" 2>&1; then
     fail "invalid region accepted: $region"
   fi
@@ -50,10 +50,10 @@ for region in '' CN chn zz '../cn' '$(touch NEVER_EXECUTE)'; do
 done
 pass "unsupported and malformed regions fail before replacing either config"
 
-printf 'cn\n' > "$TARGET_ROOT/etc/nomarchy/region"
+printf 'cn\n' > "$TARGET_ROOT/etc/dolerite/region"
 mkdir -p "$scratch/incomplete/default/regions/cn/pacman"
 cp -a "$ROOT/default/pacman" "$scratch/incomplete/default/"
-if NOMARCHY_PATH="$scratch/incomplete" apply > "$scratch/error" 2>&1; then
+if DOLERITE_PATH="$scratch/incomplete" apply > "$scratch/error" 2>&1; then
   fail "incomplete region profile accepted"
 fi
 rg -q 'mirrorlist.prepend' "$scratch/error" || fail "incomplete profile fails on the missing fragment" "$(<"$scratch/error")"
@@ -65,7 +65,7 @@ pass "missing fragment cannot leave a half-generated config"
 # privileged path is covered in the sudo-boundary sandbox, never on the host.
 cp "$TARGET_ROOT/etc/pacman.conf" "$scratch/before.conf"
 mkdir -p "$scratch/rendered"
-"$ROOT/bin/nomarchy-apply-pacman" --render "$scratch/rendered" "$TARGET_ROOT"
+"$ROOT/bin/dolerite-apply-pacman" --render "$scratch/rendered" "$TARGET_ROOT"
 cmp "$ROOT/default/pacman/pacman.conf" "$scratch/rendered/pacman.conf"
 cmp "$scratch/expected.mirrors" "$scratch/rendered/mirrorlist" || fail "render puts the regional Arch mirrors first"
 cmp "$scratch/before.conf" "$TARGET_ROOT/etc/pacman.conf"
@@ -75,7 +75,7 @@ pass "render builds the regional files without touching the target"
 # relative one, it would get a pacman.conf of its own.
 mkdir -p "$scratch/cwd"
 refused() {
-  if (cd "$scratch/cwd" && "$ROOT/bin/nomarchy-apply-pacman" "$@") > "$scratch/error" 2>&1; then
+  if (cd "$scratch/cwd" && "$ROOT/bin/dolerite-apply-pacman" "$@") > "$scratch/error" 2>&1; then
     fail "apply accepts '$*'"
   fi
   [[ -z $(ls -A "$scratch/cwd") ]] || fail "'$*' wrote into the working directory" "$(ls -AR "$scratch/cwd")"
@@ -88,7 +88,7 @@ refused --render "$scratch/rendered" relative
 cmp "$scratch/before.conf" "$TARGET_ROOT/etc/pacman.conf"
 pass "a channel word or a relative target root is refused before anything is written"
 
-printf 'global\n' > "$TARGET_ROOT/etc/nomarchy/region"
+printf 'global\n' > "$TARGET_ROOT/etc/dolerite/region"
 apply
 cmp "$ROOT/default/pacman/pacman.conf" "$TARGET_ROOT/etc/pacman.conf"
 cmp "$ROOT/default/pacman/mirrorlist" "$TARGET_ROOT/etc/pacman.d/mirrorlist"

@@ -1,0 +1,18 @@
+#!/bin/bash
+
+# dolerite:summary=Prompt for confirmation before starting an update
+
+gum style --border normal --padding "1 2" \
+  "$(dolerite-i18n update.ready)" \
+  "" \
+  "• $(dolerite-i18n update.cannotStop)" \
+  "• $(dolerite-i18n update.connectPower)" \
+  "" \
+  "$(dolerite-i18n update.whatsNew "https://github.com/nomarchs/dolerite/releases/latest")"
+
+echo
+
+if ! gum confirm --affirmative "$(dolerite-i18n common.yes)" --negative "$(dolerite-i18n common.no)" "$(dolerite-i18n update.continue)"; then
+  echo "Update cancelled"
+  exit 1
+fi

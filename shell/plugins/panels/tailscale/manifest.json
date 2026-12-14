@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "id": "nomarchy.tailscale",
+  "id": "dolerite.tailscale",
   "name": "Tailscale",
   "version": "1.0.0",
-  "author": "Nomarchy",
+  "author": "Dolerite",
   "license": "MIT",
-  "description": "Tailscale status, connection switching, machine browsing, and quick copy actions in the Nomarchy bar.",
+  "description": "Tailscale status, connection switching, machine browsing, and quick copy actions in the Dolerite bar.",
   "kinds": [
     "bar-widget"
   ],

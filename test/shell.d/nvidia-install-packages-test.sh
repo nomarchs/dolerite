@@ -11,10 +11,10 @@ assert_packages() {
   actual=$(TEST_ARCH="$architecture" TEST_DRIVER="$driver" \
     bash -euo pipefail -c '
       lspci() { printf "%s\n" "3D controller: NVIDIA Corporation"; }
-      nomarchy-hw-x86() { [[ $TEST_ARCH == "x86_64" ]]; }
-      nomarchy-hw-nvidia-gsp() { [[ $TEST_DRIVER == "gsp" ]]; }
-      nomarchy-hw-nvidia-without-gsp() { [[ $TEST_DRIVER == "legacy" ]]; }
-      nomarchy-pkg-add() {
+      dolerite-hw-x86() { [[ $TEST_ARCH == "x86_64" ]]; }
+      dolerite-hw-nvidia-gsp() { [[ $TEST_DRIVER == "gsp" ]]; }
+      dolerite-hw-nvidia-without-gsp() { [[ $TEST_DRIVER == "legacy" ]]; }
+      dolerite-pkg-add() {
         printf "%s\n" "$*"
         exit 0
       }

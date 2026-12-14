@@ -412,32 +412,32 @@ function displayRow(items, itemOrder, checkedResults, disabledResults, entry, de
 
 // Commands a `checked:` expression reads a value out of. Every sibling row
 // asks the same one -- Defaults > Browser has seven rows all comparing
-// against `nomarchy-default-browser` -- so the batch runs it once and the rows
+// against `dolerite-default-browser` -- so the batch runs it once and the rows
 // read the captured answer.
 //
 // The capture has to be eager. These are read inside `$(...)`, and a value
 // cached while one expression runs lives in that subshell only, so a lazy
 // memo never survives to the expression after it.
 var GUARD_READERS = [
-  "nomarchy-bar background",
-  "nomarchy-bar get nomarchy.power showPercentage",
-  "nomarchy-bar get nomarchy.clock format",
-  "nomarchy-bar get nomarchy.clock verticalFormat",
-  "nomarchy-bar position",
-  "nomarchy-channel-current",
-  "nomarchy-default-agent",
-  "nomarchy-default-browser",
-  "nomarchy-default-editor",
-  "nomarchy-default-terminal",
-  "nomarchy-default-dictation",
-  "nomarchy-dns",
-  "nomarchy-dock autohide",
-  "nomarchy-dock position",
-  "nomarchy-hyprland-corners",
-  "nomarchy-hyprland-window-transparency",
-  "nomarchy-hyprland-workspace-layout-default",
-  "nomarchy-shell notifications isDnd",
-  "nomarchy-toggle-nightlight --status"
+  "dolerite-bar background",
+  "dolerite-bar get dolerite.power showPercentage",
+  "dolerite-bar get dolerite.clock format",
+  "dolerite-bar get dolerite.clock verticalFormat",
+  "dolerite-bar position",
+  "dolerite-channel-current",
+  "dolerite-default-agent",
+  "dolerite-default-browser",
+  "dolerite-default-editor",
+  "dolerite-default-terminal",
+  "dolerite-default-dictation",
+  "dolerite-dns",
+  "dolerite-dock autohide",
+  "dolerite-dock position",
+  "dolerite-hyprland-corners",
+  "dolerite-hyprland-window-transparency",
+  "dolerite-hyprland-workspace-layout-default",
+  "dolerite-shell notifications isDnd",
+  "dolerite-toggle-nightlight --status"
 ]
 
 // Package and command presence account for most of what the guards ask, and
@@ -482,41 +482,41 @@ function guardPackageSnapshot() {
     + " | awk '/^[A-Za-z]/ { provides = ($0 ~ /^Provides/); sub(/^[^:]*: /, \"\") }"
     + ' provides && $0 != "None" { n = split($0, p, " ");'
     + ' for (i = 1; i <= n; i++) { sub(/[<>=].*/, "", p[i]); print p[i] } }\' && echo /; } 2>/dev/null'
-  var stamp = 'stat -c "%d:%i:%.9Y:%.9Z" -- "$__nomarchy_pkg_db/local" 2>/dev/null'
+  var stamp = 'stat -c "%d:%i:%.9Y:%.9Z" -- "$__dolerite_pkg_db/local" 2>/dev/null'
 
-  return '__nomarchy_pkg_db=${NOMARCHY_PACMAN_DB_PATH:-$(pacman-conf DBPath 2>/dev/null)} || __nomarchy_pkg_db=""\n'
-    + '__nomarchy_pkg_db=${__nomarchy_pkg_db%/}\n'
-    + '__nomarchy_pkg_cache=${XDG_RUNTIME_DIR:+$XDG_RUNTIME_DIR/nomarchy-menu-packages}\n'
-    + '__nomarchy_pkg_stamp=""\n'
-    + '[[ -z $__nomarchy_pkg_db ]] || __nomarchy_pkg_stamp=$(' + stamp + ') || __nomarchy_pkg_stamp=""\n'
-    + '__nomarchy_pkg_names=()\n'
-    + 'if [[ -n $__nomarchy_pkg_cache && -n $__nomarchy_pkg_stamp ]]'
-    + ' && { IFS= read -r __nomarchy_pkg_line && [[ $__nomarchy_pkg_line == "$__nomarchy_pkg_stamp" ]]'
-    + ' && mapfile -t __nomarchy_pkg_names; } 2>/dev/null <"$__nomarchy_pkg_cache"; then :\n'
+  return '__dolerite_pkg_db=${DOLERITE_PACMAN_DB_PATH:-$(pacman-conf DBPath 2>/dev/null)} || __dolerite_pkg_db=""\n'
+    + '__dolerite_pkg_db=${__dolerite_pkg_db%/}\n'
+    + '__dolerite_pkg_cache=${XDG_RUNTIME_DIR:+$XDG_RUNTIME_DIR/dolerite-menu-packages}\n'
+    + '__dolerite_pkg_stamp=""\n'
+    + '[[ -z $__dolerite_pkg_db ]] || __dolerite_pkg_stamp=$(' + stamp + ') || __dolerite_pkg_stamp=""\n'
+    + '__dolerite_pkg_names=()\n'
+    + 'if [[ -n $__dolerite_pkg_cache && -n $__dolerite_pkg_stamp ]]'
+    + ' && { IFS= read -r __dolerite_pkg_line && [[ $__dolerite_pkg_line == "$__dolerite_pkg_stamp" ]]'
+    + ' && mapfile -t __dolerite_pkg_names; } 2>/dev/null <"$__dolerite_pkg_cache"; then :\n'
     + 'else\n'
-    + '  __nomarchy_pkg_names=()\n'
-    + '  [[ ! -e $__nomarchy_pkg_db/db.lck ]] || __nomarchy_pkg_stamp=""\n'
-    + '  mapfile -t __nomarchy_pkg_names < <(' + build + ')\n'
-    + '  if ((${#__nomarchy_pkg_names[@]})) && [[ ${__nomarchy_pkg_names[-1]} == "/" ]]; then unset "__nomarchy_pkg_names[-1]"; else __nomarchy_pkg_stamp=""; fi\n'
-    + '  if [[ -n $__nomarchy_pkg_cache && -n $__nomarchy_pkg_stamp && ! -e $__nomarchy_pkg_db/db.lck ]]'
-    + ' && [[ $(' + stamp + ') == "$__nomarchy_pkg_stamp" ]]; then\n'
-    + '    { printf "%s\\n" "$__nomarchy_pkg_stamp" "${__nomarchy_pkg_names[@]}" >"$__nomarchy_pkg_cache.$$"'
-    + ' && mv -f -- "$__nomarchy_pkg_cache.$$" "$__nomarchy_pkg_cache"; } 2>/dev/null'
-    + ' || rm -f -- "$__nomarchy_pkg_cache.$$" 2>/dev/null || :\n'
+    + '  __dolerite_pkg_names=()\n'
+    + '  [[ ! -e $__dolerite_pkg_db/db.lck ]] || __dolerite_pkg_stamp=""\n'
+    + '  mapfile -t __dolerite_pkg_names < <(' + build + ')\n'
+    + '  if ((${#__dolerite_pkg_names[@]})) && [[ ${__dolerite_pkg_names[-1]} == "/" ]]; then unset "__dolerite_pkg_names[-1]"; else __dolerite_pkg_stamp=""; fi\n'
+    + '  if [[ -n $__dolerite_pkg_cache && -n $__dolerite_pkg_stamp && ! -e $__dolerite_pkg_db/db.lck ]]'
+    + ' && [[ $(' + stamp + ') == "$__dolerite_pkg_stamp" ]]; then\n'
+    + '    { printf "%s\\n" "$__dolerite_pkg_stamp" "${__dolerite_pkg_names[@]}" >"$__dolerite_pkg_cache.$$"'
+    + ' && mv -f -- "$__dolerite_pkg_cache.$$" "$__dolerite_pkg_cache"; } 2>/dev/null'
+    + ' || rm -f -- "$__dolerite_pkg_cache.$$" 2>/dev/null || :\n'
     + '  fi\n'
     + 'fi\n'
 }
 
 function guardHelpers() {
-  return 'declare -A __nomarchy_pkgs=()\n'
+  return 'declare -A __dolerite_pkgs=()\n'
     + guardPackageSnapshot()
-    + 'for __nomarchy_pkg in "${__nomarchy_pkg_names[@]}"; do __nomarchy_pkgs[$__nomarchy_pkg]=1; done\n'
-    + '__nomarchy_pkg_has() { [[ -n ${__nomarchy_pkgs[$1]-} ]] && return 0; '
+    + 'for __dolerite_pkg in "${__dolerite_pkg_names[@]}"; do __dolerite_pkgs[$__dolerite_pkg]=1; done\n'
+    + '__dolerite_pkg_has() { [[ -n ${__dolerite_pkgs[$1]-} ]] && return 0; '
     + '[[ $1 == *[\\<\\>=]* ]] && { pacman -Q "$1" &>/dev/null; return; }; return 1; }\n'
-    + 'nomarchy-pkg-present() { local p; for p in "$@"; do __nomarchy_pkg_has "$p" || return 1; done; return 0; }\n'
-    + 'nomarchy-pkg-missing() { local p; for p in "$@"; do __nomarchy_pkg_has "$p" || return 0; done; return 1; }\n'
-    + 'nomarchy-cmd-present() { local c; for c in "$@"; do command -v "$c" &>/dev/null || return 1; done; return 0; }\n'
-    + 'nomarchy-cmd-missing() { local c; for c in "$@"; do command -v "$c" &>/dev/null || return 0; done; return 1; }\n'
+    + 'dolerite-pkg-present() { local p; for p in "$@"; do __dolerite_pkg_has "$p" || return 1; done; return 0; }\n'
+    + 'dolerite-pkg-missing() { local p; for p in "$@"; do __dolerite_pkg_has "$p" || return 0; done; return 1; }\n'
+    + 'dolerite-cmd-present() { local c; for c in "$@"; do command -v "$c" &>/dev/null || return 1; done; return 0; }\n'
+    + 'dolerite-cmd-missing() { local c; for c in "$@"; do command -v "$c" &>/dev/null || return 0; done; return 1; }\n'
 }
 
 // Substitute the captured answer into the expression rather than shadowing
@@ -539,8 +539,8 @@ function guardPrelude(guards) {
     // The guards arrive already substituted, so what marks a reader as wanted
     // is the slot standing in for it, not the call it replaced.
     if (guards.indexOf(guardReaderSlot(i)) < 0) continue
-    var value = "__nomarchy_read_" + i
-    var fd = "__nomarchy_read_fd_" + i
+    var value = "__dolerite_read_" + i
+    var fd = "__dolerite_read_fd_" + i
     start += "exec {" + fd + "}< <(" + GUARD_READERS[i] + " 2>/dev/null)\n"
     // `|| :` because read reports the EOF it stops at, and a login shell may
     // have turned on errexit.
@@ -553,7 +553,7 @@ function guardPrelude(guards) {
 }
 
 function guardReaderSlot(index) {
-  return "${__nomarchy_read_" + index + "}"
+  return "${__dolerite_read_" + index + "}"
 }
 
 function substituteGuardReaders(expression) {
@@ -610,11 +610,11 @@ function guardScript(items) {
     groups[group] = (groups[group] || "") + lines[j]
   }
 
-  var script = guardPrelude(lines.join("")) + "__nomarchy_groups=()\n"
-  for (var k = 0; k < groups.length; k++) script += "{\n" + groups[k] + "} &\n__nomarchy_groups+=($!)\n"
-  return script + "__nomarchy_failed=0\n"
-    + 'for __nomarchy_group in "${__nomarchy_groups[@]}"; do wait "$__nomarchy_group" || __nomarchy_failed=1; done\n'
-    + "((__nomarchy_failed == 0))\n"
+  var script = guardPrelude(lines.join("")) + "__dolerite_groups=()\n"
+  for (var k = 0; k < groups.length; k++) script += "{\n" + groups[k] + "} &\n__dolerite_groups+=($!)\n"
+  return script + "__dolerite_failed=0\n"
+    + 'for __dolerite_group in "${__dolerite_groups[@]}"; do wait "$__dolerite_group" || __dolerite_failed=1; done\n'
+    + "((__dolerite_failed == 0))\n"
 }
 
 // An action that only asks this shell to summon one of its own plugins can be
@@ -622,7 +622,7 @@ function guardScript(items) {
 // bare call, such as a second command or a shell-expanded payload, is left to
 // bash.
 function summonAction(action) {
-  var match = /^nomarchy-shell shell summon ([A-Za-z0-9._-]+)(?: '([^']*)')?$/.exec(String(action || ""))
+  var match = /^dolerite-shell shell summon ([A-Za-z0-9._-]+)(?: '([^']*)')?$/.exec(String(action || ""))
   if (!match) return null
   return { id: match[1], payload: match[2] || "{}" }
 }

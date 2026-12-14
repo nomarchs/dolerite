@@ -1,10 +1,10 @@
--- Hyprland bootstrap for Nomarchy's Lua module path.
+-- Hyprland bootstrap for Dolerite's Lua module path.
 
 local home = os.getenv("HOME")
 local reload_prefixes = {
   "default.hypr",
   "hypr",
-  "nomarchy.current.theme",
+  "dolerite.current.theme",
 }
 
 local function should_reload_module(module)
@@ -29,11 +29,11 @@ for _, module in ipairs(modules_to_reload) do
 end
 
 -- Load generated state from ~/.local/state, user modules from ~/.config, and
--- Nomarchy defaults from $NOMARCHY_PATH.
+-- Dolerite defaults from $DOLERITE_PATH.
 package.path = home
   .. "/.local/state/?.lua;"
   .. home
   .. "/.config/?.lua;"
-  .. (os.getenv("NOMARCHY_PATH") or "/usr/share/nomarchy")
+  .. (os.getenv("DOLERITE_PATH") or "/usr/share/dolerite")
   .. "/?.lua;"
   .. package.path

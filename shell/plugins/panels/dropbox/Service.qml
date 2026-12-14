@@ -8,7 +8,7 @@ Item {
   id: root
 
   property var settings: ({})
-  property string nomarchyPath: Quickshell.env("NOMARCHY_PATH")
+  property string doleritePath: Quickshell.env("DOLERITE_PATH")
 
   property bool installed: false
   property bool running: false
@@ -34,7 +34,7 @@ Item {
 
   readonly property int refreshIntervalSec: intSetting("refreshIntervalSec", 60, 10, 3600)
   readonly property bool busy: statusProcess.running || loginProcess.running || controlProcess.running
-  readonly property string helperPath: (nomarchyPath || "") + "/shell/plugins/panels/dropbox/status.py"
+  readonly property string helperPath: (doleritePath || "") + "/shell/plugins/panels/dropbox/status.py"
 
   property string _statusOutput: ""
   property string _statusError: ""

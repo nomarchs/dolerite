@@ -1,0 +1,8 @@
+#!/bin/bash
+
+# dolerite:summary=Open Voxtype configuration
+
+set -e
+
+dolerite-launch-floating-terminal-with-presentation "voxtype configure"
+dolerite-restart-shell

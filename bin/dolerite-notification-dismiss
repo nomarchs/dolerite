@@ -1,0 +1,11 @@
+#!/bin/bash
+
+# dolerite:summary=Dismiss a notification by summary substring. Used by the first-run notifications to dismiss them after clicking for action.
+# dolerite:args=<summary>
+
+if (($# == 0)); then
+  echo "Usage: dolerite-notification-dismiss <summary>"
+  exit 1
+fi
+
+dolerite-shell -q notifications dismiss "$1"

@@ -1,0 +1,6 @@
+#!/bin/bash
+
+# dolerite:summary=Enable, disable, or toggle the touch functionality of the screen
+# dolerite:args=[on|off|toggle]
+
+exec dolerite-toggle-input-device touchscreen "${1:-toggle}"

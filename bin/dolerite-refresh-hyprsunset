@@ -1,0 +1,6 @@
+#!/bin/bash
+
+# dolerite:summary=Overwrite the user config for hyprsunset with the Dolerite default and restart the service.
+
+dolerite-refresh-config hypr/hyprsunset.conf
+dolerite-restart-hyprsunset

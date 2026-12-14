@@ -1,6 +1,6 @@
 # Prompt
 
-Nomarchy ships with a minimal [Starship](https://starship.rs/) prompt by default. It leaves out the user, because on your own computer that's always you, and the time, because the clock is always in the top bar.
+Dolerite ships with a minimal [Starship](https://starship.rs/) prompt by default. It leaves out the user, because on your own computer that's always you, and the time, because the clock is always in the top bar.
 
  ![prompt](images/prompt.webp)
 

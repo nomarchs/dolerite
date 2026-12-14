@@ -1,0 +1,10 @@
+#!/bin/bash
+
+# dolerite:summary=Wake displays and restore brightness after idle
+# dolerite:group=system
+# dolerite:name=wake
+# dolerite:examples=dolerite system wake
+
+dolerite-brightness-display on
+dolerite-brightness-keyboard restore
+dolerite-hyprland-monitor-clamshell >/dev/null 2>&1 || true

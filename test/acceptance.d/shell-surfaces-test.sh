@@ -8,73 +8,73 @@ open_and_close() {
   local name="$1" plugin="$2" namespace="$3" payload="${4:-}"
 
   if [[ -n $payload ]]; then
-    nomarchy-shell shell summon "$plugin" "$payload" >/dev/null
+    dolerite-shell shell summon "$plugin" "$payload" >/dev/null
   else
-    nomarchy-shell shell summon "$plugin" >/dev/null
+    dolerite-shell shell summon "$plugin" >/dev/null
   fi
 
   wait_until "$name opens" 15 layer_present "$namespace"
   sleep 1
   screenshot "success-$name-open"
 
-  nomarchy-shell shell hide "$plugin" >/dev/null
+  dolerite-shell shell hide "$plugin" >/dev/null
   wait_until "$name closes" 15 layer_absent "$namespace"
 }
 
 # Search and select an emoji. The host harness separately proves the shortcut
 # with a QMP hardware key chord, while this test focuses on UI behavior.
-nomarchy-shell shell summon nomarchy.emojis >/dev/null
-wait_until "emoji picker opens" 15 layer_on_overlay "nomarchy-emojis"
+dolerite-shell shell summon dolerite.emojis >/dev/null
+wait_until "emoji picker opens" 15 layer_on_overlay "dolerite-emojis"
 wtype "rocket"
 sleep 1
 screenshot "success-emoji-picker-search"
 wtype -k Return
-wait_until "emoji picker selection closes" 15 layer_absent "nomarchy-emojis"
+wait_until "emoji picker selection closes" 15 layer_absent "dolerite-emojis"
 
 # Seed two clipboard entries, search for the older one, and copy it back out.
-clipboard_token="Nomarchy acceptance clipboard $(date +%s)"
+clipboard_token="Dolerite acceptance clipboard $(date +%s)"
 printf '%s' "$clipboard_token" | wl-copy
-wait_until "clipboard history captures test text" 15 grep -Fq "$clipboard_token" "$HOME/.local/state/nomarchy/clipboard-history.json"
+wait_until "clipboard history captures test text" 15 grep -Fq "$clipboard_token" "$HOME/.local/state/dolerite/clipboard-history.json"
 printf '%s' "clipboard decoy" | wl-copy
 sleep 1
 
-nomarchy-shell shell summon nomarchy.clipboard >/dev/null
-wait_until "clipboard opens" 15 layer_on_overlay "nomarchy-clipboard"
+dolerite-shell shell summon dolerite.clipboard >/dev/null
+wait_until "clipboard opens" 15 layer_on_overlay "dolerite-clipboard"
 wtype "$clipboard_token"
-wait_until "clipboard search finds test text" 15 screen_contains "Nomarchy acceptance clipboard"
+wait_until "clipboard search finds test text" 15 screen_contains "Dolerite acceptance clipboard"
 screenshot "success-clipboard-search"
 wtype -M shift -k Return -m shift
-wait_until "clipboard selection closes" 15 layer_absent "nomarchy-clipboard"
+wait_until "clipboard selection closes" 15 layer_absent "dolerite-clipboard"
 wait_until "clipboard selection restores test text" 15 bash -c '[[ $(wl-paste --no-newline) == "$1" ]]' _ "$clipboard_token"
 
 # Exercise the system branch without invoking any destructive action.
-nomarchy-shell shell summon nomarchy.menu '{"menu":"system"}' >/dev/null
-wait_until "system menu opens" 15 layer_on_overlay "nomarchy-menu"
+dolerite-shell shell summon dolerite.menu '{"menu":"system"}' >/dev/null
+wait_until "system menu opens" 15 layer_on_overlay "dolerite-menu"
 wait_until "system menu content is visible" 15 screen_contains "Shutdown"
 screenshot "success-system-menu"
 wtype -k Escape
-wait_until "system menu closes" 15 layer_absent "nomarchy-menu"
+wait_until "system menu closes" 15 layer_absent "dolerite-menu"
 
 # Preview both visual selectors and cancel without changing user state. These
 # cover thumbnail generation, the image-grid overlay, and current selection.
-launch_app "nomarchy-theme-bg-switcher"
-wait_until "background selector opens" 30 layer_on_overlay "nomarchy-image-selector"
+launch_app "dolerite-theme-bg-switcher"
+wait_until "background selector opens" 30 layer_on_overlay "dolerite-image-selector"
 sleep 1
 screenshot "success-background-selector"
 wtype -k Escape
-wait_until "background selector closes" 15 layer_absent "nomarchy-image-selector"
+wait_until "background selector closes" 15 layer_absent "dolerite-image-selector"
 
-launch_app "nomarchy-theme-switcher"
-wait_until "theme selector opens" 30 layer_on_overlay "nomarchy-image-selector"
+launch_app "dolerite-theme-switcher"
+wait_until "theme selector opens" 30 layer_on_overlay "dolerite-image-selector"
 sleep 1
 screenshot "success-theme-selector"
 wtype -k Escape
-wait_until "theme selector closes" 15 layer_absent "nomarchy-image-selector"
+wait_until "theme selector closes" 15 layer_absent "dolerite-image-selector"
 
 # Walk the reminder flow through each input screen, but dismiss before it
 # schedules a real timer in the test user's session.
-nomarchy-shell shell summon nomarchy.reminders >/dev/null
-wait_until "reminder flow opens" 15 layer_on_overlay "nomarchy-reminders"
+dolerite-shell shell summon dolerite.reminders >/dev/null
+wait_until "reminder flow opens" 15 layer_on_overlay "dolerite-reminders"
 screenshot "success-reminder-01-minutes-prompt"
 wtype "5"
 sleep 1
@@ -83,17 +83,17 @@ wtype -k Return
 wait_until "reminder message prompt opens" 15 screen_contains "Reminder message"
 screenshot "success-reminder-03-message-prompt"
 wtype -k Escape
-wait_until "reminder flow closes" 15 layer_absent "nomarchy-reminders"
+wait_until "reminder flow closes" 15 layer_absent "dolerite-reminders"
 
 # Render a real shell notification and clear it through the notification IPC.
-nomarchy-shell notifications dismissAll >/dev/null
-nomarchy-notification-send "Acceptance notification" "Shell notification rendering" --expire-time=15000
-wait_until "notification popup opens" 15 layer_present "nomarchy-notifications"
+dolerite-shell notifications dismissAll >/dev/null
+dolerite-notification-send "Acceptance notification" "Shell notification rendering" --expire-time=15000
+wait_until "notification popup opens" 15 layer_present "dolerite-notifications"
 wait_until "notification content is visible" 15 screen_contains "Acceptance notification"
 screenshot "success-notification-popup"
-nomarchy-shell notifications dismissAll >/dev/null
+dolerite-shell notifications dismissAll >/dev/null
 # The notification surface stays mapped while idle, so wait for the count.
-notifications_cleared() { [[ $(nomarchy-shell notifications count) == "0" ]]; }
+notifications_cleared() { [[ $(dolerite-shell notifications count) == "0" ]]; }
 wait_until "notification popup closes" 15 notifications_cleared
 
 # The menu's Apps submenu does the full launcher loop: open, search by
@@ -102,8 +102,8 @@ if window_present "(?i)omawrite" >/dev/null 2>&1; then
   fail "app launch test starts with no Omawrite window" "an Omawrite window is already open"
 fi
 
-nomarchy-menu summon apps >/dev/null
-wait_until "apps menu opens" 15 layer_on_overlay "nomarchy-menu"
+dolerite-menu summon apps >/dev/null
+wait_until "apps menu opens" 15 layer_on_overlay "dolerite-menu"
 sleep 1
 screenshot "success-apps-menu-open"
 
@@ -113,7 +113,7 @@ screenshot "success-apps-menu-search"
 wtype -k Return
 
 wait_until "apps menu launches the top search hit" 60 window_present "(?i)omawrite"
-wait_until "apps menu closes after launching" 15 layer_absent "nomarchy-menu"
+wait_until "apps menu closes after launching" 15 layer_absent "dolerite-menu"
 
 close_windows "(?i)omawrite"
 wait_until "Omawrite window closes" 30 window_absent "(?i)omawrite"

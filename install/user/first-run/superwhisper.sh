@@ -7,6 +7,6 @@
 
 set -e
 
-if nomarchy-pkg-present superwhisper-bin && [[ $(nomarchy-default-dictation 2>/dev/null) == "superwhisper" ]]; then
-  nomarchy-install-dictation-superwhisper --background
+if dolerite-pkg-present superwhisper-bin && [[ $(dolerite-default-dictation 2>/dev/null) == "superwhisper" ]]; then
+  dolerite-install-dictation-superwhisper --background
 fi

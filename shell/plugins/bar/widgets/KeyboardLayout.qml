@@ -8,7 +8,7 @@ import "KeyboardLayoutModel.js" as KeyboardLayoutModel
 
 BarWidget {
   id: root
-  moduleName: "nomarchy.keyboard-layout"
+  moduleName: "dolerite.keyboard-layout"
 
 
   property string layoutFull: ""

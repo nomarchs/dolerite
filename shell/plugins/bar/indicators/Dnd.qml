@@ -5,7 +5,7 @@ import qs.Ui
 BarIndicator {
   id: root
 
-  readonly property var notificationService: bar?.shell?.firstPartyServiceFor("nomarchy.notifications")
+  readonly property var notificationService: bar?.shell?.firstPartyServiceFor("dolerite.notifications")
   readonly property bool dnd: notificationService ? notificationService.doNotDisturb : false
 
   active: dnd

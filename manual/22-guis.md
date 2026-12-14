@@ -20,7 +20,7 @@ Obsidian is free for all purposes, including personal, commercial, and non-profi
 
 Obsidian also offers a [commercial add-on for syncing](https://obsidian.md/sync) with mobile apps on iOS and Android. (https://obsidian.md/pricing).
 
-You start Obsidian with `Super + Shift + O`. To use theme syncing, you must select the `Nomarchy` theme under settings.
+You start Obsidian with `Super + Shift + O`. To use theme syncing, you must select the `Dolerite` theme under settings.
 
 ## Omawrite
 
@@ -44,18 +44,18 @@ You start Aether via the application launcher (`Super + Space`).
 
 [LocalSend](https://localsend.org/) lets you send files to other devices on the same network running the app, like Apple's AirDrop. It's cross-platform, though, so you can send files to and from Windows, macOS, Android, iOS, and of course Linux.
 
-You can open the Share menu on `Super + Ctrl + S` or under _Trigger > Share_ in the Nomarchy menu. It gives you four options:
+You can open the Share menu on `Super + Ctrl + S` or under _Trigger > Share_ in the Dolerite menu. It gives you four options:
 
 - **Clipboard** sends whatever you've copied as a text file. Great for getting a link or a snippet onto your phone without emailing yourself.
 - **File** opens a file picker where you can select several at once.
 - **Folder** sends an entire directory.
 - **Receive** opens LocalSend proper so another device can send something to you.
 
-The same thing works from the terminal with `nomarchy share clipboard`, `nomarchy share file [path]`, and `nomarchy share folder [path]`. Leave the path off and you get the picker.
+The same thing works from the terminal with `dolerite share clipboard`, `dolerite share file [path]`, and `dolerite share folder [path]`. Leave the path off and you get the picker.
 
 You can also send straight from the file manager: right-click any selection in Nautilus and pick _Send via LocalSend_.
 
-Nomarchy's firewall is closed by default except for LocalSend's port, so this works out of the box on a fresh install. See [security](48-security.md).
+Dolerite's firewall is closed by default except for LocalSend's port, so this works out of the box on a fresh install. See [security](48-security.md).
 
 ## LibreOffice
 
@@ -65,7 +65,7 @@ You start LibreOffice via the application launcher (`Super + Space`).
 
 ## Hype
 
-[Hype](https://github.com/omacom/hype) is a dead-simple presentation app from the Omarchy project. Your deck is a single Markdown file with its images and videos beside it: write each slide below a live preview, drag slides into order, then present fullscreen or export to PDF and PowerPoint. It even picks up your Nomarchy theme.
+[Hype](https://github.com/omacom/hype) is a dead-simple presentation app from the Omarchy project. Your deck is a single Markdown file with its images and videos beside it: write each slide below a live preview, drag slides into order, then present fullscreen or export to PDF and PowerPoint. It even picks up your Dolerite theme.
 
 You start Hype via the application launcher (`Super + Space`). Press `?` inside it to see every shortcut.
 
@@ -85,7 +85,7 @@ You start Omacalc with `Super + Shift + Q` (or the calculator key, if your keybo
 
 [Signal](https://signal.org/) is the pioneer of E2E encrypted messaging, and a great communication option for anyone who'd prefer not to go through one of the big tech conglomerates.
 
-You start Signal with `Super + Shift + G`. It's not part of the base install, so the first time you hit that, Nomarchy will offer to install it for you (it's also under _Install > Service_ in the Nomarchy menu).
+You start Signal with `Super + Shift + G`. It's not part of the base install, so the first time you hit that, Dolerite will offer to install it for you (it's also under _Install > Service_ in the Dolerite menu).
 
 ## mpv
 

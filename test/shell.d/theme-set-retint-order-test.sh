@@ -7,11 +7,11 @@ source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/base-test.sh"
 test_tmp=$(mktemp -d)
 trap 'touch "$test_tmp/release" "$test_tmp/intro-done"; rm -rf "$test_tmp"' EXIT
 home="$test_tmp/home"
-state="$home/.local/state/nomarchy/current"
-themes="$home/.config/nomarchy/themes"
+state="$home/.local/state/dolerite/current"
+themes="$home/.config/dolerite/themes"
 commands="$test_tmp/bin"
 log="$test_tmp/commands"
-mkdir -p "$state" "$commands" "$home/.local/state/nomarchy/theme-backgrounds"
+mkdir -p "$state" "$commands" "$home/.local/state/dolerite/theme-backgrounds"
 for theme in alpha beta; do
   mkdir -p "$themes/$theme/backgrounds/intros"
   cp "$ROOT/themes/tokyo-night/colors.toml" "$themes/$theme/colors.toml"
@@ -29,7 +29,7 @@ ln -s "$state/theme/backgrounds/1-sky.webp" "$state/background"
 cat >"$commands/retint" <<'STUB'
 #!/bin/bash
 name=${0##*/}
-if [[ $name == nomarchy-theme-set-browser ]]; then
+if [[ $name == dolerite-theme-set-browser ]]; then
   theme=$(<"$TEST_STATE/theme.name")
   if [[ -z ${TEST_HOLD_THEME:-} || ($theme == "$TEST_HOLD_THEME" && ! -f $TEST_TMP/held) ]]; then
     touch "$TEST_TMP/held"
@@ -47,7 +47,7 @@ fi
 echo "$name" >>"$TEST_LOG"
 # With TEST_SLOW_HOOK_THEME, that theme's hook writes to stderr only once the
 # test says a later batch is done.
-if [[ $name == nomarchy-hook && -n ${TEST_SLOW_HOOK_THEME:-} && $2 == "$TEST_SLOW_HOOK_THEME" ]]; then
+if [[ $name == dolerite-hook && -n ${TEST_SLOW_HOOK_THEME:-} && $2 == "$TEST_SLOW_HOOK_THEME" ]]; then
   touch "$TEST_TMP/slow-hook-started"
   for attempt in {1..250}; do
     [[ ! -f $TEST_TMP/later-batch-done ]] || break
@@ -56,24 +56,24 @@ if [[ $name == nomarchy-hook && -n ${TEST_SLOW_HOOK_THEME:-} && $2 == "$TEST_SLO
   echo "late output from the $2 hook" >&2
 fi
 # With TEST_HOOK_SWITCH, the theme-set hook switches to that theme itself.
-if [[ $name == nomarchy-hook && -n ${TEST_HOOK_SWITCH:-} && $2 != "$TEST_HOOK_SWITCH" ]]; then
-  NOMARCHY_THEME_WAIT=1 /bin/bash "$TEST_ROOT/bin/nomarchy-theme-set" "$TEST_HOOK_SWITCH" </dev/null >/dev/null 2>&1
+if [[ $name == dolerite-hook && -n ${TEST_HOOK_SWITCH:-} && $2 != "$TEST_HOOK_SWITCH" ]]; then
+  DOLERITE_THEME_WAIT=1 /bin/bash "$TEST_ROOT/bin/dolerite-theme-set" "$TEST_HOOK_SWITCH" </dev/null >/dev/null 2>&1
 fi
 # The VS Code retint fails, except for TEST_VSCODE_OK_THEME.
-[[ $name != nomarchy-theme-set-vscode || $(<"$TEST_STATE/theme.name") == "${TEST_VSCODE_OK_THEME:-}" ]]
+[[ $name != dolerite-theme-set-vscode || $(<"$TEST_STATE/theme.name") == "${TEST_VSCODE_OK_THEME:-}" ]]
 STUB
 cat >"$commands/noop" <<'STUB'
 #!/bin/bash
 exit 0
 STUB
 chmod +x "$commands/retint" "$commands/noop"
-for command in "$ROOT"/bin/nomarchy-restart-* "$ROOT"/bin/nomarchy-theme-set-* nomarchy-hook nomarchy-theme-bg-cache; do
+for command in "$ROOT"/bin/dolerite-restart-* "$ROOT"/bin/dolerite-theme-set-* dolerite-hook dolerite-theme-bg-cache; do
   ln -sf retint "$commands/${command##*/}"
 done
-for command in nomarchy-theme-set-templates nomarchy-theme-set-herdr-machines; do
+for command in dolerite-theme-set-templates dolerite-theme-set-herdr-machines; do
   ln -sf noop "$commands/$command"
 done
-cat >"$commands/nomarchy-notification-send" <<'STUB'
+cat >"$commands/dolerite-notification-send" <<'STUB'
 #!/bin/bash
 echo "notify: $*" >>"$TEST_LOG"
 STUB
@@ -84,7 +84,7 @@ STUB
 # The new theme's intro stays on screen until the test lets it finish. While
 # $TEST_TMP/intro-hold exists, beta's intro keeps playing even after another
 # theme replaced it.
-cat >"$commands/nomarchy-shell" <<'STUB'
+cat >"$commands/dolerite-shell" <<'STUB'
 #!/bin/bash
 if [[ $2 == "themeIntroStatus" && -f $TEST_TMP/intro-hold ]]; then
   if [[ $(<"$TEST_STATE/theme.name") == "beta" && $3 == "$(stat -Lc '%d:%i' "$TEST_STATE/theme")" ]]; then
@@ -105,7 +105,7 @@ cat >"$commands/owe" <<'STUB'
 #!/bin/bash
 [[ $1 != "render" ]]
 STUB
-chmod +x "$commands/nomarchy-notification-send" "$commands/hyprctl" "$commands/nomarchy-shell" "$commands/owe"
+chmod +x "$commands/dolerite-notification-send" "$commands/hyprctl" "$commands/dolerite-shell" "$commands/owe"
 
 set_theme() {
   : >"$log"
@@ -113,9 +113,9 @@ set_theme() {
 }
 
 switch_theme() {
-  HOME="$home" NOMARCHY_PATH="$ROOT" PATH="$commands:$ROOT/bin:$PATH" XDG_RUNTIME_DIR="$test_tmp" \
+  HOME="$home" DOLERITE_PATH="$ROOT" PATH="$commands:$ROOT/bin:$PATH" XDG_RUNTIME_DIR="$test_tmp" \
     TEST_LOG="$log" TEST_TMP="$test_tmp" TEST_STATE="$state" TEST_ROOT="$ROOT" \
-    /bin/bash "$ROOT/bin/nomarchy-theme-set" "$1" </dev/null >"$test_tmp/stdout" 2>"$test_tmp/stderr" ||
+    /bin/bash "$ROOT/bin/dolerite-theme-set" "$1" </dev/null >"$test_tmp/stdout" 2>"$test_tmp/stderr" ||
     fail "theme selection completes" "$(cat "$test_tmp/stderr")"
 }
 
@@ -138,57 +138,57 @@ wait_logged() {
 
 wait_for_detached_work() {
   for attempt in {1..250}; do
-    pgrep -f "^/bin/bash $ROOT/bin/nomarchy-theme-set (alpha|beta)\$" >/dev/null || return 0
+    pgrep -f "^/bin/bash $ROOT/bin/dolerite-theme-set (alpha|beta)\$" >/dev/null || return 0
     sleep 0.02
   done
   fail "the detached retints finish"
 }
 
 set_theme beta
-for command in nomarchy-restart-terminal nomarchy-theme-set-foot nomarchy-theme-set-tmux nomarchy-restart-btop; do
+for command in dolerite-restart-terminal dolerite-theme-set-foot dolerite-theme-set-tmux dolerite-restart-btop; do
   grep -qx "$command" "$log" || fail "$command retints before the switch returns, while the intro plays" "$(cat "$log")"
 done
-! grep -qx 'nomarchy-theme-set-gnome' "$log" || fail "other apps wait for the intro to finish its reveal"
-! grep -qx 'nomarchy-theme-bg-cache' "$log" || fail "thumbnail warmup waits for the intro to finish its reveal"
-! grep -qx 'nomarchy-hook' "$log" || fail "the theme-set hook waits for the other retints"
+! grep -qx 'dolerite-theme-set-gnome' "$log" || fail "other apps wait for the intro to finish its reveal"
+! grep -qx 'dolerite-theme-bg-cache' "$log" || fail "thumbnail warmup waits for the intro to finish its reveal"
+! grep -qx 'dolerite-hook' "$log" || fail "the theme-set hook waits for the other retints"
 touch "$test_tmp/intro-done"
-wait_logged '^nomarchy-theme-set-gnome$' "other apps retint once the intro has revealed"
-wait_logged '^nomarchy-theme-bg-cache$' "thumbnail warmup starts once the intro has revealed"
-! grep -qx 'nomarchy-theme-set-browser' "$log" || fail "the held browser retint is still running"
+wait_logged '^dolerite-theme-set-gnome$' "other apps retint once the intro has revealed"
+wait_logged '^dolerite-theme-bg-cache$' "thumbnail warmup starts once the intro has revealed"
+! grep -qx 'dolerite-theme-set-browser' "$log" || fail "the held browser retint is still running"
 touch "$test_tmp/release"
-wait_logged '^nomarchy-hook$' "the theme-set hook runs after the other retints"
-wait_logged '^notify: .*nomarchy-theme-set-vscode failed' "a failed detached retint is reported in a notification"
+wait_logged '^dolerite-hook$' "the theme-set hook runs after the other retints"
+wait_logged '^notify: .*dolerite-theme-set-vscode failed' "a failed detached retint is reported in a notification"
 wait_for_detached_work
-grep -q 'Theme retint failed: nomarchy-theme-set-vscode' "$home/.local/state/nomarchy/theme-set.log" ||
+grep -q 'Theme retint failed: dolerite-theme-set-vscode' "$home/.local/state/dolerite/theme-set.log" ||
   fail "a failed detached retint is named in the theme-set log"
 pass "terminals retint during an intro and the other apps follow without holding up the switch"
 
 rm -f "$test_tmp/release"
-NOMARCHY_THEME_SKIP_BACKGROUND=1 set_theme beta
-grep -qx 'nomarchy-restart-hyprctl' "$log" || fail "a switch without an intro reloads Hyprland before returning"
-! grep -qx 'nomarchy-theme-set-browser' "$log" || fail "the browser retint does not hold up the switch"
+DOLERITE_THEME_SKIP_BACKGROUND=1 set_theme beta
+grep -qx 'dolerite-restart-hyprctl' "$log" || fail "a switch without an intro reloads Hyprland before returning"
+! grep -qx 'dolerite-theme-set-browser' "$log" || fail "the browser retint does not hold up the switch"
 touch "$test_tmp/release"
 wait_for_detached_work
 pass "a switch without an intro reloads Hyprland with the terminals"
 
 rm -f "$test_tmp/release"
 (sleep 0.3; touch "$test_tmp/release") &
-NOMARCHY_THEME_WAIT=1 NOMARCHY_THEME_SKIP_BACKGROUND=1 set_theme beta
+DOLERITE_THEME_WAIT=1 DOLERITE_THEME_SKIP_BACKGROUND=1 set_theme beta
 wait
-for command in nomarchy-theme-set-browser nomarchy-hook; do
-  grep -qx "$command" "$log" || fail "NOMARCHY_THEME_WAIT=1 returns only after $command" "$(cat "$log")"
+for command in dolerite-theme-set-browser dolerite-hook; do
+  grep -qx "$command" "$log" || fail "DOLERITE_THEME_WAIT=1 returns only after $command" "$(cat "$log")"
 done
-grep -q 'Theme retint failed: nomarchy-theme-set-vscode' "$test_tmp/stderr" || fail "a waited-for failure is named on stderr"
+grep -q 'Theme retint failed: dolerite-theme-set-vscode' "$test_tmp/stderr" || fail "a waited-for failure is named on stderr"
 ! grep -q '^notify: ' "$log" || fail "a waited-for failure is not also a notification"
-pass "NOMARCHY_THEME_WAIT=1 waits for every retint and reports failures on stderr"
+pass "DOLERITE_THEME_WAIT=1 waits for every retint and reports failures on stderr"
 
 # Alpha's browser retint is slow. Beta, picked meanwhile, must not finish first
 # and then be overwritten by alpha's late write.
 rm -f "$test_tmp/release" "$test_tmp/held"
-TEST_HOLD_THEME=alpha NOMARCHY_THEME_SKIP_BACKGROUND=1 set_theme alpha
+TEST_HOLD_THEME=alpha DOLERITE_THEME_SKIP_BACKGROUND=1 set_theme alpha
 wait_held
 (sleep 0.3; touch "$test_tmp/release") &
-TEST_HOLD_THEME=alpha NOMARCHY_THEME_WAIT=1 NOMARCHY_THEME_SKIP_BACKGROUND=1 switch_theme beta
+TEST_HOLD_THEME=alpha DOLERITE_THEME_WAIT=1 DOLERITE_THEME_SKIP_BACKGROUND=1 switch_theme beta
 wait
 wait_for_detached_work
 [[ $(grep '^browser-for ' "$log" | tr '\n' ' ') == "browser-for alpha browser-for beta " ]] ||
@@ -198,24 +198,24 @@ pass "retint batches from quick switches run in order"
 # Beta and then alpha are picked while alpha's first batch holds the retints.
 # Beta's batch finds its theme already replaced and leaves the apps alone.
 rm -f "$test_tmp/release" "$test_tmp/held"
-TEST_HOLD_THEME=alpha NOMARCHY_THEME_SKIP_BACKGROUND=1 set_theme alpha
+TEST_HOLD_THEME=alpha DOLERITE_THEME_SKIP_BACKGROUND=1 set_theme alpha
 wait_held
-TEST_HOLD_THEME=alpha NOMARCHY_THEME_SKIP_BACKGROUND=1 switch_theme beta
-TEST_HOLD_THEME=alpha NOMARCHY_THEME_SKIP_BACKGROUND=1 switch_theme alpha
+TEST_HOLD_THEME=alpha DOLERITE_THEME_SKIP_BACKGROUND=1 switch_theme beta
+TEST_HOLD_THEME=alpha DOLERITE_THEME_SKIP_BACKGROUND=1 switch_theme alpha
 touch "$test_tmp/release"
 wait_for_detached_work
 [[ $(grep '^browser-for ' "$log" | tr '\n' ' ') == "browser-for alpha browser-for alpha " ]] ||
   fail "a batch whose theme was replaced while it waited skips its retints" "$(cat "$log")"
-(( $(grep -cx 'nomarchy-hook' "$log") == 3 )) || fail "every switch still runs the theme-set hook" "$(cat "$log")"
+(( $(grep -cx 'dolerite-hook' "$log") == 3 )) || fail "every switch still runs the theme-set hook" "$(cat "$log")"
 pass "a superseded retint batch leaves the apps to the newer theme"
 
 # A theme-set hook that switches the theme waits for that switch's retints,
 # which must not wait in turn for the batch that ran the hook.
 rm -f "$test_tmp/release" "$test_tmp/held"
 touch "$test_tmp/release"
-TEST_HOOK_SWITCH=beta NOMARCHY_THEME_SKIP_BACKGROUND=1 set_theme alpha
+TEST_HOOK_SWITCH=beta DOLERITE_THEME_SKIP_BACKGROUND=1 set_theme alpha
 for attempt in {1..250}; do
-  (( $(grep -cx 'nomarchy-hook' "$log") >= 2 )) && break
+  (( $(grep -cx 'dolerite-hook' "$log") >= 2 )) && break
   sleep 0.02
 done
 wait_for_detached_work
@@ -227,22 +227,22 @@ pass "a theme-set hook can switch the theme without deadlocking the retints"
 # late output must not write over what beta's batch reported.
 rm -f "$test_tmp/held" "$test_tmp/slow-hook-started" "$test_tmp/later-batch-done"
 touch "$test_tmp/release"
-TEST_VSCODE_OK_THEME=alpha TEST_SLOW_HOOK_THEME=alpha NOMARCHY_THEME_SKIP_BACKGROUND=1 set_theme alpha
+TEST_VSCODE_OK_THEME=alpha TEST_SLOW_HOOK_THEME=alpha DOLERITE_THEME_SKIP_BACKGROUND=1 set_theme alpha
 for attempt in {1..250}; do
   [[ ! -f $test_tmp/slow-hook-started ]] || break
   sleep 0.02
 done
-TEST_VSCODE_OK_THEME=alpha TEST_SLOW_HOOK_THEME=alpha NOMARCHY_THEME_SKIP_BACKGROUND=1 switch_theme beta
+TEST_VSCODE_OK_THEME=alpha TEST_SLOW_HOOK_THEME=alpha DOLERITE_THEME_SKIP_BACKGROUND=1 switch_theme beta
 for attempt in {1..250}; do
   (( $(grep -c '^notify: ' "$log") >= 1 )) && break
   sleep 0.02
 done
 touch "$test_tmp/later-batch-done"
 wait_for_detached_work
-grep -qx 'Theme retint failed: nomarchy-theme-set-vscode' "$home/.local/state/nomarchy/theme-set.log" ||
-  fail "an older batch's late output leaves the newer batch's report intact" "$(cat "$home/.local/state/nomarchy/theme-set.log")"
-grep -qx 'late output from the alpha hook' "$home/.local/state/nomarchy/theme-set.log" ||
-  fail "an older batch's late output is still logged" "$(cat "$home/.local/state/nomarchy/theme-set.log")"
+grep -qx 'Theme retint failed: dolerite-theme-set-vscode' "$home/.local/state/dolerite/theme-set.log" ||
+  fail "an older batch's late output leaves the newer batch's report intact" "$(cat "$home/.local/state/dolerite/theme-set.log")"
+grep -qx 'late output from the alpha hook' "$home/.local/state/dolerite/theme-set.log" ||
+  fail "an older batch's late output is still logged" "$(cat "$home/.local/state/dolerite/theme-set.log")"
 pass "overlapping batches append to the theme-set log"
 
 # Beta's batch waits out its intro while alpha is picked and alpha's batch
@@ -250,7 +250,7 @@ pass "overlapping batches append to the theme-set log"
 # log the notification points to.
 rm -f "$test_tmp/release" "$test_tmp/held" "$test_tmp/intro-done"
 touch "$test_tmp/release"
-NOMARCHY_THEME_SKIP_BACKGROUND=1 set_theme alpha
+DOLERITE_THEME_SKIP_BACKGROUND=1 set_theme alpha
 wait_for_detached_work
 touch "$test_tmp/intro-hold"
 set_theme beta
@@ -259,12 +259,12 @@ for attempt in {1..250}; do
   sleep 0.02
 done
 [[ -s $test_tmp/intro-hold ]] || fail "beta's batch waits for its intro"
-NOMARCHY_THEME_SKIP_BACKGROUND=1 switch_theme alpha
+DOLERITE_THEME_SKIP_BACKGROUND=1 switch_theme alpha
 wait_logged '^notify: ' "alpha's batch reports its failure"
 rm -f "$test_tmp/intro-hold"
 wait_for_detached_work
-grep -qx 'Theme retint failed: nomarchy-theme-set-vscode' "$home/.local/state/nomarchy/theme-set.log" ||
-  fail "a superseded batch leaves the newer batch's report in the log" "$(cat "$home/.local/state/nomarchy/theme-set.log")"
+grep -qx 'Theme retint failed: dolerite-theme-set-vscode' "$home/.local/state/dolerite/theme-set.log" ||
+  fail "a superseded batch leaves the newer batch's report in the log" "$(cat "$home/.local/state/dolerite/theme-set.log")"
 (( $(grep -c '^browser-for ' "$log") == 1 )) || fail "only alpha's batch retints" "$(cat "$log")"
 pass "a superseded batch leaves the theme-set log to the newer one"
 
@@ -274,9 +274,9 @@ rm -f "$test_tmp/held"
 touch "$test_tmp/release"
 : >"$log"
 printf 'typed-password\n' |
-  HOME="$home" NOMARCHY_PATH="$ROOT" PATH="$commands:$ROOT/bin:$PATH" XDG_RUNTIME_DIR="$test_tmp" \
+  HOME="$home" DOLERITE_PATH="$ROOT" PATH="$commands:$ROOT/bin:$PATH" XDG_RUNTIME_DIR="$test_tmp" \
     TEST_LOG="$log" TEST_TMP="$test_tmp" TEST_STATE="$state" TEST_ROOT="$ROOT" TEST_READ_STDIN=1 \
-    NOMARCHY_THEME_WAIT=1 NOMARCHY_THEME_SKIP_BACKGROUND=1 /bin/bash "$ROOT/bin/nomarchy-theme-set" alpha >/dev/null 2>&1
+    DOLERITE_THEME_WAIT=1 DOLERITE_THEME_SKIP_BACKGROUND=1 /bin/bash "$ROOT/bin/dolerite-theme-set" alpha >/dev/null 2>&1
 grep -qx 'browser-stdin typed-password' "$log" || fail "a waited-for retint reads the switch's stdin" "$(cat "$log")"
 pass "a waited-for switch gives the retints its stdin"
 
@@ -284,29 +284,29 @@ pass "a waited-for switch gives the retints its stdin"
 # applies cleanly. Alpha's stale failure is not reported against beta.
 rm -f "$test_tmp/held" "$test_tmp/slow-hook-started" "$test_tmp/later-batch-done"
 touch "$test_tmp/release"
-TEST_VSCODE_OK_THEME=beta TEST_SLOW_HOOK_THEME=alpha NOMARCHY_THEME_SKIP_BACKGROUND=1 set_theme alpha
+TEST_VSCODE_OK_THEME=beta TEST_SLOW_HOOK_THEME=alpha DOLERITE_THEME_SKIP_BACKGROUND=1 set_theme alpha
 for attempt in {1..250}; do
   [[ ! -f $test_tmp/slow-hook-started ]] || break
   sleep 0.02
 done
-TEST_VSCODE_OK_THEME=beta TEST_SLOW_HOOK_THEME=alpha NOMARCHY_THEME_SKIP_BACKGROUND=1 switch_theme beta
+TEST_VSCODE_OK_THEME=beta TEST_SLOW_HOOK_THEME=alpha DOLERITE_THEME_SKIP_BACKGROUND=1 switch_theme beta
 for attempt in {1..250}; do
-  (( $(grep -cx 'nomarchy-hook' "$log") >= 2 )) && break
+  (( $(grep -cx 'dolerite-hook' "$log") >= 2 )) && break
   sleep 0.02
 done
 touch "$test_tmp/later-batch-done"
 wait_for_detached_work
 ! grep -q '^notify: ' "$log" || fail "a superseded batch does not report its failures" "$(cat "$log")"
-! grep -q 'Theme retint failed' "$home/.local/state/nomarchy/theme-set.log" ||
-  fail "a superseded batch's failure stays out of the newer switch's log" "$(cat "$home/.local/state/nomarchy/theme-set.log")"
+! grep -q 'Theme retint failed' "$home/.local/state/dolerite/theme-set.log" ||
+  fail "a superseded batch's failure stays out of the newer switch's log" "$(cat "$home/.local/state/dolerite/theme-set.log")"
 pass "a superseded batch does not report failures against the newer theme"
 
 # A switch that cannot write its token still retints the other apps.
 rm -f "$test_tmp/release" "$state/theme.generation"
 touch "$test_tmp/release"
 mkdir "$state/theme.generation"
-NOMARCHY_THEME_SKIP_BACKGROUND=1 set_theme alpha
-wait_logged '^nomarchy-theme-set-gnome$' "other apps retint when the switch token cannot be written"
+DOLERITE_THEME_SKIP_BACKGROUND=1 set_theme alpha
+wait_logged '^dolerite-theme-set-gnome$' "other apps retint when the switch token cannot be written"
 wait_for_detached_work
 rmdir "$state/theme.generation"
 pass "a switch whose token cannot be written still retints the other apps"

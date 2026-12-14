@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "id": "nomarchy.background",
+  "id": "dolerite.background",
   "name": "Background",
   "version": "1.0.0",
-  "author": "Nomarchy",
+  "author": "Dolerite",
   "description": "Desktop background renderer with click handling and transitions",
   "kinds": [
     "service"

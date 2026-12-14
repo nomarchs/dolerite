@@ -44,8 +44,8 @@ kernel() {
 
 prompts() {
   : >"$TEST_LOG"
-  TEST_RUNNING_KERNEL=$1 NOMARCHY_KERNEL_MODULES_PATH="$tmp_dir/modules" HOME="$tmp_dir/home" \
-    NOMARCHY_UPDATE_UNATTENDED=0 PATH="$tmp_dir/bin:$PATH" "$ROOT/bin/nomarchy-update-restart" --reboot-only >/dev/null 2>&1
+  TEST_RUNNING_KERNEL=$1 DOLERITE_KERNEL_MODULES_PATH="$tmp_dir/modules" HOME="$tmp_dir/home" \
+    DOLERITE_UPDATE_UNATTENDED=0 PATH="$tmp_dir/bin:$PATH" "$ROOT/bin/dolerite-update-restart" --reboot-only >/dev/null 2>&1
   cat "$TEST_LOG"
 }
 

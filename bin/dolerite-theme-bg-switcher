@@ -1,0 +1,14 @@
+#!/bin/bash
+
+# dolerite:summary=Open the Dolerite background switcher
+# dolerite:group=theme
+# dolerite:name=bg-switcher
+# dolerite:aliases=dolerite background
+
+theme_name=$(cat "$HOME/.local/state/dolerite/current/theme.name" 2>/dev/null)
+current_background=$(readlink -f "$HOME/.local/state/dolerite/current/background" 2>/dev/null)
+
+dolerite-menu-images \
+  --selected "$current_background" \
+  "$HOME/.local/state/dolerite/current/theme/backgrounds" \
+  "$HOME/.config/dolerite/backgrounds/$theme_name"

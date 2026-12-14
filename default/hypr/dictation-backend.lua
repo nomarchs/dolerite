@@ -1,7 +1,7 @@
 -- Backends may supply their own desktop integration without editing the
--- user's Hyprland config. Recording bindings remain owned by Nomarchy.
+-- user's Hyprland config. Recording bindings remain owned by Dolerite.
 local paths = require("default.hypr.paths")
-local pipe = io.popen("nomarchy-default-dictation 2>/dev/null", "r")
+local pipe = io.popen("dolerite-default-dictation 2>/dev/null", "r")
 if not pipe then
   return
 end
@@ -9,7 +9,7 @@ end
 local backend = pipe:read("*l")
 pipe:close()
 
-if not backend or not backend:match("^[%w%-]+$") or o.cmd_missing("nomarchy-dictation-" .. backend) then
+if not backend or not backend:match("^[%w%-]+$") or o.cmd_missing("dolerite-dictation-" .. backend) then
   return
 end
 

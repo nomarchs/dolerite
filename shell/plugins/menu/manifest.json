@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "id": "nomarchy.menu",
-  "name": "Nomarchy menu",
+  "id": "dolerite.menu",
+  "name": "Dolerite menu",
   "version": "1.0.0",
-  "author": "Nomarchy",
-  "description": "Quickshell-powered Nomarchy command menu",
+  "author": "Dolerite",
+  "description": "Quickshell-powered Dolerite command menu",
   "kinds": [
     "menu",
     "bar-widget"
@@ -15,8 +15,8 @@
     "barWidget": "BarWidget.qml"
   },
   "barWidget": {
-    "displayName": "Nomarchy menu",
-    "description": "Launches the Nomarchy menu",
+    "displayName": "Dolerite menu",
+    "description": "Launches the Dolerite menu",
     "category": "Compositor",
     "allowMultiple": false
   }

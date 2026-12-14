@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "id": "nomarchy.active-window",
+  "id": "dolerite.active-window",
   "name": "Active window",
   "version": "1.0.0",
-  "author": "Nomarchy",
+  "author": "Dolerite",
   "description": "Title of the focused window",
   "kinds": [
     "bar-widget"

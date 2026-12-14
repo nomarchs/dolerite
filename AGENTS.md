@@ -7,7 +7,7 @@ matching guide before starting:
 - [`agents/skills/install-scripts.md`](agents/skills/install-scripts.md) - working under `install/` or on system/user setup commands
 - [`agents/skills/mise-tools.md`](agents/skills/mise-tools.md) - adding or changing mise-managed tools
 - [`agents/skills/shell-dev.md`](agents/skills/shell-dev.md) - editing the Quickshell desktop under `shell/`
-- [`agents/skills/icon-font.md`](agents/skills/icon-font.md) - adding branded glyphs to `default/fonts/nomarchy/nomarchy.ttf`
+- [`agents/skills/icon-font.md`](agents/skills/icon-font.md) - adding branded glyphs to `default/fonts/dolerite/dolerite.ttf`
 - [`agents/skills/acceptance-tests.md`](agents/skills/acceptance-tests.md) - writing or running graphical acceptance tests under `test/acceptance.d/`
 - [`agents/skills/motion.md`](agents/skills/motion.md) - adding or changing any animation or transition in `shell/`
 - [`agents/skills/visual-verification.md`](agents/skills/visual-verification.md) - verifying any change with a visual effect in the running UI
@@ -19,7 +19,7 @@ Three documentation trees, split by genre and audience:
 
 - `agents/skills/` - task procedure ("do this when doing X"), for anyone working on the codebase
 - `docs/` - reference on how the system is shaped (file layout, update pipeline, theming, shell architecture), for anyone working on the codebase; skills link here for depth
-- `manual/` - end-user documentation for using Nomarchy, published, in English only (the UI catalogs under `default/i18n/` carry the translations); never codebase internals
+- `manual/` - end-user documentation for using Dolerite, published, in English only (the UI catalogs under `default/i18n/` carry the translations); never codebase internals
 
 # Style
 
@@ -35,11 +35,11 @@ Three documentation trees, split by genre and audience:
 
 # Command Naming
 
-All commands start with `nomarchy-`. Prefixes indicate purpose.
+All commands start with `dolerite-`. Prefixes indicate purpose.
 
-The authoritative list of user-facing command groups lives in `bin/nomarchy` in `GROUP_DESCRIPTIONS`. Keep `GROUP_DESCRIPTIONS` updated when adding a new command prefix users are meant to browse to.
+The authoritative list of user-facing command groups lives in `bin/dolerite` in `GROUP_DESCRIPTIONS`. Keep `GROUP_DESCRIPTIONS` updated when adding a new command prefix users are meant to browse to.
 
-A group whose commands are all `# nomarchy:hidden=true` gets no entry. That table drives the top-level group listing on its own, so an entry there advertises the group even when every command in it is hidden. `apply-` and `provision-` are deliberately absent for that reason; both still route, and `nomarchy <group>` still prints a group header without one.
+A group whose commands are all `# dolerite:hidden=true` gets no entry. That table drives the top-level group listing on its own, so an entry there advertises the group even when every command in it is hidden. `apply-` and `provision-` are deliberately absent for that reason; both still route, and `dolerite <group>` still prints a group header without one.
 
 Common prefixes include:
 
@@ -62,29 +62,29 @@ guidance does not drift from the router.
 
 # Runtime Environment
 
-- `$NOMARCHY_PATH` is set at the top level by the uwsm session environment and is always available to Nomarchy runtime code.
-- Commands in `bin/` and Quickshell QML should rely on `$NOMARCHY_PATH` / `Quickshell.env("NOMARCHY_PATH")`; do not derive fallback paths from `HOME`, `Quickshell.shellDir`, or re-export/default `NOMARCHY_PATH` manually.
+- `$DOLERITE_PATH` is set at the top level by the uwsm session environment and is always available to Dolerite runtime code.
+- Commands in `bin/` and Quickshell QML should rely on `$DOLERITE_PATH` / `Quickshell.env("DOLERITE_PATH")`; do not derive fallback paths from `HOME`, `Quickshell.shellDir`, or re-export/default `DOLERITE_PATH` manually.
 
 # Platforms
 
-Nomarchy runs on x86_64 only. ARM (aarch64) support was removed; don't add platform branches, ARM package lists or ARM pacman templates back.
+Dolerite runs on x86_64 only. ARM (aarch64) support was removed; don't add platform branches, ARM package lists or ARM pacman templates back.
 
-- `nomarchy-hw-platform` prints `x86`, the one platform name. Use it wherever a platform is named: image manifests, tests and docs. Image manifests and `nomarchy-pkg-defaults` still read the old `generic` as `x86`, for older image builders.
-- Ask a helper; don't read `uname -m` in feature code. `nomarchy-hw-x86` stays for code that still checks the CPU architecture (multilib, x86-only binaries).
-- A single model's quirks stay behind `nomarchy-hw-match` on its DMI name, or a vendor `nomarchy-hw-*` helper.
+- `dolerite-hw-platform` prints `x86`, the one platform name. Use it wherever a platform is named: image manifests, tests and docs. Image manifests and `dolerite-pkg-defaults` still read the old `generic` as `x86`, for older image builders.
+- Ask a helper; don't read `uname -m` in feature code. `dolerite-hw-x86` stays for code that still checks the CPU architecture (multilib, x86-only binaries).
+- A single model's quirks stay behind `dolerite-hw-match` on its DMI name, or a vendor `dolerite-hw-*` helper.
 
 Where platform code lives:
 
-- Packages: `install/nomarchy-base.packages`; `nomarchy-pkg-defaults` prints it.
+- Packages: `install/dolerite-base.packages`; `dolerite-pkg-defaults` prints it.
 - Pacman templates: `default/pacman/`.
 - Hardware setup: `install/hardware/<vendor-or-family>/`, gated by a predicate. `install/hardware/apple/` holds Intel Mac quirks.
-- `nomarchy-lifecycle-dispatch` is a no-op on x86, and its callers keep the generic path ([`docs/lifecycle-dispatch.md`](docs/lifecycle-dispatch.md)).
+- `dolerite-lifecycle-dispatch` is a no-op on x86, and its callers keep the generic path ([`docs/lifecycle-dispatch.md`](docs/lifecycle-dispatch.md)).
 
 When a package or feature is broken, the default is to get it fixed upstream (a bug report, a patch to the maintainer) and leave the gap visible meanwhile, not to paper over it. When asked for a hardware workaround, say so and propose the upstream fix first. Alternative packages and hardware-only replacements are a last resort, used only when upstream can't or won't fix it, with the reason written next to the code.
 
 # Privileged Commands
 
-- Follow the "Privilege Escalation" section of `default/agents/skills/nomarchy/SKILL.md`. It draws the
+- Follow the "Privilege Escalation" section of `default/agents/skills/dolerite/SKILL.md`. It draws the
   `sudo`/`pkexec` line by whether the caller has a terminal to enter a password in, and the repo's
   own scripts follow it.
 
@@ -97,15 +97,15 @@ When a package or feature is broken, the default is to get it fixed upstream (a 
 
 Use these instead of raw shell commands:
 
-- `nomarchy-cmd-missing` / `nomarchy-cmd-present` - check for commands
-- `nomarchy-pkg-missing` / `nomarchy-pkg-present` - check for packages (don't use these if you can just use `nomarchy-pkg-add`/`nomarchy-pkg-drop`)
-- `nomarchy-pkg-add` - install packages from the configured pacman repos, Nomarchy's included
-- `nomarchy-pkg-aur-add` - install packages through yay, which takes them from the configured repos first and builds from the AUR otherwise; use it when an on-demand installer (an Install menu entry, a `nomarchy-install-*` command) adds a package that is not in Arch's official repos, so the package can move between `[nomarchy]` and the AUR without code changes
-- `nomarchy-pkg-drop` - remove packages; use this instead of raw `pacman -R*`
-- `nomarchy-notification-send` - send desktop notifications; do not call `notify-send` directly
-- `nomarchy-hw-asus-rog` - detect ASUS ROG hardware (and similar `hw-*` commands)
+- `dolerite-cmd-missing` / `dolerite-cmd-present` - check for commands
+- `dolerite-pkg-missing` / `dolerite-pkg-present` - check for packages (don't use these if you can just use `dolerite-pkg-add`/`dolerite-pkg-drop`)
+- `dolerite-pkg-add` - install packages from the configured pacman repos, Dolerite's included
+- `dolerite-pkg-aur-add` - install packages through yay, which takes them from the configured repos first and builds from the AUR otherwise; use it when an on-demand installer (an Install menu entry, a `dolerite-install-*` command) adds a package that is not in Arch's official repos, so the package can move between `[dolerite]` and the AUR without code changes
+- `dolerite-pkg-drop` - remove packages; use this instead of raw `pacman -R*`
+- `dolerite-notification-send` - send desktop notifications; do not call `notify-send` directly
+- `dolerite-hw-asus-rog` - detect ASUS ROG hardware (and similar `hw-*` commands)
 
-Commands installed by Nomarchy's default package set are runtime invariants. Invoke them directly; do not add defensive `nomarchy-cmd-present` / `nomarchy-cmd-missing` checks around them. Use command-presence helpers only for genuinely optional dependencies or code that can run before the default package set is installed.
+Commands installed by Dolerite's default package set are runtime invariants. Invoke them directly; do not add defensive `dolerite-cmd-present` / `dolerite-cmd-missing` checks around them. Use command-presence helpers only for genuinely optional dependencies or code that can run before the default package set is installed.
 
 Exceptions are allowed for migration and package-helper scripts where the helper may not be available yet, where the helper itself is being implemented, or where direct package-manager behavior is required.
 
@@ -116,7 +116,7 @@ Exceptions are allowed for migration and package-helper scripts where the helper
 
 # Menu
 
-- The menu definition lives in `default/nomarchy/nomarchy-menu.jsonc`;
+- The menu definition lives in `default/dolerite/dolerite-menu.jsonc`;
   [`docs/menu.md`](docs/menu.md) covers the schema, guards, and providers.
 - Do not add `aliases` to new menu entries. Aliases are reserved for
   established alternate names users already type, kept for compatibility.
@@ -139,7 +139,7 @@ test entry points:
 
 - `./test/all` - aggregate runner for CLI and shell tests; it intentionally does not run graphical acceptance tests
 - `./test/cli` - CLI routing, command metadata, theme helpers, and safe dispatch coverage
-- `./test/shell` - all Nomarchy shell tests under `test/shell.d/`
+- `./test/shell` - all Dolerite shell tests under `test/shell.d/`
 
 How to run them without wasting runs:
 
@@ -162,7 +162,7 @@ When to add a test. A test earns its place only by catching a regression nothing
 - No test for a migration. It runs once and is frozen once it ships; test logic it needs by moving that logic into a `bin/` command.
 - Do test real logic: parsing, routing, a guard on hardware without the feature, the edge case a fix handles. A bug fix with logic in it gets the one test that fails on the base branch and passes with the fix.
 
-New Nomarchy shell tests should live in `test/shell.d/*-test.sh` so `./test/shell` picks them up automatically. Source `test/shell.d/base-test.sh` for shared root-path discovery, assertions, and Node test helpers.
+New Dolerite shell tests should live in `test/shell.d/*-test.sh` so `./test/shell` picks them up automatically. Source `test/shell.d/base-test.sh` for shared root-path discovery, assertions, and Node test helpers.
 
 The graphical acceptance suite runs in a disposable VM, not in the active
 development session; see [`agents/skills/acceptance-tests.md`](agents/skills/acceptance-tests.md).
@@ -175,9 +175,9 @@ tests; follow [`agents/skills/visual-verification.md`](agents/skills/visual-veri
 To copy a default config to user config with automatic backup:
 
 ```bash
-nomarchy-refresh-config hypr/hyprland.lua
+dolerite-refresh-config hypr/hyprland.lua
 ```
 
-This copies `$NOMARCHY_PATH/config/hypr/hyprland.lua` to `~/.config/hypr/hyprland.lua`. The argument
+This copies `$DOLERITE_PATH/config/hypr/hyprland.lua` to `~/.config/hypr/hyprland.lua`. The argument
 is interpolated into both paths and only checked with `[[ -e ]]`, so pass a plain relative path: a
 name containing `..` resolves and copies, landing outside `~/.config` rather than being rejected.

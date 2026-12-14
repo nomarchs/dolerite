@@ -26,4 +26,4 @@ if command -v fzf &> /dev/null; then
   fi
 fi
 
-source "$NOMARCHY_PATH/default/bash/completions"
+source "$DOLERITE_PATH/default/bash/completions"

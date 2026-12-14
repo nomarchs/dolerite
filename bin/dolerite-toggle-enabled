@@ -1,0 +1,6 @@
+#!/bin/bash
+
+# dolerite:summary=Check if a toggle is enabled (flag file exists)
+# dolerite:args=<flag-name>
+
+[[ -f "$HOME/.local/state/dolerite/toggles/$1" ]]

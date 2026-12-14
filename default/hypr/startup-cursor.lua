@@ -1,13 +1,13 @@
 local function cursor_theme(value)
-  if value and value ~= "" and value ~= "nomarchy-startup" then return value end
+  if value and value ~= "" and value ~= "dolerite-startup" then return value end
 end
 
 local function normal_theme(interrupted)
   local current = os.getenv("XCURSOR_THEME")
   local theme = cursor_theme(current)
   -- Only a lost preference needs recovering; an unset theme still means the default alias.
-  if theme or not (interrupted or current == "nomarchy-startup") then return theme or "default" end
-  theme = cursor_theme(os.getenv("NOMARCHY_STARTUP_CURSOR_THEME"))
+  if theme or not (interrupted or current == "dolerite-startup") then return theme or "default" end
+  theme = cursor_theme(os.getenv("DOLERITE_STARTUP_CURSOR_THEME"))
   if theme then return theme end
   local pipe = io.popen("gsettings get org.gnome.desktop.interface cursor-theme 2>/dev/null", "r")
   if pipe then
@@ -26,13 +26,13 @@ local function normal_path()
 end
 
 -- Hyprland polls cursor.invisible, so its first frames need a blank cursor too.
-function nomarchy_startup_cursor_restore(loaded)
-  if not nomarchy_startup_cursor_pending then return end
-  local cursor = nomarchy_startup_cursor
+function dolerite_startup_cursor_restore(loaded)
+  if not dolerite_startup_cursor_pending then return end
+  local cursor = dolerite_startup_cursor
   if loaded then
-    nomarchy_startup_cursor_pending = false
-    hl.env("NOMARCHY_STARTUP_CURSOR_SESSION", "")
-    hl.env("NOMARCHY_STARTUP_CURSOR_THEME", "")
+    dolerite_startup_cursor_pending = false
+    hl.env("DOLERITE_STARTUP_CURSOR_SESSION", "")
+    hl.env("DOLERITE_STARTUP_CURSOR_THEME", "")
     hl.config({ cursor = cursor.config })
     if cursor.config.enable_hyprcursor and cursor.hyprcursor then
       hl.exec_cmd("hyprctl setcursor " .. o.shell_quote(cursor.hyprcursor) .. " " .. cursor.size)
@@ -44,8 +44,8 @@ function nomarchy_startup_cursor_restore(loaded)
     hl.env("XCURSOR_PATH", cursor.path)
     hl.env("XCURSOR_THEME", cursor.xcursor)
     hl.exec_cmd("dbus-update-activation-environment --systemd XCURSOR_PATH XCURSOR_THEME")
-    local complete = "if nomarchy_startup_cursor and nomarchy_startup_cursor.xcursor == " .. string.format("%q", cursor.xcursor)
-      .. " and nomarchy_startup_cursor.size == " .. cursor.size .. " then nomarchy_startup_cursor_restore(true) end"
+    local complete = "if dolerite_startup_cursor and dolerite_startup_cursor.xcursor == " .. string.format("%q", cursor.xcursor)
+      .. " and dolerite_startup_cursor.size == " .. cursor.size .. " then dolerite_startup_cursor_restore(true) end"
     hl.exec_cmd("hyprctl setcursor " .. o.shell_quote(cursor.xcursor) .. " " .. cursor.size
       .. " && hyprctl eval " .. o.shell_quote(complete))
   end
@@ -53,16 +53,16 @@ end
 
 hl.on("config.reloaded", function()
   local recover = false
-  if nomarchy_startup_cursor_pending == nil then
+  if dolerite_startup_cursor_pending == nil then
     -- An ordinary reload must not hide the pointer, but an interrupted reveal survives.
     local cold = #hl.get_monitors() == 0
     local session = os.getenv("HYPRLAND_INSTANCE_SIGNATURE")
-    local interrupted = session and os.getenv("NOMARCHY_STARTUP_CURSOR_SESSION") == session
-    recover = not cold and not interrupted and os.getenv("XCURSOR_THEME") == "nomarchy-startup"
-    nomarchy_startup_cursor_pending = cold or interrupted or recover
-    if nomarchy_startup_cursor_pending then
+    local interrupted = session and os.getenv("DOLERITE_STARTUP_CURSOR_SESSION") == session
+    recover = not cold and not interrupted and os.getenv("XCURSOR_THEME") == "dolerite-startup"
+    dolerite_startup_cursor_pending = cold or interrupted or recover
+    if dolerite_startup_cursor_pending then
       local hyprcursor = hl.get_config("cursor.enable_hyprcursor")
-      nomarchy_startup_cursor = {
+      dolerite_startup_cursor = {
         config = {
           invisible = hl.get_config("cursor.invisible"),
           enable_hyprcursor = hyprcursor,
@@ -73,28 +73,28 @@ hl.on("config.reloaded", function()
         path = normal_path(),
         xcursor = normal_theme(interrupted),
       }
-      if nomarchy_startup_cursor.size <= 0 then nomarchy_startup_cursor.size = 24 end
+      if dolerite_startup_cursor.size <= 0 then dolerite_startup_cursor.size = 24 end
       -- Compositor environment survives Lua reloads; a session id prevents stale inheritance.
-      hl.env("NOMARCHY_STARTUP_CURSOR_THEME", nomarchy_startup_cursor.xcursor)
-      hl.env("NOMARCHY_STARTUP_CURSOR_SESSION", os.getenv("HYPRLAND_INSTANCE_SIGNATURE"))
+      hl.env("DOLERITE_STARTUP_CURSOR_THEME", dolerite_startup_cursor.xcursor)
+      hl.env("DOLERITE_STARTUP_CURSOR_SESSION", os.getenv("HYPRLAND_INSTANCE_SIGNATURE"))
       if cold then
-        hl.env("XCURSOR_PATH", os.getenv("NOMARCHY_PATH") .. "/default/hypr/cursors:" .. nomarchy_startup_cursor.path)
-        hl.env("XCURSOR_THEME", "nomarchy-startup")
+        hl.env("XCURSOR_PATH", os.getenv("DOLERITE_PATH") .. "/default/hypr/cursors:" .. dolerite_startup_cursor.path)
+        hl.env("XCURSOR_THEME", "dolerite-startup")
       else
-        hl.env("XCURSOR_PATH", nomarchy_startup_cursor.path)
-        hl.env("XCURSOR_THEME", nomarchy_startup_cursor.xcursor)
+        hl.env("XCURSOR_PATH", dolerite_startup_cursor.path)
+        hl.env("XCURSOR_THEME", dolerite_startup_cursor.xcursor)
       end
     end
   end
-  if nomarchy_startup_cursor_pending then
+  if dolerite_startup_cursor_pending then
     -- Keep the temporary cursor private to the compositor, including GSettings.
     hl.config({ cursor = { invisible = true, enable_hyprcursor = false, sync_gsettings_theme = false } })
     hl.timer(function()
-      if nomarchy_startup_cursor_pending then
-        nomarchy_startup_cursor.restoring = false
-        nomarchy_startup_cursor_restore()
+      if dolerite_startup_cursor_pending then
+        dolerite_startup_cursor.restoring = false
+        dolerite_startup_cursor_restore()
       end
     end, { timeout = 15000, type = "oneshot" })
-    if recover then nomarchy_startup_cursor_restore() end
+    if recover then dolerite_startup_cursor_restore() end
   end
 end)

@@ -1,0 +1,9 @@
+#!/bin/bash
+
+# dolerite:summary=Display the Dolerite logo in the terminal using green color.
+
+clear
+echo -e "\033[32m"
+cat <$DOLERITE_PATH/logo.txt
+echo -e "\033[0m"
+echo

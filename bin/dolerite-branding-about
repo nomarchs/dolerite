@@ -1,0 +1,28 @@
+#!/bin/bash
+
+# dolerite:summary=Edit, set, or reset About branding
+# dolerite:group=branding
+# dolerite:name=about
+# dolerite:args=<image|text|reset>
+# dolerite:examples=dolerite branding about image | dolerite branding about text | dolerite branding about reset
+
+set -euo pipefail
+
+case "${1:-}" in
+image)
+  image=$(dolerite-file-select --title "$(dolerite-i18n branding.pickAboutImage)" --extensions "png svg")
+  if dolerite-transcode-ascii "$image" ~/.config/dolerite/branding/about.txt --width 54 --height 26; then
+    dolerite-launch-about >/dev/null 2>&1
+  fi
+  ;;
+text)
+  dolerite-launch-editor ~/.config/dolerite/branding/about.txt >/dev/null 2>&1 && dolerite-launch-about >/dev/null 2>&1
+  ;;
+reset)
+  cp "$DOLERITE_PATH/icon.txt" ~/.config/dolerite/branding/about.txt && dolerite-launch-about >/dev/null 2>&1
+  ;;
+*)
+  echo "Usage: dolerite-branding-about <image|text|reset>" >&2
+  exit 1
+  ;;
+esac

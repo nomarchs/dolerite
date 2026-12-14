@@ -14,15 +14,15 @@ mkdir -p "$stub_bin" "$launcher_dir"
 # An existing launcher avoids the download and partial-prefix prompt.
 touch "$launcher_dir/Battle.net Launcher.exe"
 
-cat >"$stub_bin/nomarchy-install-gaming-gpu-lib32" <<'SH'
+cat >"$stub_bin/dolerite-install-gaming-gpu-lib32" <<'SH'
 #!/bin/bash
-printf 'drivers\n' >>"$NOMARCHY_TEST_CALLS"
-exit "${NOMARCHY_TEST_DRIVER_STATUS:-0}"
+printf 'drivers\n' >>"$DOLERITE_TEST_CALLS"
+exit "${DOLERITE_TEST_DRIVER_STATUS:-0}"
 SH
 
-cat >"$stub_bin/nomarchy-pkg-add" <<'SH'
+cat >"$stub_bin/dolerite-pkg-add" <<'SH'
 #!/bin/bash
-printf 'packages %s\n' "$*" >>"$NOMARCHY_TEST_CALLS"
+printf 'packages %s\n' "$*" >>"$DOLERITE_TEST_CALLS"
 SH
 
 # Never change system files, launch a game, or update the host's desktop cache.
@@ -39,12 +39,12 @@ run_installer() {
   local installer="$1" driver_status="$2"
 
   : >"$test_tmp/calls"
-  HOME="$test_home" NOMARCHY_PATH="$ROOT" PATH="$stub_bin:$PATH" \
-    NOMARCHY_TEST_CALLS="$test_tmp/calls" NOMARCHY_TEST_DRIVER_STATUS="$driver_status" \
+  HOME="$test_home" DOLERITE_PATH="$ROOT" PATH="$stub_bin:$PATH" \
+    DOLERITE_TEST_CALLS="$test_tmp/calls" DOLERITE_TEST_DRIVER_STATUS="$driver_status" \
     bash "$ROOT/bin/$installer" >"$test_tmp/output" 2>&1
 }
 
-for installer in nomarchy-install-gaming-lutris nomarchy-install-gaming-battlenet; do
+for installer in dolerite-install-gaming-lutris dolerite-install-gaming-battlenet; do
   run_installer "$installer" 0 || fail "$installer completes with stubbed dependencies" "$(<"$test_tmp/output")"
   mapfile -t calls <"$test_tmp/calls"
   [[ ${calls[0]:-} == "drivers" && ${calls[1]:-} == "packages "* ]] ||

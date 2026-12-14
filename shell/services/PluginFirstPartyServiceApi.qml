@@ -8,7 +8,7 @@ QtObject {
   required property string serviceId
 
   // Third-party plugins written for Omarchy request "omarchy.media" and the
-  // like; they reach the same service as "nomarchy.media".
+  // like; they reach the same service as "dolerite.media".
   readonly property string _serviceId: Util.canonicalPluginId(serviceId)
 
   property bool stayAwake: false
@@ -28,31 +28,31 @@ QtObject {
   property var _refresh: null
 
   function setIdleEnabled(value) {
-    if (_serviceId === "nomarchy.idle" && _setIdleEnabled) _setIdleEnabled(!!value)
+    if (_serviceId === "dolerite.idle" && _setIdleEnabled) _setIdleEnabled(!!value)
   }
 
   function setNightlight(value) {
-    if (_serviceId === "nomarchy.nightlight" && _setNightlight) _setNightlight(!!value)
+    if (_serviceId === "dolerite.nightlight" && _setNightlight) _setNightlight(!!value)
   }
 
   function setDoNotDisturb(value) {
-    if (_serviceId === "nomarchy.notifications" && _setDoNotDisturb) _setDoNotDisturb(!!value)
+    if (_serviceId === "dolerite.notifications" && _setDoNotDisturb) _setDoNotDisturb(!!value)
   }
 
   function runAction(action, showFeedback, playerId) {
-    if (_serviceId === "nomarchy.media" && _runAction)
+    if (_serviceId === "dolerite.media" && _runAction)
       _runAction(String(action || ""), !!showFeedback, String(playerId || ""))
   }
 
   function playerKey(player) {
-    return _serviceId === "nomarchy.media" && _playerKey ? _playerKey(player) : ""
+    return _serviceId === "dolerite.media" && _playerKey ? _playerKey(player) : ""
   }
 
   function selectPlayer(playerId) {
-    if (_serviceId === "nomarchy.media" && _selectPlayer) _selectPlayer(String(playerId || ""))
+    if (_serviceId === "dolerite.media" && _selectPlayer) _selectPlayer(String(playerId || ""))
   }
 
   function refresh() {
-    if (_serviceId === "nomarchy.remote-session" && _refresh) _refresh()
+    if (_serviceId === "dolerite.remote-session" && _refresh) _refresh()
   }
 }

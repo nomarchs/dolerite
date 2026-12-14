@@ -1,8 +1,8 @@
 [Metadata]
-Name=Nomarchy
+Name=Dolerite
 Version=1
-Author=Nomarchy
-Description=Generated from the current Nomarchy theme
+Author=Dolerite
+Description=Generated from the current Dolerite theme
 ScaleWithDPI=True
 
 [InputPanel]

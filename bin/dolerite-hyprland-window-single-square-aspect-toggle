@@ -1,0 +1,8 @@
+#!/bin/bash
+
+# dolerite:summary=Toggle single-window square aspect ratio.
+
+case $(dolerite-hyprland-toggle single-window-aspect-ratio) in
+  on) dolerite-notification-send -g  "$(dolerite-i18n window.squareOn)" ;;
+  off) dolerite-notification-send -g  "$(dolerite-i18n window.squareOff)" ;;
+esac

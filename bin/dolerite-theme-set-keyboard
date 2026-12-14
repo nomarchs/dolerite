@@ -1,0 +1,7 @@
+#!/bin/bash
+
+# dolerite:summary=Apply the current theme keyboard color to supported keyboards
+# dolerite:hidden=true
+
+dolerite-theme-set-keyboard-asus-rog
+dolerite-theme-set-keyboard-f16

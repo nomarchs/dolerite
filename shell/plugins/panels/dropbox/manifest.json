@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "id": "nomarchy.dropbox",
+  "id": "dolerite.dropbox",
   "name": "Dropbox",
   "version": "1.0.0",
-  "author": "Nomarchy",
+  "author": "Dolerite",
   "license": "MIT",
-  "description": "Dropbox status, storage usage, login, and recent synced files in the Nomarchy bar.",
+  "description": "Dropbox status, storage usage, login, and recent synced files in the Dolerite bar.",
   "kinds": [
     "bar-widget"
   ],

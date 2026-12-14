@@ -42,10 +42,10 @@ vm.runInContext(
   store
 )
 const service = { destroy() {} }
-store.put('nomarchy.lock', service)
-store.destroy('nomarchy.lock')
+store.put('dolerite.lock', service)
+store.destroy('dolerite.lock')
 assert(
-  !store.has('nomarchy.lock') && store.isTrusted('nomarchy.lock'),
+  !store.has('dolerite.lock') && store.isTrusted('dolerite.lock'),
   'authentication classification survives service teardown'
 )
 JS
@@ -125,9 +125,9 @@ tr '\n\r\t' '   ' <<<"$bar_entry_shell" |
   fail "built-in clones in replacement bars cannot summon their existing auxiliary UI"
 qml_matches "$shell_qml" 'shell\.pluginCloneMaySummon\( *currentManifest\( *\), *requestedId *\)' ||
   fail "built-in clones cannot summon their existing auxiliary UI"
-qml_matches "$shell_qml" '"nomarchy\.media": *\["nomarchy\.osd"\]' ||
+qml_matches "$shell_qml" '"dolerite\.media": *\["dolerite\.osd"\]' ||
   fail "media clones cannot summon their existing OSD target"
-qml_matches "$shell_qml" '"nomarchy\.network": *\["nomarchy\.speedtest", *"nomarchy\.wifiqr"\]' ||
+qml_matches "$shell_qml" '"dolerite\.network": *\["dolerite\.speedtest", *"dolerite\.wifiqr"\]' ||
   fail "network clones cannot summon their existing auxiliary panels"
 pass "built-in service and widget clones retain narrow configuration and UI integration"
 

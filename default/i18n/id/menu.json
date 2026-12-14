@@ -56,8 +56,8 @@
   "learn.keybindings": {
     "label": "Pintasan Tombol"
   },
-  "learn.nomarchy": {
-    "label": "Nomarchy"
+  "learn.dolerite": {
+    "label": "Dolerite"
   },
   "learn.hyprland": {
     "label": "Hyprland"
@@ -1064,8 +1064,8 @@
   "remove.development.elixir.phoenix": {
     "label": "Phoenix"
   },
-  "update.nomarchy": {
-    "label": "Nomarchy"
+  "update.dolerite": {
+    "label": "Dolerite"
   },
   "update.channel": {
     "label": "Kanal"

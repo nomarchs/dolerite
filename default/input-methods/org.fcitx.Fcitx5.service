@@ -1,5 +1,5 @@
-# Installed per-user so D-Bus activation uses the supervised Nomarchy unit.
+# Installed per-user so D-Bus activation uses the supervised Dolerite unit.
 [D-BUS Service]
 Name=org.fcitx.Fcitx5
 Exec=/usr/bin/fcitx5
-SystemdService=nomarchy-fcitx5.service
+SystemdService=dolerite-fcitx5.service

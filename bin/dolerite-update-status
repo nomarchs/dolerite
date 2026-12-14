@@ -1,0 +1,10 @@
+#!/bin/bash
+
+# dolerite:summary=Clear the shell update indicator after an update
+# dolerite:hidden=true
+
+# dolerite-update now clears the indicator itself. This stays for an update
+# started by an older dolerite-update: its pipeline was parsed before the
+# upgrade replaced it, and still calls this right after a full upgrade that
+# went through, so there is nothing left for the indicator to show.
+dolerite-shell -q dolerite.system-update clear

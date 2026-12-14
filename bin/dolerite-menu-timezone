@@ -1,0 +1,12 @@
+#!/bin/bash
+
+# dolerite:summary=Select and set the system timezone
+# dolerite:group=menu
+# dolerite:name=timezone
+
+set -e
+
+timezone=$(timedatectl list-timezones | dolerite-menu-select "$(dolerite-i18n timezone.setTitle)" -- --width 520 --maxheight 520) || exit 1
+sudo timedatectl set-timezone "$timezone"
+dolerite-shell -q dolerite.clock refresh
+dolerite-notification-send "$(dolerite-i18n timezone.changed "$timezone")"

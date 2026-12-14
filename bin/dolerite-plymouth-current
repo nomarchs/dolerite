@@ -1,0 +1,20 @@
+#!/bin/bash
+
+# dolerite:summary=Show which theme is styling the Plymouth boot screen
+# dolerite:examples=dolerite plymouth current
+
+# dolerite-plymouth-set installs the theme's unlock.png as a byte-for-byte
+# copy of logo.png, so matching it back identifies the current theme.
+installed_logo=/usr/share/plymouth/themes/dolerite/logo.png
+
+if cmp -s "$DOLERITE_PATH/default/plymouth/logo.png" "$installed_logo"; then
+  echo default
+  exit
+fi
+
+dolerite-plymouth-list | while read -r name; do
+  if cmp -s "$(dolerite-theme-dir "$name")/unlock.png" "$installed_logo"; then
+    echo "$name"
+    exit
+  fi
+done

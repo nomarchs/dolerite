@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "id": "nomarchy.remote-session",
+  "id": "dolerite.remote-session",
   "name": "Remote Session",
   "version": "1.0.0",
-  "author": "Nomarchy",
+  "author": "Dolerite",
   "description": "Detects a gliff remote-desktop session on this machine for the bar indicator.",
   "kinds": [
     "service"

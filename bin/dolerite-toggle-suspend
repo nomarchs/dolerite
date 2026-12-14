@@ -1,0 +1,16 @@
+#!/bin/bash
+
+# dolerite:summary=Toggle suspend availability in the system menu
+
+if dolerite-sleep-disabled; then
+  dolerite-notification-send -g 󰒲 "$(dolerite-i18n suspend.turnedOffOnMachine)"
+  exit 0
+fi
+
+dolerite-toggle suspend-off
+
+if dolerite-toggle-enabled suspend-off; then
+  dolerite-notification-send -g 󰒲 "$(dolerite-i18n suspend.removedFromMenu)"
+else
+  dolerite-notification-send -g 󰒲 "$(dolerite-i18n suspend.availableInMenu)"
+fi

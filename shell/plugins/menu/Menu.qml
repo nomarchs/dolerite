@@ -10,13 +10,13 @@ import "MenuModel.js" as MenuModel
 Item {
   id: root
 
-  // Injected by nomarchy-shell when this plugin is summoned.
-  property string nomarchyPath: Quickshell.env("NOMARCHY_PATH")
+  // Injected by dolerite-shell when this plugin is summoned.
+  property string doleritePath: Quickshell.env("DOLERITE_PATH")
   property var shell: null
   property var manifest: null
 
   // Plugin lifecycle hooks. The host calls open(payloadJson) after
-  // `nomarchy-shell shell summon nomarchy.menu ...` and close() when hidden.
+  // `dolerite-shell shell summon dolerite.menu ...` and close() when hidden.
   property string pendingInitialMenu: "root"
 
   function open(payloadJson) {
@@ -53,16 +53,16 @@ Item {
   // JSONC menu definitions. The shell parses both at startup and merges
   // the user file on top of the defaults, so the keybind → IPC → visible
   // path doesn't have to shell out to bash + jq on every open.
-  property string defaultMenuPath: nomarchyPath + "/default/nomarchy/nomarchy-menu.jsonc"
-  property string userMenuPath: Quickshell.env("HOME") + "/.config/nomarchy/extensions/nomarchy-menu.jsonc"
+  property string defaultMenuPath: doleritePath + "/default/dolerite/dolerite-menu.jsonc"
+  property string userMenuPath: Quickshell.env("HOME") + "/.config/dolerite/extensions/dolerite-menu.jsonc"
   // Display language for the shipped rows. The code lives in
-  // ~/.config/nomarchy/language (nomarchy-language owns it); a missing file
+  // ~/.config/dolerite/language (dolerite-language owns it); a missing file
   // means English. The catalog at default/i18n/<code>/menu.json is applied
   // to the default items before the user extension merges on top, so a
   // user's own rows and retitles always win.
   property string language: "en"
   property var menuCatalog: ({})
-  readonly property string languagePath: Quickshell.env("NOMARCHY_LANGUAGE_FILE") || ((Quickshell.env("XDG_CONFIG_HOME") || (Quickshell.env("HOME") + "/.config")) + "/nomarchy/language")
+  readonly property string languagePath: Quickshell.env("DOLERITE_LANGUAGE_FILE") || ((Quickshell.env("XDG_CONFIG_HOME") || (Quickshell.env("HOME") + "/.config")) + "/dolerite/language")
   property var defaultMenuItems: []
   property var userMenuItems: []
   // Whether each file has answered once, loaded or (the user's) missing. At
@@ -322,13 +322,13 @@ Item {
   // shell started shows up without restarting it.
   readonly property var providers: ({
     "fonts": {
-      script: "current=$(nomarchy-font-current 2>/dev/null); nomarchy-font-list 2>/dev/null | while read -r f; do [[ -z $f ]] && continue; printf '%s\\t%s\\t%s\\n' \"$f\" \"$f\" \"$current\"; done",
+      script: "current=$(dolerite-font-current 2>/dev/null); dolerite-font-list 2>/dev/null | while read -r f; do [[ -z $f ]] && continue; printf '%s\\t%s\\t%s\\n' \"$f\" \"$f\" \"$current\"; done",
       icon: "",
       volatile: true,
-      actionFor: function(value) { return "nomarchy-font-set " + Util.shellQuote(value) }
+      actionFor: function(value) { return "dolerite-font-set " + Util.shellQuote(value) }
     },
     "power-profiles": {
-      script: "current=$(powerprofilesctl get 2>/dev/null); nomarchy-powerprofiles-list 2>/dev/null | while read -r p; do [[ -z $p ]] && continue; printf '%s\\t%s\\t%s\\n' \"$p\" \"$p\" \"$current\"; done",
+      script: "current=$(powerprofilesctl get 2>/dev/null); dolerite-powerprofiles-list 2>/dev/null | while read -r p; do [[ -z $p ]] && continue; printf '%s\\t%s\\t%s\\n' \"$p\" \"$p\" \"$current\"; done",
       icon: "\udb81\udc0b",
       // Profile names are powerprofilesctl ids; only the label is translated,
       // and the id stays searchable through searchTerms.
@@ -338,23 +338,23 @@ Item {
         if (value === "performance") return Commons.I18n.t("menu.powerProfilePerformance")
         return value
       },
-      actionFor: function(value) { return "nomarchy-powerprofiles-set autodetect " + Util.shellQuote(value) }
+      actionFor: function(value) { return "dolerite-powerprofiles-set autodetect " + Util.shellQuote(value) }
     },
     // Kernel names are package names, the same in every language.
     "kernels": {
-      script: "current=$(nomarchy-kernel get 2>/dev/null); nomarchy-kernel list 2>/dev/null | while read -r k; do [[ -z $k ]] && continue; printf '%s\\t%s\\t%s\\n' \"$k\" \"$k\" \"$current\"; done",
+      script: "current=$(dolerite-kernel get 2>/dev/null); dolerite-kernel list 2>/dev/null | while read -r k; do [[ -z $k ]] && continue; printf '%s\\t%s\\t%s\\n' \"$k\" \"$k\" \"$current\"; done",
       icon: "\uf17c",
       volatile: true,
-      actionFor: function(value) { return "nomarchy-kernel set " + Util.shellQuote(value) }
+      actionFor: function(value) { return "dolerite-kernel set " + Util.shellQuote(value) }
     },
     // Rows carry a fourth field (the English name) so searching "danish"
     // finds the row labeled with its native name; mergeProviderRows turns
     // it into an alias.
     "languages": {
-      script: "current=$(nomarchy-language 2>/dev/null); nomarchy-language list 2>/dev/null | while IFS=$'\\t' read -r name code english; do [[ -z $code ]] && continue; printf '%s\\t%s\\t%s\\t%s\\n' \"$name\" \"$code\" \"$current\" \"$english\"; done",
+      script: "current=$(dolerite-language 2>/dev/null); dolerite-language list 2>/dev/null | while IFS=$'\\t' read -r name code english; do [[ -z $code ]] && continue; printf '%s\\t%s\\t%s\\t%s\\n' \"$name\" \"$code\" \"$current\" \"$english\"; done",
       icon: "\uf1ab",
       volatile: true,
-      actionFor: function(value) { return "nomarchy-language " + Util.shellQuote(value) }
+      actionFor: function(value) { return "dolerite-language " + Util.shellQuote(value) }
     }
   })
 
@@ -1008,7 +1008,7 @@ Item {
   // ----------------------------------------------------------- route surface
   //
   // The menu is opened through the standard plugin lifecycle:
-  // `nomarchy-shell shell summon nomarchy.menu '{"menu":"system"}'`.
+  // `dolerite-shell shell summon dolerite.menu '{"menu":"system"}'`.
   // Callers may pass a real id (`system`, `setup.power`) or an alias declared
   // in JSONC (`power`, `reminder-set`). Unknown strings fall through to the
   // id-as-route behavior so misspellings still attempt to open the literal id.
@@ -1020,7 +1020,7 @@ Item {
     var id = root.resolveRoute(initialMenu)
     var entry = root.items[id]
     // If the resolved id is an action (i.e. the user invoked an alias for
-    // a leaf, e.g. `nomarchy menu summon screenrecord-stop`), run it directly
+    // a leaf, e.g. `dolerite menu summon screenrecord-stop`), run it directly
     // instead of opening an action with no children.
     if (entry && entry.kind === "action" && entry.action) {
       root.cancel()
@@ -1144,7 +1144,7 @@ Item {
   }
 
   // The JSONC sources are watched so live edits to the default file (or the
-  // user extension at ~/.config/nomarchy/extensions/nomarchy-menu.jsonc) take
+  // user extension at ~/.config/dolerite/extensions/dolerite-menu.jsonc) take
   // effect without restarting the shell.
   FileView {
     id: defaultMenuFile
@@ -1181,7 +1181,7 @@ Item {
 
   FileView {
     id: menuCatalogFile
-    path: root.nomarchyPath + "/default/i18n/" + root.language + "/menu.json"
+    path: root.doleritePath + "/default/i18n/" + root.language + "/menu.json"
     watchChanges: true
     printErrors: false
     onLoaded: { root.menuCatalog = root.parseCatalog(text()); root.rebuildItemsFromSources(true) }
@@ -1273,7 +1273,7 @@ Item {
   OverlayWindow {
     id: panel
     shown: root.opened && root.rowsLoaded
-    WlrLayershell.namespace: "nomarchy-menu"
+    WlrLayershell.namespace: "dolerite-menu"
 
     // The card opens centered exactly as always. The first search keystroke
     // or submenu move freezes the top line where it currently sits — from

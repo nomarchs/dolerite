@@ -1,3 +1,3 @@
-if nomarchy-hw-asus-rog; then
-  nomarchy-pkg-add asusctl
+if dolerite-hw-asus-rog; then
+  dolerite-pkg-add asusctl
 fi

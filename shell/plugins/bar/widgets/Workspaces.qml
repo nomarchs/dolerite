@@ -8,7 +8,7 @@ import qs.Ui
 
 BarWidget {
   id: root
-  moduleName: "nomarchy.workspaces"
+  moduleName: "dolerite.workspaces"
 
   // Every monitor has workspaces 1-10 of its own, which Hyprland numbers in a
   // block of ten per monitor: 1-10, 11-20, and so on (see
@@ -37,7 +37,7 @@ BarWidget {
   }
 
   FileView {
-    path: (Quickshell.env("XDG_STATE_HOME") || Quickshell.env("HOME") + "/.local/state") + "/nomarchy/monitor-workspaces"
+    path: (Quickshell.env("XDG_STATE_HOME") || Quickshell.env("HOME") + "/.local/state") + "/dolerite/monitor-workspaces"
     watchChanges: true
     printErrors: false
     onFileChanged: reload()
@@ -164,7 +164,7 @@ BarWidget {
     if (id === -1) return
     root.modeProcWorkspace = id
     root.modeProcGeneration = root.modeGeneration
-    modeProc.command = ["nomarchy-hyprland-workspace-layout-current", String(id)]
+    modeProc.command = ["dolerite-hyprland-workspace-layout-current", String(id)]
     modeProc.running = true
   }
 
@@ -178,7 +178,7 @@ BarWidget {
   // monitor's bar focuses that monitor first.
   function cycleLayout() {
     if (!root.bar) return
-    var command = "nomarchy-hyprland-workspace-layout-toggle"
+    var command = "dolerite-hyprland-workspace-layout-toggle"
     if (root.monitor && !root.monitor.focused) {
       command = "hyprctl dispatch " + Util.shellQuote("hl.dsp.focus({ monitor = \"" + root.monitorName + "\" })") + " >/dev/null && " + command
     }
@@ -234,7 +234,7 @@ BarWidget {
   // Super + L and the default layout change the mode without a focus change,
   // so they ask every bar to read it again.
   ShellIpc {
-    target: "nomarchy.workspaces"
+    target: "dolerite.workspaces"
 
     function refresh(): void { root.broadcast("refresh") }
   }

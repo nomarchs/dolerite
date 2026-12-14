@@ -1,33 +1,33 @@
-# Reporting a Crash Upstream to Nomarchy
+# Reporting a Crash Upstream to Dolerite
 
-Read this only after concluding that a crash is genuinely Nomarchy's to fix.
+Read this only after concluding that a crash is genuinely Dolerite's to fix.
 
-## Is it even Nomarchy's bug?
+## Is it even Dolerite's bug?
 
-Be strict here. Nomarchy is a configuration layer over Arch Linux, so a crash
+Be strict here. Dolerite is a configuration layer over Arch Linux, so a crash
 inside a third-party application — a file manager, a browser, a GNOME or Qt
-library — is almost always an upstream bug in **that** project, not in Nomarchy.
+library — is almost always an upstream bug in **that** project, not in Dolerite.
 
-Nomarchy's sphere of control is roughly:
+Dolerite's sphere of control is roughly:
 
-- the `nomarchy-*` commands
+- the `dolerite-*` commands
 - the Quickshell shell and its plugins
 - the Hyprland and terminal configuration it ships
 - its themes
 - its install and migration scripts
 - how it packages and configures what it installs
 
-A crash in a program Nomarchy merely installs is **not** a Nomarchy bug unless
-Nomarchy's own packaging or configuration is implicated.
+A crash in a program Dolerite merely installs is **not** a Dolerite bug unless
+Dolerite's own packaging or configuration is implicated.
 
-If it is not Nomarchy's, say so and stop. Suggesting the right upstream project is
+If it is not Dolerite's, say so and stop. Suggesting the right upstream project is
 useful; filing there yourself is not part of this.
 
 ## Three conditions, all required
 
-1. **It is a verified bug in Nomarchy's sphere**, established on evidence. Issues
+1. **It is a verified bug in Dolerite's sphere**, established on evidence. Issues
    are for verified bugs only. An "is this even a bug?" belongs in GitHub
-   Discussions at <https://github.com/nomarchs/nomarchy/discussions>; a feature
+   Discussions at <https://github.com/nomarchs/dolerite/discussions>; a feature
    idea belongs there under Ideas.
 2. **The user has explicitly agreed.** Show them the exact title and body you
    propose, and wait for a yes. Never file unprompted.
@@ -40,8 +40,8 @@ useful; filing there yourself is not part of this.
 A duplicate issue costs a maintainer more time than no report at all.
 
 ```bash
-gh search issues --repo nomarchs/nomarchy "<program> crash"
-gh issue list --repo nomarchs/nomarchy --state all --search "<signal> <program>"
+gh search issues --repo nomarchs/dolerite "<program> crash"
+gh issue list --repo nomarchs/dolerite --state all --search "<signal> <program>"
 ```
 
 Search on the crashing program, the signal, and distinctive symbols from the
@@ -59,7 +59,7 @@ more than another duplicate.
 If a plausible match comes back, read it properly first:
 
 ```bash
-gh issue view <number> --repo nomarchs/nomarchy --comments
+gh issue view <number> --repo nomarchs/dolerite --comments
 ```
 
 Confirm it is genuinely the same failure. The same program crashing is not the
@@ -74,7 +74,7 @@ A comment that only says the bug happens to you too is noise. If that is all you
 have, tell the user so and file nothing.
 
 ```bash
-gh issue comment <number> --repo nomarchs/nomarchy --body "..."
+gh issue comment <number> --repo nomarchs/dolerite --body "..."
 ```
 
 ## Filing a new issue
@@ -82,12 +82,12 @@ gh issue comment <number> --repo nomarchs/nomarchy --body "..."
 Only when the search turns up nothing that matches:
 
 ```bash
-gh issue create --repo nomarchs/nomarchy --title "..." --body "..."
+gh issue create --repo nomarchs/dolerite --title "..." --body "..."
 ```
 
 Include what happened, what was expected, steps to reproduce, system details from
-`nomarchy version`, and diagnostics from `nomarchy debug --no-sudo --print` (which
-also writes `/tmp/nomarchy-debug.log`; paste the relevant part into the issue, or
+`dolerite version`, and diagnostics from `dolerite debug --no-sudo --print` (which
+also writes `/tmp/dolerite-debug.log`; paste the relevant part into the issue, or
 give the user the file path to attach in the web form).
 
 `gh` cannot attach media. If a screenshot would help, save one and give the user

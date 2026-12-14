@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "id": "nomarchy.disk-speedtest",
+  "id": "dolerite.disk-speedtest",
   "name": "Disk speed test",
   "version": "1.0.0",
-  "author": "Nomarchy",
-  "description": "Live disk write and read speed dials. Summon with: nomarchy-shell shell summon nomarchy.disk-speedtest",
+  "author": "Dolerite",
+  "description": "Live disk write and read speed dials. Summon with: dolerite-shell shell summon dolerite.disk-speedtest",
   "kinds": [
     "panel"
   ],

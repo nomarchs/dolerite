@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "id": "nomarchy.emojis",
+  "id": "dolerite.emojis",
   "name": "Emojis",
   "version": "1.0.0",
-  "author": "Nomarchy",
+  "author": "Dolerite",
   "description": "Search, copy, and type emojis",
   "kinds": [
     "overlay"

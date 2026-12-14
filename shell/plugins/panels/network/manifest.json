@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "id": "nomarchy.network",
+  "id": "dolerite.network",
   "name": "Network",
   "version": "1.0.0",
-  "author": "Nomarchy",
+  "author": "Dolerite",
   "description": "Wi-Fi list and connection state",
   "kinds": [
     "bar-widget"

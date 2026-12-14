@@ -1,4 +1,4 @@
-# Mirrors the Nomarchy tmux config in config/tmux/tmux.conf
+# Mirrors the Dolerite tmux config in config/tmux/tmux.conf
 # tmux session -> herdr workspace, tmux window -> herdr tab, tmux pane -> herdr pane
 
 [theme]

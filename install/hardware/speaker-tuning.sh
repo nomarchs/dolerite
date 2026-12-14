@@ -5,6 +5,6 @@
 # appears, so the package is a hard requirement wherever a tuning applies. It is
 # only pulled in on machines that have one.
 
-if nomarchy-audio-tuning match >/dev/null; then
-  nomarchy-pkg-add lsp-plugins-lv2
+if dolerite-audio-tuning match >/dev/null; then
+  dolerite-pkg-add lsp-plugins-lv2
 fi

@@ -8,19 +8,19 @@ trap 'rm -rf "$test_tmp"' EXIT
 mock_bin="$test_tmp/bin"
 mkdir -p "$mock_bin" "$test_tmp/home"
 
-cat >"$mock_bin/nomarchy-done" <<'SH'
+cat >"$mock_bin/dolerite-done" <<'SH'
 #!/bin/bash
 [[ $1 == "check" && $2 == "first-run-user" ]]
 SH
-cat >"$mock_bin/nomarchy-provision-user" <<'SH'
+cat >"$mock_bin/dolerite-provision-user" <<'SH'
 #!/bin/bash
-touch "$NOMARCHY_TEST_FINALIZE_CALLED"
+touch "$DOLERITE_TEST_FINALIZE_CALLED"
 SH
-chmod +x "$mock_bin/nomarchy-done" "$mock_bin/nomarchy-provision-user"
+chmod +x "$mock_bin/dolerite-done" "$mock_bin/dolerite-provision-user"
 
 finalize_called="$test_tmp/finalize-called"
-HOME="$test_tmp/home" PATH="$mock_bin:$PATH" NOMARCHY_TEST_FINALIZE_CALLED="$finalize_called" \
-  bash "$ROOT/bin/nomarchy-provision-first-run" >"$test_tmp/output"
+HOME="$test_tmp/home" PATH="$mock_bin:$PATH" DOLERITE_TEST_FINALIZE_CALLED="$finalize_called" \
+  bash "$ROOT/bin/dolerite-provision-first-run" >"$test_tmp/output"
 
 [[ ! -e $finalize_called ]] || fail "completed first-run exits before any setup step"
 grep -F 'First-run already complete' "$test_tmp/output" >/dev/null || fail "completed first-run reports its lifecycle gate"
@@ -31,18 +31,18 @@ pass "completed first-run exits at its lifecycle gate"
 # missing from a build must cost first-run only that unit.
 cat >"$mock_bin/systemctl" <<'SH'
 #!/bin/bash
-[[ $* != *"$NOMARCHY_TEST_MISSING_UNIT"* ]] || exit 1
-printf '%s\n' "$*" >>"$NOMARCHY_TEST_CALLS"
+[[ $* != *"$DOLERITE_TEST_MISSING_UNIT"* ]] || exit 1
+printf '%s\n' "$*" >>"$DOLERITE_TEST_CALLS"
 SH
-cat >"$mock_bin/nomarchy-hook-install" <<'SH'
+cat >"$mock_bin/dolerite-hook-install" <<'SH'
 #!/bin/bash
-echo "hook $*" >>"$NOMARCHY_TEST_CALLS"
+echo "hook $*" >>"$DOLERITE_TEST_CALLS"
 SH
-chmod +x "$mock_bin/systemctl" "$mock_bin/nomarchy-hook-install"
+chmod +x "$mock_bin/systemctl" "$mock_bin/dolerite-hook-install"
 
 enable_user_units() {
   rm -f "$test_tmp/calls"
-  PATH="$mock_bin:$PATH" NOMARCHY_TEST_CALLS="$test_tmp/calls" NOMARCHY_TEST_MISSING_UNIT="$1" \
+  PATH="$mock_bin:$PATH" DOLERITE_TEST_CALLS="$test_tmp/calls" DOLERITE_TEST_MISSING_UNIT="$1" \
     bash "$ROOT/install/user/first-run/enable-user-units.sh"
 }
 
@@ -69,40 +69,40 @@ cat >"$mock_bin/nm-online" <<'SH'
 #!/bin/bash
 exit 0
 SH
-# Like the real one, it looks for Nomarchy's package with checkupdates.
-cat >"$mock_bin/nomarchy-update-available" <<'SH'
+# Like the real one, it looks for Dolerite's package with checkupdates.
+cat >"$mock_bin/dolerite-update-available" <<'SH'
 #!/bin/bash
 checkupdates >/dev/null
-exit "$NOMARCHY_TEST_NOMARCHY_UPDATE"
+exit "$DOLERITE_TEST_DOLERITE_UPDATE"
 SH
 cat >"$mock_bin/checkupdates" <<'SH'
 #!/bin/bash
-echo checkupdates >>"$NOMARCHY_TEST_CALLS"
-exit "$NOMARCHY_TEST_CHECKUPDATES"
+echo checkupdates >>"$DOLERITE_TEST_CALLS"
+exit "$DOLERITE_TEST_CHECKUPDATES"
 SH
-cat >"$mock_bin/nomarchy-notification-send" <<'SH'
+cat >"$mock_bin/dolerite-notification-send" <<'SH'
 #!/bin/bash
-printf '%s\n' "$*" >>"$NOMARCHY_TEST_CALLS"
+printf '%s\n' "$*" >>"$DOLERITE_TEST_CALLS"
 SH
-cat >"$mock_bin/nomarchy-i18n" <<'SH'
+cat >"$mock_bin/dolerite-i18n" <<'SH'
 #!/bin/bash
 echo "$1"
 SH
-chmod +x "$mock_bin/nm-online" "$mock_bin/nomarchy-update-available" \
-  "$mock_bin/checkupdates" "$mock_bin/nomarchy-notification-send" "$mock_bin/nomarchy-i18n"
+chmod +x "$mock_bin/nm-online" "$mock_bin/dolerite-update-available" \
+  "$mock_bin/checkupdates" "$mock_bin/dolerite-notification-send" "$mock_bin/dolerite-i18n"
 
-# Arguments: NOMARCHY_PATH, nomarchy-update-available's exit status, then
+# Arguments: DOLERITE_PATH, dolerite-update-available's exit status, then
 # checkupdates'.
 offers_update() {
   : >"$test_tmp/calls"
-  NOMARCHY_PATH="$1" PATH="$mock_bin:$PATH" NOMARCHY_TEST_CALLS="$test_tmp/calls" \
-    NOMARCHY_TEST_NOMARCHY_UPDATE="$2" NOMARCHY_TEST_CHECKUPDATES="$3" \
+  DOLERITE_PATH="$1" PATH="$mock_bin:$PATH" DOLERITE_TEST_CALLS="$test_tmp/calls" \
+    DOLERITE_TEST_DOLERITE_UPDATE="$2" DOLERITE_TEST_CHECKUPDATES="$3" \
     bash -c 'source "$1"; wait' _ "$ROOT/install/user/first-run/wifi.sh"
-  grep -Fq -- '--exec nomarchy-launch-floating-terminal-with-presentation nomarchy-update' "$test_tmp/calls"
+  grep -Fq -- '--exec dolerite-launch-floating-terminal-with-presentation dolerite-update' "$test_tmp/calls"
 }
 
-installed=/usr/share/nomarchy
-checkout="$test_tmp/nomarchy-checkout"
+installed=/usr/share/dolerite
+checkout="$test_tmp/dolerite-checkout"
 mkdir -p "$checkout"
 ln -s "$ROOT/install" "$checkout/install"
 
@@ -121,16 +121,16 @@ pass "first run offers an update only when there is one"
 
 # Choosing an agent installs it, so the invitation waits for a connection, not
 # for the first update.
-cat >"$mock_bin/nomarchy-default-agent" <<'SH'
+cat >"$mock_bin/dolerite-default-agent" <<'SH'
 #!/bin/bash
 SH
-cat >"$mock_bin/nomarchy-done" <<'SH'
+cat >"$mock_bin/dolerite-done" <<'SH'
 #!/bin/bash
 [[ $1 == "ensure" ]]
 SH
-chmod +x "$mock_bin/nomarchy-default-agent" "$mock_bin/nomarchy-done"
+chmod +x "$mock_bin/dolerite-default-agent" "$mock_bin/dolerite-done"
 offers_update "$checkout" 1 2 || true
-grep -Fq -- '--exec nomarchy menu summon setup.default.agent' "$test_tmp/calls" ||
+grep -Fq -- '--exec dolerite menu summon setup.default.agent' "$test_tmp/calls" ||
   fail "first run invites a default agent once there is a connection"
 pass "first run invites a default agent once there is a connection"
 
@@ -141,9 +141,9 @@ offers_git_setup() {
   rm -rf "$home" && mkdir -p "$home"
   [[ -z $1 ]] || HOME="$home" git config --global user.name "$1"
   [[ -z $2 ]] || HOME="$home" git config --global user.email "$2"
-  HOME="$home" PATH="$mock_bin:$PATH" NOMARCHY_TEST_CALLS="$test_tmp/calls" \
+  HOME="$home" PATH="$mock_bin:$PATH" DOLERITE_TEST_CALLS="$test_tmp/calls" \
     bash "$ROOT/install/user/first-run/git.sh"
-  grep -Fq 'nomarchy-setup-git' "$test_tmp/calls"
+  grep -Fq 'dolerite-setup-git' "$test_tmp/calls"
 }
 
 offers_git_setup "" "" || fail "first run offers git setup on a fresh account"

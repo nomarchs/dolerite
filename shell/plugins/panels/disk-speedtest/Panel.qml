@@ -5,7 +5,7 @@ import qs.Ui
 
 // The shared gauge-cluster overlay dressed for the disk speed test: read and
 // write dials in MB/s, titled with the model of the disk under test. One
-// nomarchy-disk-speedtest run streams both phases and cleans up after itself,
+// dolerite-disk-speedtest run streams both phases and cleans up after itself,
 // so dismissal only has to stop the process.
 Item {
   id: root
@@ -47,7 +47,7 @@ Item {
 
   function dismiss() {
     if (shell && typeof shell.hide === "function")
-      shell.hide((manifest && manifest.id) || "nomarchy.disk-speedtest")
+      shell.hide((manifest && manifest.id) || "dolerite.disk-speedtest")
     else close()
   }
 
@@ -96,7 +96,7 @@ Item {
 
   Process {
     id: proc
-    command: ["nomarchy-disk-speedtest"]
+    command: ["dolerite-disk-speedtest"]
     stdout: SplitParser { onRead: function(line) { root.updateLine(line) } }
     // Exit and stream-finished have no guaranteed order: when a failed exit
     // beat the collector and published the generic message, replace it with
@@ -131,7 +131,7 @@ Item {
 
   SpeedTestOverlay {
     fontFamily: Style.font.family
-    layerNamespace: "nomarchy-disk-speedtest"
+    layerNamespace: "dolerite-disk-speedtest"
     title: root.diskName
     leftLabel: I18n.t("diskSpeedtest.read")
     rightLabel: I18n.t("diskSpeedtest.write")

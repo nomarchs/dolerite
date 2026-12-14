@@ -2,6 +2,6 @@
 # driver family requires this firmware; without it PipeWire exposes only a
 # Dummy Output sink.
 
-if nomarchy-hw-intel-sof; then
-  nomarchy-pkg-add sof-firmware
+if dolerite-hw-intel-sof; then
+  dolerite-pkg-add sof-firmware
 fi

@@ -11,7 +11,7 @@
 
 set -euo pipefail
 
-nomarchy-input-method configure --defaults || echo "Input method defaults deferred; run nomarchy setup input after login." >&2
+dolerite-input-method configure --defaults || echo "Input method defaults deferred; run dolerite setup input after login." >&2
 
 systemctl --user daemon-reload
 
@@ -21,13 +21,13 @@ failed=0
 for unit in \
   bt-agent.service \
   owed.service \
-  nomarchy-recover-internal-monitor.service \
-  nomarchy-sleep-lock.service \
-  nomarchy-migrate-notify.service \
-  nomarchy-fcitx5.service \
-  nomarchy-crash-watch.service; do
+  dolerite-recover-internal-monitor.service \
+  dolerite-sleep-lock.service \
+  dolerite-migrate-notify.service \
+  dolerite-fcitx5.service \
+  dolerite-crash-watch.service; do
   systemctl --user enable --now "$unit" || failed=1
 done
 
-nomarchy-hook-install theme-set /usr/share/owe/10-owe-sync
+dolerite-hook-install theme-set /usr/share/owe/10-owe-sync
 exit "$failed"

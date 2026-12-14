@@ -1,0 +1,6 @@
+#!/bin/bash
+# dolerite:summary=Launch emojis
+# dolerite:group=menu
+# dolerite:examples=dolerite menu emoji
+
+dolerite-shell shell toggle dolerite.emojis

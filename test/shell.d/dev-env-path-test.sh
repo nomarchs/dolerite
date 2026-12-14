@@ -15,7 +15,7 @@ run_bootstrap() {
   shell_bin=$(command -v "$shell_bin")
   HOME="$home" PATH="$path_value" "$shell_bin" -c '
     . "$1"
-    printf "%s\n%s\n" "$NOMARCHY_PATH" "$PATH"
+    printf "%s\n%s\n" "$DOLERITE_PATH" "$PATH"
   ' sh "$bootstrap"
 }
 
@@ -45,27 +45,27 @@ trap 'rm -rf "$tmpdir"' EXIT
 home="$tmpdir/home"
 mkdir -p "$tmpdir/active/bin" "$tmpdir/unrelated/bin"
 
-# Test against a copy so the test controls /etc/nomarchy.conf without mutating the host.
+# Test against a copy so the test controls /etc/dolerite.conf without mutating the host.
 bootstrap="$tmpdir/env-bootstrap"
-sed "s#/etc/nomarchy.conf#$tmpdir/nomarchy.conf#g" "$ROOT/default/bash/env-bootstrap" >"$bootstrap"
+sed "s#/etc/dolerite.conf#$tmpdir/dolerite.conf#g" "$ROOT/default/bash/env-bootstrap" >"$bootstrap"
 
-printf 'export NOMARCHY_PATH="/usr/share/nomarchy"\n' >"$tmpdir/nomarchy.conf"
+printf 'export DOLERITE_PATH="/usr/share/dolerite"\n' >"$tmpdir/dolerite.conf"
 mapfile -t default_result < <(run_bootstrap bash "$bootstrap" "$home" "$tmpdir/unrelated/bin:/usr/bin")
 default_path=${default_result[1]}
 
-[[ ${default_result[0]} == /usr/share/nomarchy ]] || fail "env-bootstrap resolves default NOMARCHY_PATH" "actual: ${default_result[0]}"
-pass "env-bootstrap resolves default NOMARCHY_PATH"
+[[ ${default_result[0]} == /usr/share/dolerite ]] || fail "env-bootstrap resolves default DOLERITE_PATH" "actual: ${default_result[0]}"
+pass "env-bootstrap resolves default DOLERITE_PATH"
 assert_path_present "$default_path" "$tmpdir/unrelated/bin" "env-bootstrap preserves PATH entries in default mode"
 assert_path_present "$default_path" "$home/.local/share/mise/shims" "env-bootstrap appends mise shims"
 assert_path_present "$default_path" "$home/.local/bin" "env-bootstrap appends ~/.local/bin"
 assert_path_first "$default_path" "$home/.local/share/mise/command-wrappers/bin" "env-bootstrap puts command wrappers ahead of inherited tool binaries"
 
-printf 'export NOMARCHY_PATH="%s"\n' "$tmpdir/active" >"$tmpdir/nomarchy.conf"
+printf 'export DOLERITE_PATH="%s"\n' "$tmpdir/active" >"$tmpdir/dolerite.conf"
 mapfile -t linked_result < <(run_bootstrap bash "$bootstrap" "$home" "$tmpdir/unrelated/bin:/usr/bin")
 linked_path=${linked_result[1]}
 
-[[ ${linked_result[0]} == "$tmpdir/active" ]] || fail "env-bootstrap resolves linked NOMARCHY_PATH" "actual: ${linked_result[0]}"
-pass "env-bootstrap resolves linked NOMARCHY_PATH"
+[[ ${linked_result[0]} == "$tmpdir/active" ]] || fail "env-bootstrap resolves linked DOLERITE_PATH" "actual: ${linked_result[0]}"
+pass "env-bootstrap resolves linked DOLERITE_PATH"
 assert_path_first "$linked_path" "$home/.local/share/mise/command-wrappers/bin" "env-bootstrap keeps command wrappers first in linked mode"
 assert_path_present "$linked_path" "$tmpdir/active/bin" "env-bootstrap includes the active checkout bin in linked mode"
 assert_path_present "$linked_path" "$tmpdir/unrelated/bin" "env-bootstrap preserves unrelated PATH entries in linked mode"
@@ -89,16 +89,16 @@ if command -v zsh >/dev/null 2>&1; then
 fi
 
 # Foreign programs written for Omarchy read OMARCHY_PATH; it must follow
-# NOMARCHY_PATH in both the default and the linked mode.
-for mode_path in /usr/share/nomarchy "$tmpdir/active"; do
-  printf 'export NOMARCHY_PATH="%s"\n' "$mode_path" >"$tmpdir/nomarchy.conf"
+# DOLERITE_PATH in both the default and the linked mode.
+for mode_path in /usr/share/dolerite "$tmpdir/active"; do
+  printf 'export DOLERITE_PATH="%s"\n' "$mode_path" >"$tmpdir/dolerite.conf"
   omarchy_path=$(env -u OMARCHY_PATH HOME="$home" PATH="/usr/bin" bash -c '. "$1"; printf "%s" "${OMARCHY_PATH-unset}"' sh "$bootstrap")
-  [[ $omarchy_path == "$mode_path" ]] || fail "env-bootstrap exports OMARCHY_PATH equal to NOMARCHY_PATH" "NOMARCHY_PATH=$mode_path OMARCHY_PATH=$omarchy_path"
+  [[ $omarchy_path == "$mode_path" ]] || fail "env-bootstrap exports OMARCHY_PATH equal to DOLERITE_PATH" "DOLERITE_PATH=$mode_path OMARCHY_PATH=$omarchy_path"
   exported=$(env -u OMARCHY_PATH HOME="$home" PATH="/usr/bin" bash -c '. "$1"; env' sh "$bootstrap" | grep '^OMARCHY_PATH=' || true)
   [[ $exported == "OMARCHY_PATH=$mode_path" ]] || fail "env-bootstrap exports OMARCHY_PATH to child processes" "$exported"
 done
-pass "env-bootstrap exports OMARCHY_PATH with the value of NOMARCHY_PATH"
-printf 'export NOMARCHY_PATH="%s"\n' "$tmpdir/active" >"$tmpdir/nomarchy.conf"
+pass "env-bootstrap exports OMARCHY_PATH with the value of DOLERITE_PATH"
+printf 'export DOLERITE_PATH="%s"\n' "$tmpdir/active" >"$tmpdir/dolerite.conf"
 
 mapfile -t repeated_result < <(run_bootstrap bash "$bootstrap" "$home" "$linked_duplicate_path")
 [[ ${repeated_result[1]} == "$linked_duplicate_path" ]] || fail "repeated bootstrap leaves the command wrapper path unchanged"

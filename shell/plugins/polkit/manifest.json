@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "id": "nomarchy.polkit",
+  "id": "dolerite.polkit",
   "name": "Polkit Agent",
   "version": "1.0.0",
-  "author": "Nomarchy",
+  "author": "Dolerite",
   "description": "Theme-aware authentication dialog for privileged actions.",
-  "nomarchy": {
+  "dolerite": {
     "capabilities": [
       "authentication"
     ]

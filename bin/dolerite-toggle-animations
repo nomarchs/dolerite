@@ -1,0 +1,22 @@
+#!/bin/bash
+
+# dolerite:summary=Toggle animations, blur and shadows, which are slow without a GPU
+# dolerite:args=[toggle|on|off]
+# dolerite:examples=dolerite toggle animations | dolerite toggle animations off | dolerite toggle animations on
+
+# The flag records animations being off, so on and off swap on the way through.
+case ${1:-toggle} in
+toggle) dolerite-hyprland-toggle no-animations toggle ;;
+on) dolerite-hyprland-toggle no-animations off ;;
+off) dolerite-hyprland-toggle no-animations on ;;
+*)
+  echo "Usage: dolerite-toggle-animations [toggle|on|off]" >&2
+  exit 1
+  ;;
+esac
+
+if dolerite-hyprland-toggle-enabled no-animations; then
+  dolerite-notification-send -g 󰗘 "$(dolerite-i18n animations.disabled)"
+else
+  dolerite-notification-send -g 󰗘 "$(dolerite-i18n animations.enabled)"
+fi

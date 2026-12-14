@@ -8,19 +8,19 @@ source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/base-test.sh"
 test_tmp=$(mktemp -d)
 trap 'rm -rf "$test_tmp"' EXIT
 stub_bin="$test_tmp/bin"
-nomarchy_path="$test_tmp/nomarchy"
+dolerite_path="$test_tmp/dolerite"
 opt_path="$test_tmp/opt"
 cdm="$opt_path/WidevineCdm/chromium"
 calls="$test_tmp/calls.log"
-mkdir -p "$stub_bin" "$test_tmp/home" "$nomarchy_path/install/helpers" "$nomarchy_path/config"
+mkdir -p "$stub_bin" "$test_tmp/home" "$dolerite_path/install/helpers" "$dolerite_path/config"
 
 # The real policy helper writes under /etc without sudo when run as root, so
 # stand it in; this test covers only the CDM link. Its as_root goes through the
 # sudo stub, which logs every link, whatever the test's EUID.
-printf 'browser_policy_setup_dir() { :; }\nas_root() { sudo "$@"; }\n' >"$nomarchy_path/install/helpers/browser-policy.sh"
-cp "$ROOT/config/chromium-flags.conf" "$nomarchy_path/config/"
+printf 'browser_policy_setup_dir() { :; }\nas_root() { sudo "$@"; }\n' >"$dolerite_path/install/helpers/browser-policy.sh"
+cp "$ROOT/config/chromium-flags.conf" "$dolerite_path/config/"
 
-for command in nomarchy-pkg-add nomarchy-pkg-aur-add nomarchy-install-chromium-copy-url nomarchy-install-chromium-ytdlp nomarchy-theme-set-browser nomarchy-lifecycle-dispatch; do
+for command in dolerite-pkg-add dolerite-pkg-aur-add dolerite-install-chromium-copy-url dolerite-install-chromium-ytdlp dolerite-theme-set-browser dolerite-lifecycle-dispatch; do
   printf '#!/bin/bash\nexit 0\n' >"$stub_bin/$command"
 done
 cat >"$stub_bin/sudo" <<'SH'
@@ -41,12 +41,12 @@ reset_opt() {
 
 run() {
   : >"$calls"
-  HOME="$test_tmp/home" NOMARCHY_PATH="$nomarchy_path" NOMARCHY_OPT_PATH="$opt_path" \
+  HOME="$test_tmp/home" DOLERITE_PATH="$dolerite_path" DOLERITE_OPT_PATH="$opt_path" \
     TEST_LOG="$calls" PATH="$stub_bin:$PATH" "$@" >/dev/null
 }
 
 install_browser() {
-  run bash "$ROOT/bin/nomarchy-install-browser" "$1"
+  run bash "$ROOT/bin/dolerite-install-browser" "$1"
 }
 
 links_made() {

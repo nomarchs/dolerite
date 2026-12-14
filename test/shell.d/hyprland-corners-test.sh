@@ -12,47 +12,47 @@ trap 'rm -rf "$tmpdir"' EXIT
 
 stub_dir="$tmpdir/bin"
 home_dir="$tmpdir/home"
-toggles_dir="$home_dir/.local/state/nomarchy/toggles/hypr"
+toggles_dir="$home_dir/.local/state/dolerite/toggles/hypr"
 mkdir -p "$stub_dir" "$home_dir"
 
-for command in hyprctl nomarchy-notification-send; do
+for command in hyprctl dolerite-notification-send; do
   printf '#!/bin/bash\nprintf "%%s\\n" "%s $*" >>"%s/commands.log"\n' "$command" "$tmpdir" >"$stub_dir/$command"
 done
 chmod +x "$stub_dir"/*
 
 run() {
-  HOME="$home_dir" XDG_STATE_HOME="$home_dir/.local/state" NOMARCHY_PATH="$ROOT" PATH="$stub_dir:$ROOT/bin:$PATH" "$@"
+  HOME="$home_dir" XDG_STATE_HOME="$home_dir/.local/state" DOLERITE_PATH="$ROOT" PATH="$stub_dir:$ROOT/bin:$PATH" "$@"
 }
 
-[[ $(run nomarchy-hyprland-corners) == "theme" ]] || fail "corners start out following the theme"
+[[ $(run dolerite-hyprland-corners) == "theme" ]] || fail "corners start out following the theme"
 pass "corners start out following the theme"
 
-run nomarchy-hyprland-corners rounded
-[[ $(run nomarchy-hyprland-corners) == "rounded" ]] || fail "rounded corners are reported"
+run dolerite-hyprland-corners rounded
+[[ $(run dolerite-hyprland-corners) == "rounded" ]] || fail "rounded corners are reported"
 cmp -s "$ROOT/default/hypr/toggles/corners-rounded.lua" "$toggles_dir/corners-rounded.lua" || fail "rounded corners are saved as a toggle"
 grep -qx 'hyprctl reload' "$tmpdir/commands.log" || fail "new corners reload Hyprland"
 pass "rounded corners override the theme"
 
-run nomarchy-hyprland-corners sharp
-[[ $(run nomarchy-hyprland-corners) == "sharp" ]] || fail "sharp corners are reported"
+run dolerite-hyprland-corners sharp
+[[ $(run dolerite-hyprland-corners) == "sharp" ]] || fail "sharp corners are reported"
 [[ ! -e $toggles_dir/corners-rounded.lua ]] || fail "sharp corners replace rounded ones"
 pass "sharp corners replace rounded ones"
 
-run nomarchy-hyprland-corners theme
-[[ $(run nomarchy-hyprland-corners) == "theme" ]] || fail "theme corners are reported"
+run dolerite-hyprland-corners theme
+[[ $(run dolerite-hyprland-corners) == "theme" ]] || fail "theme corners are reported"
 [[ ! -e $toggles_dir/corners-sharp.lua ]] || fail "theme corners drop the override"
 pass "theme corners drop the override"
 
-if run nomarchy-hyprland-corners square 2>/dev/null; then
+if run dolerite-hyprland-corners square 2>/dev/null; then
   fail "unknown corners are refused"
 fi
 pass "unknown corners are refused"
 
 # Hyprland loads toggles from XDG_STATE_HOME, so the corners have to land there.
 state_home="$tmpdir/state"
-HOME="$home_dir" XDG_STATE_HOME="$state_home" NOMARCHY_PATH="$ROOT" PATH="$stub_dir:$ROOT/bin:$PATH" nomarchy-hyprland-corners sharp
-[[ -f $state_home/nomarchy/toggles/hypr/corners-sharp.lua ]] || fail "corners follow XDG_STATE_HOME"
-[[ $(HOME="$home_dir" XDG_STATE_HOME="$state_home" PATH="$ROOT/bin:$PATH" nomarchy-hyprland-corners) == "sharp" ]] || fail "corners are read from XDG_STATE_HOME"
+HOME="$home_dir" XDG_STATE_HOME="$state_home" DOLERITE_PATH="$ROOT" PATH="$stub_dir:$ROOT/bin:$PATH" dolerite-hyprland-corners sharp
+[[ -f $state_home/dolerite/toggles/hypr/corners-sharp.lua ]] || fail "corners follow XDG_STATE_HOME"
+[[ $(HOME="$home_dir" XDG_STATE_HOME="$state_home" PATH="$ROOT/bin:$PATH" dolerite-hyprland-corners) == "sharp" ]] || fail "corners are read from XDG_STATE_HOME"
 pass "corners follow XDG_STATE_HOME"
 
 # Rounded corners are Solitude's, so the two must not drift apart.
@@ -61,16 +61,16 @@ pass "corners follow XDG_STATE_HOME"
 pass "rounded corners match Solitude's"
 
 # A failed save keeps the corners already chosen.
-run nomarchy-hyprland-corners rounded
+run dolerite-hyprland-corners rounded
 chmod a-w "$toggles_dir"
-if run nomarchy-hyprland-corners sharp 2>/dev/null; then
+if run dolerite-hyprland-corners sharp 2>/dev/null; then
   chmod u+w "$toggles_dir"
   fail "a failed save is reported"
 fi
 chmod u+w "$toggles_dir"
-[[ $(run nomarchy-hyprland-corners) == "rounded" ]] || fail "a failed save keeps the corners already chosen"
+[[ $(run dolerite-hyprland-corners) == "rounded" ]] || fail "a failed save keeps the corners already chosen"
 pass "a failed save keeps the corners already chosen"
-run nomarchy-hyprland-corners theme
+run dolerite-hyprland-corners theme
 
 # Hyprland loads the theme, then every toggle in name order: the corners win
 # over the theme, and no-gaps still squares them.

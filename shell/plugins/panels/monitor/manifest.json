@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "id": "nomarchy.monitor",
+  "id": "dolerite.monitor",
   "name": "Display",
   "version": "1.0.0",
-  "author": "Nomarchy",
+  "author": "Dolerite",
   "description": "Brightness slider and laptop display controls",
   "kinds": [
     "bar-widget"

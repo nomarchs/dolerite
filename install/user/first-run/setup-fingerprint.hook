@@ -4,9 +4,9 @@ set -e
 
 # Only invite when there's a reader to use and it isn't set up yet (the lock
 # PAM file is the last thing the setup writes on success).
-if nomarchy-hw-fingerprint && [[ ! -f /etc/pam.d/nomarchy-lock-fingerprint ]] &&
-  nomarchy-done ensure fingerprint-setup-invitation; then
-  nomarchy-notification-send -u critical -g 󰈷 "$(nomarchy-i18n firstRun.fingerprintTitle)" \
-    "$(nomarchy-i18n firstRun.fingerprintBody)" \
-    --exec nomarchy-launch-floating-terminal-with-presentation nomarchy-setup-security-fingerprint
+if dolerite-hw-fingerprint && [[ ! -f /etc/pam.d/dolerite-lock-fingerprint ]] &&
+  dolerite-done ensure fingerprint-setup-invitation; then
+  dolerite-notification-send -u critical -g 󰈷 "$(dolerite-i18n firstRun.fingerprintTitle)" \
+    "$(dolerite-i18n firstRun.fingerprintBody)" \
+    --exec dolerite-launch-floating-terminal-with-presentation dolerite-setup-security-fingerprint
 fi

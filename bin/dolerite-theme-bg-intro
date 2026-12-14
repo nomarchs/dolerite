@@ -1,0 +1,34 @@
+#!/bin/bash
+
+# dolerite:summary=Enable or disable background intros
+# dolerite:args=<enable|disable|toggle|status>
+# dolerite:examples=dolerite theme bg intro toggle | dolerite theme bg intro disable
+
+set -euo pipefail
+
+toggle="$HOME/.local/state/dolerite/toggles/background-intros-off"
+case ${1:-} in
+  enable)
+    rm -f "$toggle"
+    dolerite-notification-send "$(dolerite-i18n theme.backgroundIntros)" "$(dolerite-i18n common.enabled)"
+    ;;
+  disable)
+    mkdir -p "$(dirname "$toggle")"
+    touch "$toggle"
+    dolerite-notification-send "$(dolerite-i18n theme.backgroundIntros)" "$(dolerite-i18n common.disabled)"
+    ;;
+  toggle)
+    if [[ -f $toggle ]]; then
+      dolerite-theme-bg-intro enable
+    else
+      dolerite-theme-bg-intro disable
+    fi
+    ;;
+  status)
+    [[ ! -f $toggle ]]
+    ;;
+  *)
+    echo "Usage: dolerite-theme-bg-intro <enable|disable|toggle|status>" >&2
+    exit 1
+    ;;
+esac

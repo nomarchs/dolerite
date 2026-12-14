@@ -14,15 +14,15 @@ tmp=$(cd -- "$(mktemp -d)" && pwd -P)
 trap 'rm -rf "$tmp"' EXIT
 
 root=$tmp/root
-nomarchy=$tmp/nomarchy
+dolerite=$tmp/dolerite
 stub_bin=$tmp/bin
 conf=$root/etc/conf.d/wireless-regdom
 calls=$tmp/calls
-mkdir -p "$stub_bin" "$nomarchy/bin" "$nomarchy/install/hardware"
+mkdir -p "$stub_bin" "$dolerite/bin" "$dolerite/install/hardware"
 
-ln -s "$ROOT/bin/nomarchy-cmd-present" "$nomarchy/bin/nomarchy-cmd-present"
+ln -s "$ROOT/bin/dolerite-cmd-present" "$dolerite/bin/dolerite-cmd-present"
 sed -e "s|/etc/|$root/etc/|g" -e "s|/usr/share/zoneinfo|$root/usr/share/zoneinfo|g" \
-  "$ROOT/install/hardware/set-wireless-regdom.sh" >"$nomarchy/install/hardware/set-wireless-regdom.sh"
+  "$ROOT/install/hardware/set-wireless-regdom.sh" >"$dolerite/install/hardware/set-wireless-regdom.sh"
 
 cat >"$stub_bin/timedatectl" <<SH
 #!/bin/bash
@@ -58,14 +58,14 @@ fresh_root() {
   : >"$calls"
 }
 
-export PATH="$stub_bin:$nomarchy/bin:$PATH"
-export NOMARCHY_PATH=$nomarchy
+export PATH="$stub_bin:$dolerite/bin:$PATH"
+export DOLERITE_PATH=$dolerite
 
-# The setup functions as nomarchy-provision-owner defines them, with its fixed
+# The setup functions as dolerite-provision-owner defines them, with its fixed
 # paths moved into the fixture root.
-sed -n '/^configure_timezone() {/,/^}/p; /^configure_wireless_regdom() {/,/^}/p; /^configure_region() {/,/^}/p' "$ROOT/bin/nomarchy-provision-owner" |
+sed -n '/^configure_timezone() {/,/^}/p; /^configure_wireless_regdom() {/,/^}/p; /^configure_region() {/,/^}/p' "$ROOT/bin/dolerite-provision-owner" |
   sed -e "s|/usr/share/zoneinfo|$root/usr/share/zoneinfo|g" -e "s|/etc/|$root/etc/|g" >"$tmp/setup.sh"
-grep -q '^configure_wireless_regdom() {' "$tmp/setup.sh" || fail "nomarchy-provision-owner sets the regulatory domain in setup"
+grep -q '^configure_wireless_regdom() {' "$tmp/setup.sh" || fail "dolerite-provision-owner sets the regulatory domain in setup"
 # shellcheck disable=SC1091
 source "$tmp/setup.sh"
 
@@ -77,13 +77,13 @@ regdom_lines() {
 # the radios untouched until the reboot that follows an install.
 fresh_root
 ln -sfn ../usr/share/zoneinfo/America/New_York "$root/etc/localtime"
-bash "$nomarchy/install/hardware/set-wireless-regdom.sh"
+bash "$dolerite/install/hardware/set-wireless-regdom.sh"
 [[ $(regdom_lines) == 'WIRELESS_REGDOM="US"' ]] || fail "an up-front install persists its timezone's country" "$(cat "$conf")"
 [[ ! -s $calls ]] || fail "an up-front install leaves the radios alone" "$(cat "$calls")"
 pass "an up-front install persists its timezone's country and leaves the radios to the reboot"
 
 fresh_root
-bash "$nomarchy/install/hardware/set-wireless-regdom.sh"
+bash "$dolerite/install/hardware/set-wireless-regdom.sh"
 [[ -z $(regdom_lines) ]] || fail "the UTC placeholder names no country" "$(cat "$conf")"
 pass "a deferred install's hardware step sets nothing from the UTC placeholder"
 
@@ -122,7 +122,7 @@ configure_timezone >/dev/null || fail "setup goes on on a machine without Wi-Fi"
 pass "a machine without Wi-Fi finishes setup with the domain persisted for its next boot"
 
 fresh_root
-timezone=Nomarchy/Nowhere
+timezone=Dolerite/Nowhere
 configure_timezone >/dev/null || fail "setup goes on after a timezone it cannot apply"
 [[ -z $(regdom_lines) && ! -s $calls ]] || fail "a timezone that did not apply sets no domain" "$(cat "$conf" "$calls")"
 pass "a timezone that could not be applied sets no regulatory domain"

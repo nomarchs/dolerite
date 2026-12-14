@@ -1,6 +1,6 @@
 # Shell Functions
 
-Nomarchy comes with a set of shell functions to simplify common tasks and encapsulate convoluted parameter calls.
+Dolerite comes with a set of shell functions to simplify common tasks and encapsulate convoluted parameter calls.
 
 ## Compression
 

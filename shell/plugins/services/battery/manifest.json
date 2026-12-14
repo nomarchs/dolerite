@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "id": "nomarchy.battery",
+  "id": "dolerite.battery",
   "name": "Battery",
   "version": "1.0.0",
-  "author": "Nomarchy",
+  "author": "Dolerite",
   "description": "Low battery warning service",
   "kinds": [
     "service"

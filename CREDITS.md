@@ -1,7 +1,7 @@
 # Credits
 
 The MIT license in [LICENSE](LICENSE) covers the code, configuration and
-documentation of Nomarchy. It does **not** cover images, videos, logos or
+documentation of Dolerite. It does **not** cover images, videos, logos or
 other works by third parties that are included here. Those keep their own
 license, listed below.
 
@@ -15,7 +15,7 @@ license, listed below.
 | `themes/gruvbox/backgrounds/3-village-square.jpg` | Isack van Ostade, *The Halt at the Inn* (1645), [National Gallery of Art](https://www.nga.gov/artworks/1188-halt-inn) | Public domain |
 | `themes/gruvbox/backgrounds/4-idyllic-procession.jpg` | Jan Brueghel the Elder, *Wooded Landscape with Travelers* (1610), [National Gallery of Art](https://www.nga.gov/content/ngaweb/collection/art-object-page.222552.html) | Public domain |
 
-The `nomarchy.webp` backgrounds show the Omarchy wordmark from the upstream
+The `dolerite.webp` backgrounds show the Omarchy wordmark from the upstream
 project.
 
 ### Placeholders
@@ -42,8 +42,8 @@ license is cleared, and is then listed above.
 
 ## Icons and logos
 
-- `default/fonts/nomarchy/nomarchy.ttf`: sources of each glyph are listed in
-  [default/fonts/nomarchy/README.md](default/fonts/nomarchy/README.md).
+- `default/fonts/dolerite/dolerite.ttf`: sources of each glyph are listed in
+  [default/fonts/dolerite/README.md](default/fonts/dolerite/README.md).
 - `applications/icons/` and `shell/plugins/agents/assets/` contain logos of
   the services and tools they launch. These logos are trademarks of their
   owners and are used only to identify those services.

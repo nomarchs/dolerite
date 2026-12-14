@@ -1,7 +1,7 @@
 [Desktop Entry]
 Version=1.0
 Name=Zoom
-Exec=nomarchy-webapp-handler-zoom %u
+Exec=dolerite-webapp-handler-zoom %u
 Terminal=false
 Type=Application
 Icon=zoom

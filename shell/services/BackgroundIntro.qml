@@ -11,7 +11,7 @@ Item {
 
   property var host: null
   property bool cover: true
-  readonly property bool sessionConsumed: String(sessionMarker.text() || "").trim() === (Quickshell.env("NOMARCHY_SESSION_ID") || Quickshell.env("HYPRLAND_INSTANCE_SIGNATURE"))
+  readonly property bool sessionConsumed: String(sessionMarker.text() || "").trim() === (Quickshell.env("DOLERITE_SESSION_ID") || Quickshell.env("HYPRLAND_INSTANCE_SIGNATURE"))
   property bool startupSettled: sessionConsumed
   property bool startupPending: !sessionConsumed
   property bool startupMediaReady: false
@@ -20,24 +20,24 @@ Item {
   property bool checked: false
   property string themeToken: ""
   property string transitionToken: ""
-  readonly property string startupBackgroundPath: Quickshell.env("NOMARCHY_STARTUP_BACKGROUND")
+  readonly property string startupBackgroundPath: Quickshell.env("DOLERITE_STARTUP_BACKGROUND")
   property string themeBackground: sessionConsumed && !Util.isVideoPath(startupBackgroundPath) ? startupBackgroundPath : ""
   property var themeNativeSize: null
   property string themeColors: ""
   property string themeShell: ""
   property real themeOpacity: 1
-  readonly property var backgroundService: host && host.services ? host.firstPartyServiceFor("nomarchy.background") : null
+  readonly property var backgroundService: host && host.services ? host.firstPartyServiceFor("dolerite.background") : null
   readonly property bool backgroundActive: !!backgroundService && !backgroundService.suspended
   readonly property bool backgroundReady: backgroundActive && backgroundService.ready !== false
 
   function restoreStartupCursor() {
-    Quickshell.execDetached(["hyprctl", "eval", "if nomarchy_startup_cursor_restore then nomarchy_startup_cursor_restore() end"])
+    Quickshell.execDetached(["hyprctl", "eval", "if dolerite_startup_cursor_restore then dolerite_startup_cursor_restore() end"])
   }
 
   function finishStartup() {
     if (!cover || !startupSettled) return
     var registry = host ? host.pluginRegistry : null
-    var backgroundId = registry ? registry.resolveEnabledId("nomarchy.background") : ""
+    var backgroundId = registry ? registry.resolveEnabledId("dolerite.background") : ""
     var disabled = registry && registry.installedPlugins[backgroundId] && !registry.isEnabled(backgroundId)
     if (!backgroundReady && !disabled) return
     cover = false
@@ -199,7 +199,7 @@ Item {
   // A shell restart shares this compositor session; a new login does not.
   FileView {
     id: sessionMarker
-    path: Quickshell.env("HOME") + "/.local/state/nomarchy/background-intro.session-id"
+    path: Quickshell.env("HOME") + "/.local/state/dolerite/background-intro.session-id"
     blockLoading: true
     watchChanges: false
     printErrors: false
@@ -207,7 +207,7 @@ Item {
 
   Process {
     id: startupBackground
-    command: ["readlink", "-f", Quickshell.env("HOME") + "/.local/state/nomarchy/current/background"]
+    command: ["readlink", "-f", Quickshell.env("HOME") + "/.local/state/dolerite/current/background"]
     stdout: StdioCollector { id: startupBackgroundOut }
     onExited: function(exitCode) {
       var path = String(startupBackgroundOut.text || "").trim()
@@ -251,7 +251,7 @@ Item {
       exclusionMode: ExclusionMode.Ignore
       WlrLayershell.layer: WlrLayer.Overlay
       WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
-      WlrLayershell.namespace: "nomarchy-background"
+      WlrLayershell.namespace: "dolerite-background"
 
       Rectangle {
         anchors.fill: parent
@@ -289,7 +289,7 @@ Item {
       exclusionMode: ExclusionMode.Ignore
       WlrLayershell.layer: WlrLayer.Bottom
       WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
-      WlrLayershell.namespace: "nomarchy-background"
+      WlrLayershell.namespace: "dolerite-background"
 
       Rectangle {
         anchors.fill: parent
@@ -325,7 +325,7 @@ Item {
 
   Process {
     id: introProc
-    command: ["nomarchy-theme-bg-boot-intro"]
+    command: ["dolerite-theme-bg-boot-intro"]
     onExited: {
       root.startupSettled = true
       root.finishStartup()

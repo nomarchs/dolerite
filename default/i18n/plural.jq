@@ -1,5 +1,5 @@
-# CLDR cardinal plural categories for whole counts, per Nomarchy language
-# code, for nomarchy-i18n. shell/Commons/Plural.js holds the same rules for
+# CLDR cardinal plural categories for whole counts, per Dolerite language
+# code, for dolerite-i18n. shell/Commons/Plural.js holds the same rules for
 # the shell, and i18n-test.sh keeps the two in agreement.
 
 def plural_category($code; $count):

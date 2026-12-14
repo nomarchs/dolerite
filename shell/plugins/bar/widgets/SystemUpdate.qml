@@ -6,7 +6,7 @@ import qs.Ui
 
 BarWidget {
   id: root
-  moduleName: "nomarchy.system-update"
+  moduleName: "dolerite.system-update"
 
   property bool updateAvailable: false
 
@@ -17,7 +17,7 @@ BarWidget {
   function clear() { updateAvailable = false }
 
   function runUpdate() {
-    if (root.bar) root.bar.run("nomarchy-launch-floating-terminal-with-presentation nomarchy-update")
+    if (root.bar) root.bar.run("dolerite-launch-floating-terminal-with-presentation dolerite-update")
   }
 
   visible: updateAvailable
@@ -25,7 +25,7 @@ BarWidget {
   implicitHeight: button.implicitHeight
 
   ShellIpc {
-    target: "nomarchy.system-update"
+    target: "dolerite.system-update"
 
     function refresh(): void {
       root.broadcast("refresh")
@@ -38,7 +38,7 @@ BarWidget {
 
   Process {
     id: updateProc
-    command: ["nomarchy-update-available"]
+    command: ["dolerite-update-available"]
     onExited: function(exitCode) {
       root.updateAvailable = exitCode === 0
     }

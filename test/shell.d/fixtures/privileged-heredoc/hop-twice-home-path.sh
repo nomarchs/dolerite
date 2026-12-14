@@ -1,11 +1,11 @@
 #!/bin/bash
 
-# Two hops. The scan resolves nomarchy_bin into helper, so the value it ends up
+# Two hops. The scan resolves dolerite_bin into helper, so the value it ends up
 # judging still carries an unresolved $HOME rather than a literal path.
-nomarchy_bin="$HOME/.local/share/nomarchy/bin"
-helper="$nomarchy_bin/nomarchy-agent"
+dolerite_bin="$HOME/.local/share/dolerite/bin"
+helper="$dolerite_bin/dolerite-agent"
 
-# nomarchy:heredoc-expands paths=none -- helper names the agent, no path is baked in
-cat <<EOF | sudo tee /etc/udev/rules.d/99-nomarchy-agent.rules >/dev/null
+# dolerite:heredoc-expands paths=none -- helper names the agent, no path is baked in
+cat <<EOF | sudo tee /etc/udev/rules.d/99-dolerite-agent.rules >/dev/null
 SUBSYSTEM=="power_supply", RUN+="$helper"
 EOF

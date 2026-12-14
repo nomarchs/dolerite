@@ -1,0 +1,13 @@
+#!/bin/bash
+
+# dolerite:summary=Toggle microphone mute. Drives the hardware mic-mute LED on laptops that expose one.
+
+wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle >/dev/null
+
+if wpctl get-volume @DEFAULT_AUDIO_SOURCE@ | grep -q MUTED; then
+  dolerite-brightness-keyboard-mute on
+  dolerite-osd -i microphone-muted -m "$(dolerite-i18n audio.micMuted)"
+else
+  dolerite-brightness-keyboard-mute off
+  dolerite-osd -i microphone -m "$(dolerite-i18n audio.micOn)"
+fi

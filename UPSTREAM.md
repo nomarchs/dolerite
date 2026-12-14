@@ -1,6 +1,6 @@
 # Upstream
 
-Nomarchy started from a snapshot of Omarchy. The upstream history was not
+Dolerite started from a snapshot of Omarchy. The upstream history was not
 imported.
 
 | | |
@@ -19,5 +19,5 @@ imported.
 - Replaced backgrounds, intro videos, theme previews and manual images
   whose license is not cleared with placeholders. See
   [CREDITS.md](CREDITS.md).
-- Added the Nomarchy copyright line to [LICENSE](LICENSE). The upstream
+- Added the Dolerite copyright line to [LICENSE](LICENSE). The upstream
   copyright notice stays.

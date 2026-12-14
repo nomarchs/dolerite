@@ -11,4 +11,4 @@
 
 set -euo pipefail
 
-nomarchy-audio-tuning on
+dolerite-audio-tuning on

@@ -22,7 +22,7 @@ SH
 }
 
 run_pkg_prune() {
-  PATH="$stub_bin:$PATH" "$ROOT/bin/nomarchy-update-pkg-prune"
+  PATH="$stub_bin:$PATH" "$ROOT/bin/dolerite-update-pkg-prune"
 }
 
 # Pin the keep count above one.

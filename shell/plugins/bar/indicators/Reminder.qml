@@ -20,7 +20,7 @@ BarIndicator {
   }
 
   function openReminderFlow() {
-    Quickshell.execDetached(["nomarchy-reminder", "-i"])
+    Quickshell.execDetached(["dolerite-reminder", "-i"])
   }
 
   function update(raw) {
@@ -39,7 +39,7 @@ BarIndicator {
 
   Process {
     id: jsonProc
-    command: ["nomarchy-reminder", "show", "--json"]
+    command: ["dolerite-reminder", "show", "--json"]
     stdout: StdioCollector {
       waitForEnd: true
       onStreamFinished: root.update(text)
@@ -53,7 +53,7 @@ BarIndicator {
   }
 
   onPressed: function() {
-    if (root.reminderCount > 0) Quickshell.execDetached(["nomarchy-reminder", "show"])
+    if (root.reminderCount > 0) Quickshell.execDetached(["dolerite-reminder", "show"])
     else root.openReminderFlow()
   }
 }

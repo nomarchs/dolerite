@@ -1,0 +1,11 @@
+[Trigger]
+Operation = Upgrade
+Type = Package
+Target = *
+
+[Action]
+Description = Checking Dolerite update entrypoint...
+When = PreTransaction
+Depends = dolerite
+Exec = /usr/bin/dolerite-update-pacman-guard
+AbortOnFail

@@ -1,13 +1,13 @@
 notify_update() {
-  nomarchy-notification-send -u critical -g  "$(nomarchy-i18n firstRun.updateTitle)" "$(nomarchy-i18n firstRun.updateBody)" \
-    --exec nomarchy-launch-floating-terminal-with-presentation nomarchy-update
+  dolerite-notification-send -u critical -g  "$(dolerite-i18n firstRun.updateTitle)" "$(dolerite-i18n firstRun.updateBody)" \
+    --exec dolerite-launch-floating-terminal-with-presentation dolerite-update
 }
 
-# Something for nomarchy-update to install: any repository package, Nomarchy's
+# Something for dolerite-update to install: any repository package, Dolerite's
 # own among them, or a development checkout behind its upstream. checkupdates
 # exits 2 when every package is current and 1 when it could not tell, so only
 # a definite "nothing" holds the prompt back. It syncs the package databases,
-# so it runs once; nomarchy-update-available would run it again, and is asked
+# so it runs once; dolerite-update-available would run it again, and is asked
 # only about a checkout, which checkupdates cannot see.
 update_pending() {
   local status=0
@@ -15,16 +15,16 @@ update_pending() {
 
   if (( status != 2 )); then
     return 0
-  elif [[ $NOMARCHY_PATH != "/usr/share/nomarchy" ]]; then
-    nomarchy-update-available >/dev/null 2>&1
+  elif [[ $DOLERITE_PATH != "/usr/share/dolerite" ]]; then
+    dolerite-update-available >/dev/null 2>&1
   else
     return 1
   fi
 }
 
 notify_wifi() {
-  nomarchy-notification-send -u critical -g 󰖩 "$(nomarchy-i18n firstRun.wifiTitle)" "$(nomarchy-i18n firstRun.wifiBody)" \
-    --exec nomarchy-shell shell toggle nomarchy.network
+  dolerite-notification-send -u critical -g 󰖩 "$(dolerite-i18n firstRun.wifiTitle)" "$(dolerite-i18n firstRun.wifiBody)" \
+    --exec dolerite-shell shell toggle dolerite.network
 }
 
 announce_network() {
@@ -47,8 +47,8 @@ announce_network() {
   # Both setups install packages, so they wait for the link rather than for the
   # first update. Each invites only once, and only when there is something to
   # set up.
-  bash "$NOMARCHY_PATH/install/user/first-run/setup-agent.hook"
-  bash "$NOMARCHY_PATH/install/user/first-run/setup-fingerprint.hook"
+  bash "$DOLERITE_PATH/install/user/first-run/setup-agent.hook"
+  bash "$DOLERITE_PATH/install/user/first-run/setup-fingerprint.hook"
 
   # A fresh install from current media has nothing to update, and a toast
   # that leads nowhere teaches people to dismiss the next one.

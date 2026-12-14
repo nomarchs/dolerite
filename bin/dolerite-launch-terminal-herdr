@@ -1,0 +1,5 @@
+#!/bin/bash
+
+# dolerite:summary=Launch or attach to the persistent herdr session in a terminal
+
+exec dolerite-launch-terminal herdr

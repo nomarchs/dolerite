@@ -1,0 +1,8 @@
+#!/bin/bash
+
+# dolerite:summary=Open Voxtype AI model setup
+
+set -e
+
+dolerite-launch-floating-terminal-with-presentation "voxtype setup model"
+dolerite-restart-shell

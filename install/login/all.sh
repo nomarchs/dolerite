@@ -1,1 +1,1 @@
-run_logged "$NOMARCHY_INSTALL/login/sddm.sh"
+run_logged "$DOLERITE_INSTALL/login/sddm.sh"

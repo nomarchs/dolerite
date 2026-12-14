@@ -1,0 +1,20 @@
+#!/bin/bash
+
+# dolerite:summary=Cycle to the next media source and transfer playback when the current source is playing
+# dolerite:args=[next|previous]
+# dolerite:examples=dolerite audio source switch | dolerite-audio-source-switch previous
+
+direction="${1:-next}"
+
+case "$direction" in
+  next)
+    dolerite-shell media sourceSwitch
+    ;;
+  previous)
+    dolerite-shell media sourceSwitchPrevious
+    ;;
+  *)
+    echo "Usage: dolerite-audio-source-switch [next|previous]" >&2
+    exit 1
+    ;;
+esac

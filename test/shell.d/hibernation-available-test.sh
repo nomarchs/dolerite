@@ -9,7 +9,7 @@ trap 'rm -rf "$tmp_dir"' EXIT
 
 sys_power="$tmp_dir/power"
 swaps="$tmp_dir/swaps"
-resume_conf="$tmp_dir/nomarchy_resume.conf"
+resume_conf="$tmp_dir/dolerite_resume.conf"
 
 mkdir -p "$sys_power"
 
@@ -25,10 +25,10 @@ write_swaps() {
 }
 
 hibernation_available() {
-  NOMARCHY_SYS_POWER_PATH="$sys_power" \
-    NOMARCHY_SWAPS_PATH="$swaps" \
-    NOMARCHY_RESUME_CONF_PATH="$resume_conf" \
-    "$ROOT/bin/nomarchy-hibernation-available"
+  DOLERITE_SYS_POWER_PATH="$sys_power" \
+    DOLERITE_SWAPS_PATH="$swaps" \
+    DOLERITE_RESUME_CONF_PATH="$resume_conf" \
+    "$ROOT/bin/dolerite-hibernation-available"
 }
 
 printf '%s\n' '6871947673' >"$sys_power/image_size"

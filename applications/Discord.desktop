@@ -1,9 +1,9 @@
 [Desktop Entry]
 Version=1.0
 Name=Discord
-Exec=nomarchy-launch-webapp https://discord.com/channels/@me
+Exec=dolerite-launch-webapp https://discord.com/channels/@me
 StartupWMClass=chrome-discord.com__channels_@me-Default
 Terminal=false
 Type=Application
-Icon=nomarchy-discord
+Icon=dolerite-discord
 StartupNotify=true

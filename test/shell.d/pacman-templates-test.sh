@@ -20,31 +20,31 @@ templates=$ROOT/default/pacman
 # standing in for /etc/pacman.d/mirrorlist.
 sed "s|/etc/pacman.d/mirrorlist|$templates/mirrorlist|" "$templates/pacman.conf" >"$work/pacman.conf"
 list=$(pacman-conf --config "$work/pacman.conf" --repo-list | tr '\n' ' ') || fail "pacman reads the template"
-[[ $list == "core extra multilib nomarchy " ]] || fail "repositories in order" "$list"
+[[ $list == "core extra multilib dolerite " ]] || fail "repositories in order" "$list"
 # $arch and $repo stay literal: pacman fills them in on the machine.
-servers=$(sed -n '/^\[nomarchy\]/,/^\[/s/^Server = //p' "$templates/pacman.conf" | tr '\n' ' ')
-[[ $servers == 'https://pkgs1.nomarchy.dev/$repo/$arch https://pkgs2.nomarchy.dev/$repo/$arch ' ]] ||
-  fail "Nomarchy's repository on both mirrors" "$servers"
+servers=$(sed -n '/^\[dolerite\]/,/^\[/s/^Server = //p' "$templates/pacman.conf" | tr '\n' ' ')
+[[ $servers == 'https://pkgs1.dolerite.dev/$repo/$arch https://pkgs2.dolerite.dev/$repo/$arch ' ]] ||
+  fail "Dolerite's repository on both mirrors" "$servers"
 mirror=$(sed -n 's/^Server = //p' "$templates/mirrorlist" | head -1)
 [[ $mirror == 'https://geo.mirror.pkgbuild.com/$repo/os/$arch' ]] || fail "Arch's own mirrors" "$mirror"
-! grep -q 'nomarchy\.org' "$templates/pacman.conf" "$templates/mirrorlist" ||
-  fail "nothing comes from Nomarchy's servers"
-pass "the templates put Nomarchy's repository after Arch's, on Arch's own mirrors"
+! grep -q 'dolerite\.org' "$templates/pacman.conf" "$templates/mirrorlist" ||
+  fail "nothing comes from Dolerite's servers"
+pass "the templates put Dolerite's repository after Arch's, on Arch's own mirrors"
 
 # ── install finalization ─────────────────────────────────────────────────────
 
-# Finalization restores the templates through nomarchy-apply-pacman, whose copy
+# Finalization restores the templates through dolerite-apply-pacman, whose copy
 # here writes into the test's etc rather than the host's.
 finalize_root=$work/finalize-root
 mkdir -p "$finalize_root/bin" "$finalize_root/default"
 cp -r "$ROOT/default/pacman" "$ROOT/default/regions" "$finalize_root/default/"
 target_root='target="${1:-/}"'
-grep -Fqx "  $target_root" "$ROOT/bin/nomarchy-apply-pacman" || fail "nomarchy-apply-pacman still names its target root"
-sed "s|^  $target_root\$|  target=\"\${1:-$work}\"|" "$ROOT/bin/nomarchy-apply-pacman" >"$finalize_root/bin/nomarchy-apply-pacman"
-chmod +x "$finalize_root/bin/nomarchy-apply-pacman"
+grep -Fqx "  $target_root" "$ROOT/bin/dolerite-apply-pacman" || fail "dolerite-apply-pacman still names its target root"
+sed "s|^  $target_root\$|  target=\"\${1:-$work}\"|" "$ROOT/bin/dolerite-apply-pacman" >"$finalize_root/bin/dolerite-apply-pacman"
+chmod +x "$finalize_root/bin/dolerite-apply-pacman"
 mkdir -p "$work/etc/pacman.d"
 printf 'offline\n' | tee "$work/etc/pacman.conf" >"$work/etc/pacman.d/mirrorlist"
-NOMARCHY_PATH=$finalize_root bash -e -c 'source "$1"' bash "$ROOT/install/post-install/pacman.sh" >/dev/null || fail "finalization"
+DOLERITE_PATH=$finalize_root bash -e -c 'source "$1"' bash "$ROOT/install/post-install/pacman.sh" >/dev/null || fail "finalization"
 cmp -s "$work/etc/pacman.conf" "$templates/pacman.conf" || fail "finalization copies the template"
 cmp -s "$work/etc/pacman.d/mirrorlist" "$templates/mirrorlist" || fail "finalization copies the mirrorlist"
 pass "install finalization replaces the offline config with the template and mirrorlist"
@@ -53,11 +53,11 @@ pass "install finalization replaces the offline config with the template and mir
 
 rm -rf "$work"
 source "$SHELL_TEST_DIR/fixtures/sudo-boundary-test.sh"
-copy_boundary_file bin/nomarchy-refresh-pacman
-copy_boundary_file bin/nomarchy-apply-pacman
+copy_boundary_file bin/dolerite-refresh-pacman
+copy_boundary_file bin/dolerite-apply-pacman
 
 refresh() {
-  "$SUDO_TEST_ROOT/bin/nomarchy-refresh-pacman" "$@" >"$boundary_tmp/output" 2>&1
+  "$SUDO_TEST_ROOT/bin/dolerite-refresh-pacman" "$@" >"$boundary_tmp/output" 2>&1
 }
 events() {
   grep -vE '^sudo (-h|-k)$' "$SUDO_TEST_LOG" || true
@@ -85,7 +85,7 @@ expected = [
   f'step:cp -f {rendered}/mirrorlist /etc/pacman.d/mirrorlist',
 ]
 assert copies == expected, events
-hook = events.index('step:nomarchy-hook pre-refresh-pacman')
+hook = events.index('step:dolerite-hook pre-refresh-pacman')
 transaction = events.index('step:pacman -Syyuu --noconfirm')
 assert events.index(expected[-1]) < hook < transaction, events
 PY2

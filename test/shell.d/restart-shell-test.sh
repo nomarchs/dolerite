@@ -25,28 +25,28 @@ ipc_log="$test_tmp/ipc.log"
 runtime_dir="$test_tmp/runtime"
 mkdir -p "$restart_root/shell" "$restart_bin" "$runtime_dir"
 touch "$restart_root/shell/shell.qml"
-ln -s "$ROOT/bin/nomarchy-shell" "$restart_bin/nomarchy-shell"
-ln -s "$ROOT/bin/nomarchy-launch-shell" "$restart_bin/nomarchy-launch-shell"
-ln -s "$ROOT/bin/nomarchy-cmd-missing" "$restart_bin/nomarchy-cmd-missing"
-ln -s "$ROOT/bin/nomarchy-hyprland-session-locked" "$restart_bin/nomarchy-hyprland-session-locked"
+ln -s "$ROOT/bin/dolerite-shell" "$restart_bin/dolerite-shell"
+ln -s "$ROOT/bin/dolerite-launch-shell" "$restart_bin/dolerite-launch-shell"
+ln -s "$ROOT/bin/dolerite-cmd-missing" "$restart_bin/dolerite-cmd-missing"
+ln -s "$ROOT/bin/dolerite-hyprland-session-locked" "$restart_bin/dolerite-hyprland-session-locked"
 
 cat >"$restart_bin/qs" <<'SH'
 #!/bin/bash
 
-printf '%s\n' "$*" >>"$NOMARCHY_TEST_IPC_LOG"
+printf '%s\n' "$*" >>"$DOLERITE_TEST_IPC_LOG"
 
 case "$*" in
   *'shell ping')
-    [[ $* == *"-p $NOMARCHY_TEST_SESSION_PATH/shell"* ]] &&
-      grep -Fx '303' "$NOMARCHY_TEST_QS_STATE" >/dev/null &&
+    [[ $* == *"-p $DOLERITE_TEST_SESSION_PATH/shell"* ]] &&
+      grep -Fx '303' "$DOLERITE_TEST_QS_STATE" >/dev/null &&
       printf 'ok\n'
     ;;
   *'lock lock')
-    touch "$NOMARCHY_TEST_QS_STATE.locked"
+    touch "$DOLERITE_TEST_QS_STATE.locked"
     printf 'ok\n'
     ;;
   *'lock status')
-    if [[ -f $NOMARCHY_TEST_QS_STATE.locked ]]; then
+    if [[ -f $DOLERITE_TEST_QS_STATE.locked ]]; then
       printf '{"secure": true, "requested": true}\n'
     else
       printf '{"secure": false, "requested": false}\n'
@@ -58,20 +58,20 @@ SH
 cat >"$restart_bin/quickshell" <<'SH'
 #!/bin/bash
 
-printf '%s\n' "$*" >>"$NOMARCHY_TEST_QS_LOG"
+printf '%s\n' "$*" >>"$DOLERITE_TEST_QS_LOG"
 
 case " $* " in
   *' kill -p '*)
-    pid=$(head -n 1 "$NOMARCHY_TEST_QS_STATE")
+    pid=$(head -n 1 "$DOLERITE_TEST_QS_STATE")
     [[ $pid =~ ^[0-9]+$ ]] || exit 1
     kill "$pid" 2>/dev/null
     while kill -0 "$pid" 2>/dev/null; do sleep 0.01; done
-    awk 'NR > 1' "$NOMARCHY_TEST_QS_STATE" >"$NOMARCHY_TEST_QS_STATE.next"
-    mv "$NOMARCHY_TEST_QS_STATE.next" "$NOMARCHY_TEST_QS_STATE"
+    awk 'NR > 1' "$DOLERITE_TEST_QS_STATE" >"$DOLERITE_TEST_QS_STATE.next"
+    mv "$DOLERITE_TEST_QS_STATE.next" "$DOLERITE_TEST_QS_STATE"
     ;;
   *' -n -p '*)
-    printf '%s\n' "${NOMARCHY_TEST_TRANSIENT_ENV-unset}" >"$NOMARCHY_TEST_QS_ENV_LOG"
-    printf '303\n' >"$NOMARCHY_TEST_QS_STATE"
+    printf '%s\n' "${DOLERITE_TEST_TRANSIENT_ENV-unset}" >"$DOLERITE_TEST_QS_ENV_LOG"
+    printf '303\n' >"$DOLERITE_TEST_QS_STATE"
     ;;
 esac
 SH
@@ -82,15 +82,15 @@ cat >"$restart_bin/hyprctl" <<'SH'
 if [[ ${1:-} == "-j" && ${2:-} == "monitors" ]]; then
   # Hyprland reports an active session lock as a reason the monitor cannot hand
   # a client the whole screen, not as a workspace.
-  if [[ ${NOMARCHY_TEST_SESSION_LOCKED:-0} == 1 ]]; then
+  if [[ ${DOLERITE_TEST_SESSION_LOCKED:-0} == 1 ]]; then
     printf '[{"name":"eDP-1","solitaryBlockedBy":["WINDOWED","LOCK","CANDIDATE"]}]\n'
   else
     printf '[{"name":"eDP-1","solitaryBlockedBy":["WINDOWED","CANDIDATE"]}]\n'
   fi
 elif [[ ${1:-} == "dispatch" && ${2:-} == hl.dsp.exec_cmd* ]]; then
-  printf '%s\n' "${2:-}" >>"$NOMARCHY_TEST_DISPATCH_LOG"
-  NOMARCHY_PATH="$NOMARCHY_TEST_SESSION_PATH" \
-    env -u NOMARCHY_TEST_TRANSIENT_ENV nomarchy-launch-shell
+  printf '%s\n' "${2:-}" >>"$DOLERITE_TEST_DISPATCH_LOG"
+  DOLERITE_PATH="$DOLERITE_TEST_SESSION_PATH" \
+    env -u DOLERITE_TEST_TRANSIENT_ENV dolerite-launch-shell
   printf 'ok\n'
 elif [[ ${1:-} == "dispatch" ]]; then
   exit 1
@@ -112,7 +112,7 @@ cat >"$restart_bin/systemctl" <<'SH'
 #!/bin/bash
 
 if [[ ${1:-} == "--user" && ${2:-} == "show-environment" ]]; then
-  printf 'NOMARCHY_PATH=%s\n' "$NOMARCHY_TEST_SESSION_PATH"
+  printf 'DOLERITE_PATH=%s\n' "$DOLERITE_TEST_SESSION_PATH"
 elif [[ ${1:-} == "--user" && ${2:-} == "try-restart" ]]; then
   exit 0
 else
@@ -122,16 +122,16 @@ SH
 
 cat >"$restart_bin/busctl" <<'SH'
 #!/bin/bash
-if [[ -z ${NOMARCHY_TEST_NOTIFICATION_CHECKS:-} ]]; then
+if [[ -z ${DOLERITE_TEST_NOTIFICATION_CHECKS:-} ]]; then
   echo 'b false'
 else
   checks=0
-  [[ ! -f $NOMARCHY_TEST_NOTIFICATION_CHECKS ]] || read -r checks <"$NOMARCHY_TEST_NOTIFICATION_CHECKS"
+  [[ ! -f $DOLERITE_TEST_NOTIFICATION_CHECKS ]] || read -r checks <"$DOLERITE_TEST_NOTIFICATION_CHECKS"
   (( checks += 1 ))
-  printf '%s\n' "$checks" >"$NOMARCHY_TEST_NOTIFICATION_CHECKS"
+  printf '%s\n' "$checks" >"$DOLERITE_TEST_NOTIFICATION_CHECKS"
   # The service was running before the restart and, when asked to, never
   # comes back afterwards.
-  if [[ ${NOMARCHY_TEST_NOTIFICATIONS_DIE:-0} == 1 ]]; then
+  if [[ ${DOLERITE_TEST_NOTIFICATIONS_DIE:-0} == 1 ]]; then
     (( checks == 1 )) && echo 'b true' || echo 'b false'
     exit 0
   fi
@@ -156,17 +156,17 @@ mkdir -p "$caller_root/shell"
 touch "$caller_root/shell/shell.qml"
 
 PATH="$restart_bin:$PATH" \
-NOMARCHY_PATH="$caller_root" \
+DOLERITE_PATH="$caller_root" \
 XDG_RUNTIME_DIR="$runtime_dir" \
-NOMARCHY_TEST_QS_STATE="$restart_state" \
-NOMARCHY_TEST_QS_LOG="$restart_log" \
-NOMARCHY_TEST_QS_ENV_LOG="$restart_env_log" \
-NOMARCHY_TEST_DISPATCH_LOG="$dispatch_log" \
-NOMARCHY_TEST_IPC_LOG="$ipc_log" \
-NOMARCHY_TEST_SESSION_PATH="$restart_root" \
-NOMARCHY_TEST_TRANSIENT_ENV=leaked \
-NOMARCHY_TEST_NOTIFICATION_CHECKS="$test_tmp/notification-checks" \
-  timeout 5 "$ROOT/bin/nomarchy-restart-shell"
+DOLERITE_TEST_QS_STATE="$restart_state" \
+DOLERITE_TEST_QS_LOG="$restart_log" \
+DOLERITE_TEST_QS_ENV_LOG="$restart_env_log" \
+DOLERITE_TEST_DISPATCH_LOG="$dispatch_log" \
+DOLERITE_TEST_IPC_LOG="$ipc_log" \
+DOLERITE_TEST_SESSION_PATH="$restart_root" \
+DOLERITE_TEST_TRANSIENT_ENV=leaked \
+DOLERITE_TEST_NOTIFICATION_CHECKS="$test_tmp/notification-checks" \
+  timeout 5 "$ROOT/bin/dolerite-restart-shell"
 
 if kill -0 "$restart_pid_one" 2>/dev/null; then
   fail "restart stops the first matching shell instance"
@@ -182,7 +182,7 @@ restart_pid_two=""
 [[ $(grep -c '^-n -p ' "$restart_log") == 1 ]] || fail "restart launches one fresh shell process"
 grep -F "kill -p $restart_root/shell --any-display" "$restart_log" >/dev/null || fail "restart stops the shell from the session checkout"
 [[ $(<"$restart_env_log") == "unset" ]] || fail "restart uses the Hyprland session environment for the fresh shell"
-grep -F 'hl.dsp.exec_cmd("nomarchy-launch-shell")' "$dispatch_log" >/dev/null || fail "restart launches the fresh shell through Hyprland"
+grep -F 'hl.dsp.exec_cmd("dolerite-launch-shell")' "$dispatch_log" >/dev/null || fail "restart launches the fresh shell through Hyprland"
 grep -F "ipc -n -p $restart_root/shell call -- shell ping" "$ipc_log" >/dev/null || fail "restart checks readiness in the session checkout"
 pass "restart replaces duplicate shell instances from the session checkout"
 [[ $(<"$test_tmp/notification-checks") == 4 ]] || fail "restart waits for the existing notification service after core IPC is ready"
@@ -193,17 +193,17 @@ printf '303\n' >"$restart_state"
 touch "$restart_state.locked"
 
 locked_error=$(PATH="$restart_bin:$PATH" \
-  NOMARCHY_PATH="$restart_root" \
+  DOLERITE_PATH="$restart_root" \
   XDG_RUNTIME_DIR="$runtime_dir" \
-  NOMARCHY_TEST_SESSION_LOCKED=1 \
-  NOMARCHY_TEST_QS_STATE="$restart_state" \
-  NOMARCHY_TEST_QS_LOG="$restart_log" \
-  NOMARCHY_TEST_DISPATCH_LOG="$dispatch_log" \
-  NOMARCHY_TEST_IPC_LOG="$ipc_log" \
-  NOMARCHY_TEST_SESSION_PATH="$restart_root" \
-  "$ROOT/bin/nomarchy-restart-shell" 2>&1) && fail "restart refuses while the shell lock is active"
+  DOLERITE_TEST_SESSION_LOCKED=1 \
+  DOLERITE_TEST_QS_STATE="$restart_state" \
+  DOLERITE_TEST_QS_LOG="$restart_log" \
+  DOLERITE_TEST_DISPATCH_LOG="$dispatch_log" \
+  DOLERITE_TEST_IPC_LOG="$ipc_log" \
+  DOLERITE_TEST_SESSION_PATH="$restart_root" \
+  "$ROOT/bin/dolerite-restart-shell" 2>&1) && fail "restart refuses while the shell lock is active"
 
-[[ $locked_error == "Refusing to restart Nomarchy shell while the session is locked." ]] || fail "locked restart explains why it was refused" "$locked_error"
+[[ $locked_error == "Refusing to restart Dolerite shell while the session is locked." ]] || fail "locked restart explains why it was refused" "$locked_error"
 [[ $(<"$restart_state") == 303 ]] || fail "locked restart preserves the running shell"
 [[ ! -s $restart_log ]] || fail "locked restart does not stop or launch Quickshell"
 pass "restart preserves the shell while its lock is active"
@@ -219,16 +219,16 @@ rm -f "$restart_state.locked"
 : >"$ipc_log"
 
 PATH="$restart_bin:$PATH" \
-NOMARCHY_PATH="$restart_root" \
+DOLERITE_PATH="$restart_root" \
 XDG_RUNTIME_DIR="$runtime_dir" \
-NOMARCHY_TEST_SESSION_LOCKED=1 \
-NOMARCHY_TEST_QS_STATE="$restart_state" \
-NOMARCHY_TEST_QS_LOG="$restart_log" \
-NOMARCHY_TEST_QS_ENV_LOG="$restart_env_log" \
-NOMARCHY_TEST_DISPATCH_LOG="$dispatch_log" \
-NOMARCHY_TEST_IPC_LOG="$ipc_log" \
-NOMARCHY_TEST_SESSION_PATH="$restart_root" \
-  timeout 5 "$ROOT/bin/nomarchy-restart-shell" || fail "locked restart recovers when the lock client is dead"
+DOLERITE_TEST_SESSION_LOCKED=1 \
+DOLERITE_TEST_QS_STATE="$restart_state" \
+DOLERITE_TEST_QS_LOG="$restart_log" \
+DOLERITE_TEST_QS_ENV_LOG="$restart_env_log" \
+DOLERITE_TEST_DISPATCH_LOG="$dispatch_log" \
+DOLERITE_TEST_IPC_LOG="$ipc_log" \
+DOLERITE_TEST_SESSION_PATH="$restart_root" \
+  timeout 5 "$ROOT/bin/dolerite-restart-shell" || fail "locked restart recovers when the lock client is dead"
 
 if kill -0 "$restart_pid_one" 2>/dev/null; then
   fail "dead-lock recovery stops the stale shell instance"
@@ -251,18 +251,18 @@ rm -f "$restart_state.locked" "$test_tmp/notification-checks"
 : >"$ipc_log"
 
 if PATH="$restart_bin:$PATH" \
-  NOMARCHY_PATH="$restart_root" \
+  DOLERITE_PATH="$restart_root" \
   XDG_RUNTIME_DIR="$runtime_dir" \
-  NOMARCHY_TEST_SESSION_LOCKED=1 \
-  NOMARCHY_TEST_QS_STATE="$restart_state" \
-  NOMARCHY_TEST_QS_LOG="$restart_log" \
-  NOMARCHY_TEST_QS_ENV_LOG="$restart_env_log" \
-  NOMARCHY_TEST_DISPATCH_LOG="$dispatch_log" \
-  NOMARCHY_TEST_IPC_LOG="$ipc_log" \
-  NOMARCHY_TEST_SESSION_PATH="$restart_root" \
-  NOMARCHY_TEST_NOTIFICATION_CHECKS="$test_tmp/notification-checks" \
-  NOMARCHY_TEST_NOTIFICATIONS_DIE=1 \
-  timeout 10 "$ROOT/bin/nomarchy-restart-shell" >"$test_tmp/dead-notifications.out" 2>&1; then
+  DOLERITE_TEST_SESSION_LOCKED=1 \
+  DOLERITE_TEST_QS_STATE="$restart_state" \
+  DOLERITE_TEST_QS_LOG="$restart_log" \
+  DOLERITE_TEST_QS_ENV_LOG="$restart_env_log" \
+  DOLERITE_TEST_DISPATCH_LOG="$dispatch_log" \
+  DOLERITE_TEST_IPC_LOG="$ipc_log" \
+  DOLERITE_TEST_SESSION_PATH="$restart_root" \
+  DOLERITE_TEST_NOTIFICATION_CHECKS="$test_tmp/notification-checks" \
+  DOLERITE_TEST_NOTIFICATIONS_DIE=1 \
+  timeout 10 "$ROOT/bin/dolerite-restart-shell" >"$test_tmp/dead-notifications.out" 2>&1; then
   fail "a restart whose notification service never returns must not report success"
 fi
 wait "$restart_pid_one" 2>/dev/null || true

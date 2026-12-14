@@ -1,3 +1,3 @@
-sudo dd status=none of=/etc/nomarchy/boot.conf <<EOF
+sudo dd status=none of=/etc/dolerite/boot.conf <<EOF
 cmdline=$boot_params
 EOF

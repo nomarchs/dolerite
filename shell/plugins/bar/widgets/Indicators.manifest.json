@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "id": "nomarchy.indicators",
+  "id": "dolerite.indicators",
   "name": "Indicators",
   "version": "1.0.0",
-  "author": "Nomarchy",
+  "author": "Dolerite",
   "description": "Manual state indicators",
   "kinds": [
     "bar-widget"
@@ -72,7 +72,7 @@
       }
     ]
   },
-  "nomarchy": {
+  "dolerite": {
     "clonePaths": [
       {
         "source": "../indicators",

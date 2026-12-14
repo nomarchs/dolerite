@@ -1,1 +1,1 @@
-nomarchy-apply-lock
+dolerite-apply-lock

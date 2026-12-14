@@ -1,0 +1,5 @@
+#!/bin/bash
+
+# dolerite:summary=Toggle the current weather panel
+
+dolerite-shell shell toggle dolerite.weather

@@ -1,0 +1,28 @@
+#!/bin/bash
+
+# dolerite:summary=Edit, set, or reset screensaver branding
+# dolerite:group=branding
+# dolerite:name=screensaver
+# dolerite:args=<image|text|reset>
+# dolerite:examples=dolerite branding screensaver image | dolerite branding screensaver text | dolerite branding screensaver reset
+
+set -euo pipefail
+
+case "${1:-}" in
+image)
+  image=$(dolerite-file-select --title "$(dolerite-i18n branding.pickScreensaverImage)" --extensions "png svg")
+  if dolerite-transcode-ascii "$image" ~/.config/dolerite/branding/screensaver.txt; then
+    dolerite-launch-screensaver force >/dev/null 2>&1
+  fi
+  ;;
+text)
+  dolerite-launch-editor ~/.config/dolerite/branding/screensaver.txt >/dev/null 2>&1 && dolerite-launch-screensaver force >/dev/null 2>&1
+  ;;
+reset)
+  cp "$DOLERITE_PATH/logo.txt" ~/.config/dolerite/branding/screensaver.txt && dolerite-launch-screensaver force >/dev/null 2>&1
+  ;;
+*)
+  echo "Usage: dolerite-branding-screensaver <image|text|reset>" >&2
+  exit 1
+  ;;
+esac

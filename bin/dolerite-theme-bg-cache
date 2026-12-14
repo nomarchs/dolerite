@@ -1,0 +1,10 @@
+#!/bin/bash
+
+# dolerite:summary=Cache background switcher thumbnails for the current theme
+
+theme_name=$(cat "$HOME/.local/state/dolerite/current/theme.name" 2>/dev/null)
+
+dolerite-menu-images \
+  --cache-only \
+  "$HOME/.local/state/dolerite/current/theme/backgrounds" \
+  "$HOME/.config/dolerite/backgrounds/$theme_name"

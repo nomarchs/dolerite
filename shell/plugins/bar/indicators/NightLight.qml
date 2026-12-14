@@ -5,7 +5,7 @@ import qs.Ui
 BarIndicator {
   id: root
 
-  readonly property var nightlightService: bar?.shell?.firstPartyServiceFor("nomarchy.nightlight")
+  readonly property var nightlightService: bar?.shell?.firstPartyServiceFor("dolerite.nightlight")
 
   active: nightlightService ? nightlightService.enabled : false
   activeText: "󰔎"

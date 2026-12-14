@@ -1,4 +1,4 @@
-# Nomarchy snapshots root only for pre-update recovery — kept to 5, no timeline
+# Dolerite snapshots root only for pre-update recovery — kept to 5, no timeline
 SUBVOLUME="/"
 FSTYPE="btrfs"
 

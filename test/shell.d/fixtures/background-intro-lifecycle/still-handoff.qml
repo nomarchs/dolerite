@@ -29,7 +29,7 @@ ShellRoot {
   Timer {
     interval: 100
     running: true
-    onTriggered: test.services = ({ "nomarchy.background": retainedBackground })
+    onTriggered: test.services = ({ "dolerite.background": retainedBackground })
   }
   Timer {
     interval: 300

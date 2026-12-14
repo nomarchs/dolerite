@@ -1,0 +1,14 @@
+#!/bin/bash
+
+# dolerite:summary=Overwrite all the user Hyprland Lua configs in ~/.config/hypr with the Dolerite defaults.
+
+dolerite-refresh-config hypr/.luarc.json
+dolerite-refresh-config hypr/autostart.lua
+dolerite-refresh-config hypr/bindings.lua
+dolerite-refresh-config hypr/input.lua
+dolerite-refresh-config hypr/looknfeel.lua
+dolerite-refresh-config hypr/hyprland.lua
+dolerite-refresh-config hypr/monitors.lua
+
+mkdir -p ~/.local/state/dolerite/toggles/hypr
+cp "$DOLERITE_PATH/default/hypr/toggles/flags.lua" ~/.local/state/dolerite/toggles/hypr/

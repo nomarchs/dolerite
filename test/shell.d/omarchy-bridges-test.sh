@@ -3,7 +3,7 @@
 set -euo pipefail
 
 # Programs written for Omarchy still call these seven commands. Each is a
-# one-line wrapper in bin/ that execs its nomarchy counterpart; no other
+# one-line wrapper in bin/ that execs its dolerite counterpart; no other
 # omarchy-* command is shipped.
 
 source "$(dirname "$0")/base-test.sh"
@@ -28,7 +28,7 @@ stubs="$test_tmp/stubs"
 mkdir -p "$stubs"
 
 for name in "${expected[@]}"; do
-  target=nomarchy-${name#omarchy-}
+  target=dolerite-${name#omarchy-}
   bridge="$ROOT/bin/$name"
 
   [[ -f $bridge && ! -L $bridge && -x $bridge ]] || fail "$name is a plain executable file, not a symlink"
@@ -49,16 +49,16 @@ for name in "${expected[@]}"; do
   out=$(PATH="$stubs:$ROOT/bin:$PATH" "$bridge" one "two words")
   [[ $out == "$target|one two words" ]] || fail "$name runs $target with its arguments" "got: $out"
 done
-pass "each bridge execs its nomarchy counterpart with the arguments it got"
+pass "each bridge execs its dolerite counterpart with the arguments it got"
 
-printf '#!/bin/bash\nprintf "[%%s]\\n" "${NOMARCHY_SHELL_IPC_TIMEOUT-unset}"\n' >"$stubs/nomarchy-shell"
-shell_timeout() { env -u NOMARCHY_SHELL_IPC_TIMEOUT -u OMARCHY_SHELL_IPC_TIMEOUT "$@" PATH="$stubs:$ROOT/bin:$PATH" "$ROOT/bin/omarchy-shell"; }
+printf '#!/bin/bash\nprintf "[%%s]\\n" "${DOLERITE_SHELL_IPC_TIMEOUT-unset}"\n' >"$stubs/dolerite-shell"
+shell_timeout() { env -u DOLERITE_SHELL_IPC_TIMEOUT -u OMARCHY_SHELL_IPC_TIMEOUT "$@" PATH="$stubs:$ROOT/bin:$PATH" "$ROOT/bin/omarchy-shell"; }
 [[ $(shell_timeout OMARCHY_SHELL_IPC_TIMEOUT=7s) == "[7s]" ]] || fail "omarchy-shell passes the old timeout variable on as the new one"
-[[ $(shell_timeout NOMARCHY_SHELL_IPC_TIMEOUT=3s OMARCHY_SHELL_IPC_TIMEOUT=7s) == "[3s]" ]] || fail "the new timeout variable wins over the old one"
+[[ $(shell_timeout DOLERITE_SHELL_IPC_TIMEOUT=3s OMARCHY_SHELL_IPC_TIMEOUT=7s) == "[3s]" ]] || fail "the new timeout variable wins over the old one"
 [[ $(shell_timeout) == "[unset]" ]] || fail "omarchy-shell leaves the timeout unset when neither variable is set"
-pass "omarchy-shell maps OMARCHY_SHELL_IPC_TIMEOUT to NOMARCHY_SHELL_IPC_TIMEOUT"
+pass "omarchy-shell maps OMARCHY_SHELL_IPC_TIMEOUT to DOLERITE_SHELL_IPC_TIMEOUT"
 
-via_bridge=$(PATH="$ROOT/bin:$PATH" NOMARCHY_PATH="$ROOT" "$ROOT/bin/omarchy-version")
-direct=$(PATH="$ROOT/bin:$PATH" NOMARCHY_PATH="$ROOT" "$ROOT/bin/nomarchy-version")
-[[ -n $direct && $via_bridge == "$direct" ]] || fail "omarchy-version prints what nomarchy-version prints" "bridge: $via_bridge direct: $direct"
-pass "omarchy-version matches nomarchy-version"
+via_bridge=$(PATH="$ROOT/bin:$PATH" DOLERITE_PATH="$ROOT" "$ROOT/bin/omarchy-version")
+direct=$(PATH="$ROOT/bin:$PATH" DOLERITE_PATH="$ROOT" "$ROOT/bin/dolerite-version")
+[[ -n $direct && $via_bridge == "$direct" ]] || fail "omarchy-version prints what dolerite-version prints" "bridge: $via_bridge direct: $direct"
+pass "omarchy-version matches dolerite-version"

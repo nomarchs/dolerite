@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "id": "nomarchy.bar",
+  "id": "dolerite.bar",
   "name": "Bar",
   "version": "1.0.0",
-  "author": "Nomarchy",
+  "author": "Dolerite",
   "description": "Status bar with widgets",
   "kinds": [
     "bar"

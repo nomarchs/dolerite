@@ -1,7 +1,7 @@
-if nomarchy-battery-present; then
+if dolerite-battery-present; then
   cat <<EOF | sudo tee "/etc/udev/rules.d/99-power-profile.rules"
-SUBSYSTEM=="power_supply", ATTR{type}=="Mains", RUN+="/usr/bin/systemd-run --no-block --collect --unit=nomarchy-power-profile --property=After=power-profiles-daemon.service $HOME/.local/share/nomarchy/bin/nomarchy-powerprofiles-set"
-SUBSYSTEM=="power_supply", ATTR{type}=="USB", RUN+="/usr/bin/systemd-run --no-block --collect --unit=nomarchy-power-profile --property=After=power-profiles-daemon.service $HOME/.local/share/nomarchy/bin/nomarchy-powerprofiles-set"
+SUBSYSTEM=="power_supply", ATTR{type}=="Mains", RUN+="/usr/bin/systemd-run --no-block --collect --unit=dolerite-power-profile --property=After=power-profiles-daemon.service $HOME/.local/share/dolerite/bin/dolerite-powerprofiles-set"
+SUBSYSTEM=="power_supply", ATTR{type}=="USB", RUN+="/usr/bin/systemd-run --no-block --collect --unit=dolerite-power-profile --property=After=power-profiles-daemon.service $HOME/.local/share/dolerite/bin/dolerite-powerprofiles-set"
 EOF
 
   sudo systemctl enable power-profiles-daemon

@@ -1,50 +1,50 @@
-# Nomarchy
+# Dolerite
 
-Nomarchy is a Linux desktop built on [Arch Linux](https://archlinux.org/), the
+Dolerite is a Linux desktop built on [Arch Linux](https://archlinux.org/), the
 tiling window manager [Hyprland](https://hypr.land/) and the desktop
 construction kit [Quickshell](https://quickshell.org/).
 
-Nomarchy is a fork of [Omarchy](https://omarchy.org), the project by DHH
+Dolerite is a fork of [Omarchy](https://omarchy.org), the project by DHH
 (David Heinemeier Hansson), developed at
 [omacom/omarchy](https://github.com/omacom/omarchy). It started from a snapshot
 of Omarchy; [UPSTREAM.md](UPSTREAM.md) names the exact release and commit, and
-[CREDITS.md](CREDITS.md) lists the third-party works included here. Nomarchy is
-maintained separately at [nomarchs/nomarchy](https://github.com/nomarchs/nomarchy)
+[CREDITS.md](CREDITS.md) lists the third-party works included here. Dolerite is
+maintained separately at [nomarchs/dolerite](https://github.com/nomarchs/dolerite)
 and is not affiliated with the Omarchy project.
 
-## How Nomarchy differs from Omarchy
+## How Dolerite differs from Omarchy
 
-- **Own package repository.** Nomarchy's packages come from the signed
-  `[nomarchy]` repository on `pkgs1.nomarchy.dev` and `pkgs2.nomarchy.dev`,
-  built from [nomarchs/nomarchy-pkgs](https://github.com/nomarchs/nomarchy-pkgs).
+- **Own package repository.** Dolerite's packages come from the signed
+  `[dolerite]` repository on `pkgs1.dolerite.dev` and `pkgs2.dolerite.dev`,
+  built from [nomarchs/dolerite-pkgs](https://github.com/nomarchs/dolerite-pkgs).
   Everything else comes straight from Arch Linux's mirrors.
 - **Own ISO.** Install images are published on
-  [iso.nomarchy.dev](https://iso.nomarchy.dev/) and
-  [iso2.nomarchy.dev](https://iso2.nomarchy.dev/), built from
-  [nomarchs/nomarchy-iso](https://github.com/nomarchs/nomarchy-iso).
+  [iso1.dolerite.dev](https://iso1.dolerite.dev/) and
+  [iso2.dolerite.dev](https://iso2.dolerite.dev/), built from
+  [nomarchs/dolerite-iso](https://github.com/nomarchs/dolerite-iso).
 - **One release channel.** There is a single stable release line. The dev
   channel only points an install at a git checkout of this repository.
 - **x86_64 only.**
-- **Arch's stock kernel.** Nomarchy boots Arch's `linux` package, not a custom
+- **Arch's stock kernel.** Dolerite boots Arch's `linux` package, not a custom
   kernel.
 - **No log upload.** Diagnostics stay on your machine.
 - **Support on GitHub.** Report bugs in
-  [Issues](https://github.com/nomarchs/nomarchy/issues) and ask questions in
-  [Discussions](https://github.com/nomarchs/nomarchy/discussions). Please don't
-  take Nomarchy problems to the Omarchy project.
+  [Issues](https://github.com/nomarchs/dolerite/issues) and ask questions in
+  [Discussions](https://github.com/nomarchs/dolerite/discussions). Please don't
+  take Dolerite problems to the Omarchy project.
 - **English-only manual.** The manual is written in English.
 
 ## Installing
 
-Download the ISO from [iso.nomarchy.dev](https://iso.nomarchy.dev/), put it on
+Download the ISO from [iso1.dolerite.dev](https://iso1.dolerite.dev/), put it on
 a USB stick and boot from it. [Getting Started](manual/02-getting-started.md)
 walks through the install.
 
-## The Nomarchy Manual
+## The Dolerite Manual
 
 The manual lives in [`manual/`](manual/), which is its authoritative source.
 
-- [Welcome to Nomarchy!](manual/01-welcome-to-nomarchy.md)
+- [Welcome to Dolerite!](manual/01-welcome-to-dolerite.md)
 
 **The Basics**
 
@@ -60,7 +60,7 @@ The manual lives in [`manual/`](manual/), which is its authoritative source.
 - [Text Extraction & Dictation](manual/11-text-extraction-dictation.md)
 - [Screenshots & Recording](manual/12-screenshots-recording.md)
 - [Toggles, idle & screensaver](manual/13-toggles-idle-screensaver.md)
-- [Nomarchy CLI](manual/14-nomarchy-cli.md)
+- [Dolerite CLI](manual/14-dolerite-cli.md)
 
 **The Applications**
 
@@ -104,7 +104,7 @@ The manual lives in [`manual/`](manual/), which is its authoritative source.
 - [FAQ](manual/46-faq.md)
 - [System snapshots](manual/47-system-snapshots.md)
 - [Security](manual/48-security.md)
-- [Nomarchy on...](manual/49-nomarchy-on.md)
+- [Dolerite on...](manual/49-dolerite-on.md)
 - [Dual Boot Install](manual/50-dual-boot-install.md)
 - [Unattended Installs](manual/51-unattended-installs.md)
 
@@ -112,5 +112,5 @@ The manual is based on the Omarchy manual by DHH.
 
 ## License
 
-Nomarchy is released under the [MIT License](LICENSE). The Omarchy copyright
-notice is kept there alongside Nomarchy's.
+Dolerite is released under the [MIT License](LICENSE). The Omarchy copyright
+notice is kept there alongside Dolerite's.

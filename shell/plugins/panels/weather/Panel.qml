@@ -8,8 +8,8 @@ import "Model.js" as Model
 
 Panel {
   id: root
-  moduleName: "nomarchy.weather"
-  ipcTarget: "nomarchy.weather"
+  moduleName: "dolerite.weather"
+  ipcTarget: "dolerite.weather"
   manageIpc: false
 
   property var anchorItem: null
@@ -75,7 +75,7 @@ Panel {
   property var dailyForecastReport: null
 
   // Configured location, read from the weather.json state file (owned by
-  // nomarchy-weather-location). The watch makes hand edits take effect live.
+  // dolerite-weather-location). The watch makes hand edits take effect live.
   property var configuredLocationState: ({ name: "", latitude: null, longitude: null })
   readonly property string configuredLocation: configuredLocationState.name
 
@@ -105,7 +105,7 @@ Panel {
   }
 
   property FileView locationFile: FileView {
-    path: Quickshell.env("HOME") + "/.local/state/nomarchy/settings/weather.json"
+    path: Quickshell.env("HOME") + "/.local/state/dolerite/settings/weather.json"
     watchChanges: true
     printErrors: false
     onFileChanged: reload()
@@ -286,11 +286,11 @@ Panel {
 
   function persistLocation(name, latitude, longitude) {
     if (name && latitude !== null && longitude !== null)
-      locationSaveProc.command = ["nomarchy-weather-location", "--set", name, latitude + "," + longitude]
+      locationSaveProc.command = ["dolerite-weather-location", "--set", name, latitude + "," + longitude]
     else if (name)
-      locationSaveProc.command = ["nomarchy-weather-location", "--set", name]
+      locationSaveProc.command = ["dolerite-weather-location", "--set", name]
     else
-      locationSaveProc.command = ["nomarchy-weather-location", "--clear"]
+      locationSaveProc.command = ["dolerite-weather-location", "--clear"]
     locationSaveProc.running = true
   }
 
@@ -361,7 +361,7 @@ Panel {
     return Model.iconForOpenMeteoCode(code)
   }
 
-  // Mirrors nomarchy-weather-icon's wttr.in code → nerd-font glyph mapping.
+  // Mirrors dolerite-weather-icon's wttr.in code → nerd-font glyph mapping.
   function iconForCode(code, night) {
     return Model.iconForCode(code, night)
   }

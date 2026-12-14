@@ -8,13 +8,13 @@ test_tmp=$(mktemp -d)
 trap 'rm -rf "$test_tmp"' EXIT
 
 run_guard() {
-  NOMARCHY_PACMAN_CMDLINE="$1" "$ROOT/bin/nomarchy-update-pacman-guard"
+  DOLERITE_PACMAN_CMDLINE="$1" "$ROOT/bin/dolerite-update-pacman-guard"
 }
 
 if run_guard "pacman -Syu --noconfirm" >"$test_tmp/direct.out" 2>"$test_tmp/direct.err"; then
   fail "pacman guard blocks direct system upgrades"
 fi
-grep -q 'nomarchy update' "$test_tmp/direct.err" || fail "pacman guard explains nomarchy update entrypoint"
+grep -q 'dolerite update' "$test_tmp/direct.err" || fail "pacman guard explains dolerite update entrypoint"
 pass "pacman guard blocks direct pacman -Syu"
 
 if run_guard "pacman --sync --refresh --sysupgrade" >"$test_tmp/long.out" 2>"$test_tmp/long.err"; then
@@ -22,11 +22,11 @@ if run_guard "pacman --sync --refresh --sysupgrade" >"$test_tmp/long.out" 2>"$te
 fi
 pass "pacman guard blocks long-form pacman sysupgrade"
 
-NOMARCHY_UPDATE_PACMAN=1 run_guard "pacman -Syu --noconfirm" >"$test_tmp/nomarchy.out" 2>"$test_tmp/nomarchy.err"
-[[ ! -s $test_tmp/nomarchy.err ]] || fail "pacman guard stays quiet for nomarchy update pacman call"
-pass "pacman guard allows nomarchy update pacman call"
+DOLERITE_UPDATE_PACMAN=1 run_guard "pacman -Syu --noconfirm" >"$test_tmp/dolerite.out" 2>"$test_tmp/dolerite.err"
+[[ ! -s $test_tmp/dolerite.err ]] || fail "pacman guard stays quiet for dolerite update pacman call"
+pass "pacman guard allows dolerite update pacman call"
 
-NOMARCHY_ALLOW_DIRECT_PACMAN=1 run_guard "pacman -Syu --noconfirm" >"$test_tmp/override.out" 2>"$test_tmp/override.err"
+DOLERITE_ALLOW_DIRECT_PACMAN=1 run_guard "pacman -Syu --noconfirm" >"$test_tmp/override.out" 2>"$test_tmp/override.err"
 [[ ! -s $test_tmp/override.err ]] || fail "pacman guard stays quiet for explicit direct pacman override"
 pass "pacman guard allows explicit direct pacman override"
 

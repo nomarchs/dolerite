@@ -6,7 +6,7 @@ import qs.Commons
 ShellRoot {
   id: root
 
-  readonly property string resultPath: Quickshell.env("NOMARCHY_QML_TEST_RESULT")
+  readonly property string resultPath: Quickshell.env("DOLERITE_QML_TEST_RESULT")
   property var failures: []
   property int changeCount: 0
   property var config: ({
@@ -80,12 +80,12 @@ ShellRoot {
 
   function runChecks() {
     var scan = ""
-    scan += block("firstparty", "/first/widgets/clock", manifest("nomarchy.first-widget", ["bar-widget"], { barWidget: "Widget.qml" }))
-    scan += block("firstparty", "/first/bar", manifest("nomarchy.bar", ["bar"], { bar: "Bar.qml" }))
-    scan += block("firstparty", "/first/panels/grouped", manifest("nomarchy.grouped-panel", ["panel"], { panel: "Panel.qml" }))
-    scan += block("firstparty", "/first/hybrid", manifest("nomarchy.hybrid", ["menu", "bar-widget"], { menu: "Menu.qml", barWidget: "Widget.qml" }))
-    var futureAuth = manifest("nomarchy.future-auth", ["service"], { service: "Service.qml" })
-    futureAuth.nomarchy = { capabilities: ["authentication"] }
+    scan += block("firstparty", "/first/widgets/clock", manifest("dolerite.first-widget", ["bar-widget"], { barWidget: "Widget.qml" }))
+    scan += block("firstparty", "/first/bar", manifest("dolerite.bar", ["bar"], { bar: "Bar.qml" }))
+    scan += block("firstparty", "/first/panels/grouped", manifest("dolerite.grouped-panel", ["panel"], { panel: "Panel.qml" }))
+    scan += block("firstparty", "/first/hybrid", manifest("dolerite.hybrid", ["menu", "bar-widget"], { menu: "Menu.qml", barWidget: "Widget.qml" }))
+    var futureAuth = manifest("dolerite.future-auth", ["service"], { service: "Service.qml" })
+    futureAuth.dolerite = { capabilities: ["authentication"] }
     scan += block("firstparty", "/first/future-auth", futureAuth)
     scan += block("thirdparty", "/third/panel", manifest("third.panel", ["panel"], { panel: "Panel.qml" }))
     scan += block("thirdparty", "/third/widget", manifest("third.widget", ["bar-widget"], { barWidget: "Widget.qml" }, { defaultSection: "left" }))
@@ -95,32 +95,32 @@ ShellRoot {
     scan += block("thirdparty", "/third/begin-widget", manifest("third.begin-widget", ["bar-widget"], { barWidget: "Widget.qml" }, { defaultSection: "centerBegin" }))
     scan += block("thirdparty", "/third/legacy-center", manifest("third.legacy-center", ["bar-widget"], { barWidget: "Widget.qml" }, { defaultSection: "center" }))
     var localWidget = manifest("local.first-widget", ["bar-widget"], { barWidget: "Widget.qml" })
-    localWidget.nomarchy = { clonedFrom: "nomarchy.first-widget" }
+    localWidget.dolerite = { clonedFrom: "dolerite.first-widget" }
     scan += block("thirdparty", "/third/local-widget", localWidget)
     var localWeather = manifest("local.weather", ["bar-widget"], { barWidget: "Widget.qml" })
-    localWeather.nomarchy = { clonedFrom: "nomarchy.weather" }
+    localWeather.dolerite = { clonedFrom: "dolerite.weather" }
     scan += block("thirdparty", "/third/local-weather", localWeather)
     var localHybrid = manifest("local.hybrid", ["menu", "bar-widget"], { menu: "Menu.qml", barWidget: "Widget.qml" })
-    localHybrid.nomarchy = { clonedFrom: "nomarchy.hybrid" }
+    localHybrid.dolerite = { clonedFrom: "dolerite.hybrid" }
     scan += block("thirdparty", "/third/local-hybrid", localHybrid)
     var localPanel = manifest("local.grouped-panel", ["panel"], { panel: "Panel.qml" })
-    localPanel.nomarchy = { clonedFrom: "nomarchy.grouped-panel" }
+    localPanel.dolerite = { clonedFrom: "dolerite.grouped-panel" }
     scan += block("thirdparty", "/third/local-panel", localPanel)
     var localTray = manifest("local.tray", ["bar-widget"], { barWidget: "Tray.qml" })
-    localTray.nomarchy = { clonedFrom: "nomarchy.tray" }
+    localTray.dolerite = { clonedFrom: "dolerite.tray" }
     scan += block("thirdparty", "/third/local-tray", localTray)
     var localBar = manifest("local.bar", ["bar"], { bar: "Bar.qml" })
-    localBar.nomarchy = { clonedFrom: "nomarchy.bar" }
+    localBar.dolerite = { clonedFrom: "dolerite.bar" }
     scan += block("thirdparty", "/third/local-bar", localBar)
     scan += block("thirdparty", "/third/bar", manifest("third.bar", ["bar"], { bar: "Bar.qml" }))
     var localFutureAuth = manifest("local.future-auth", ["service"], { service: "Service.qml" })
-    localFutureAuth.nomarchy = { clonedFrom: "nomarchy.future-auth" }
+    localFutureAuth.dolerite = { clonedFrom: "dolerite.future-auth" }
     scan += block("thirdparty", "/third/local-future-auth", localFutureAuth)
     var spoofedAuth = manifest("third.spoofed-auth", ["service"], { service: "Service.qml" })
-    spoofedAuth.nomarchy = { capabilities: ["authentication"] }
+    spoofedAuth.dolerite = { capabilities: ["authentication"] }
     scan += block("thirdparty", "/third/spoofed-auth", spoofedAuth)
-    scan += block("thirdparty", "/third/shadow", manifest("nomarchy.first-widget", ["panel"], { panel: "Panel.qml" }))
-    scan += block("thirdparty", "/third/reserved", manifest("nomarchy.reserved", ["panel"], { panel: "Panel.qml" }))
+    scan += block("thirdparty", "/third/shadow", manifest("dolerite.first-widget", ["panel"], { panel: "Panel.qml" }))
+    scan += block("thirdparty", "/third/reserved", manifest("dolerite.reserved", ["panel"], { panel: "Panel.qml" }))
     scan += block("thirdparty", "/third/omarchy-reserved", manifest("omarchy.reserved", ["panel"], { panel: "Panel.qml" }))
     scan += block("thirdparty", "/third/unsafe", manifest("third.unsafe", ["panel"], { panel: "../Panel.qml" }))
     scan += block("thirdparty", "/third/missing", { schemaVersion: 1, id: "third.missing", name: "missing", version: "1.0.0", kinds: ["panel"] })
@@ -138,11 +138,11 @@ ShellRoot {
       "local.hybrid",
       "local.tray",
       "local.weather",
-      "nomarchy.bar",
-      "nomarchy.first-widget",
-      "nomarchy.future-auth",
-      "nomarchy.grouped-panel",
-      "nomarchy.hybrid",
+      "dolerite.bar",
+      "dolerite.first-widget",
+      "dolerite.future-auth",
+      "dolerite.grouped-panel",
+      "dolerite.hybrid",
       "third.bar",
       "third.begin-widget",
       "third.center-widget",
@@ -154,35 +154,35 @@ ShellRoot {
       "third.widget"
     ], "registry merges valid first-party and third-party manifests")
 
-    root.assertTrue(registry.installedPlugins["nomarchy.first-widget"].__isFirstParty === true, "first-party manifests are stamped")
+    root.assertTrue(registry.installedPlugins["dolerite.first-widget"].__isFirstParty === true, "first-party manifests are stamped")
     root.assertTrue(registry.installedPlugins["third.panel"].__isFirstParty === false, "third-party manifests are stamped")
-    root.assertDeepEqual(registry.installedPlugins["nomarchy.future-auth"].__hostCapabilities, ["authentication"], "trusted manifests stamp authentication capability")
+    root.assertDeepEqual(registry.installedPlugins["dolerite.future-auth"].__hostCapabilities, ["authentication"], "trusted manifests stamp authentication capability")
     root.assertDeepEqual(registry.installedPlugins["local.future-auth"].__hostCapabilities, ["authentication"], "clones inherit trusted host capabilities")
     root.assertDeepEqual(registry.installedPlugins["third.spoofed-auth"].__hostCapabilities, [], "third-party manifests cannot self-grant host capabilities")
-    root.assertEqual(registry.installedPlugins["nomarchy.grouped-panel"].__sourceDir, "/first/panels/grouped", "grouped plugin source paths are preserved")
+    root.assertEqual(registry.installedPlugins["dolerite.grouped-panel"].__sourceDir, "/first/panels/grouped", "grouped plugin source paths are preserved")
     root.assertEqual(registry.entryPointUrl(registry.installedPlugins["third.panel"], "panel"), "file:///third/panel/Panel.qml", "entryPointUrl resolves plugin-relative paths")
     root.assertEqual(registry.entryPointUrl(registry.installedPlugins["third.widget"], "barWidget"), "file:///third/widget/Widget.qml", "entryPointUrl resolves bar widget paths")
 
-    root.assertTrue(!has("nomarchy.reserved"), "third-party nomarchy namespace ids are rejected")
+    root.assertTrue(!has("dolerite.reserved"), "third-party dolerite namespace ids are rejected")
     root.assertTrue(!has("omarchy.reserved"), "third-party omarchy namespace ids are rejected as reserved")
     root.assertTrue(!has("third.unsafe"), "unsafe entry points are rejected")
     root.assertTrue(!has("third.missing"), "incomplete manifests are rejected")
     root.assertTrue(!has("third.bad-section"), "invalid default bar widget sections are rejected")
     root.assertTrue(!has("third.schema"), "unsupported schema versions are rejected")
 
-    root.assertTrue(registry.isEnabled("nomarchy.first-widget"), "first-party plugins are implicitly enabled")
-    root.assertTrue(registry.isEnabled("nomarchy.bar"), "built-in bar option is active by default")
+    root.assertTrue(registry.isEnabled("dolerite.first-widget"), "first-party plugins are implicitly enabled")
+    root.assertTrue(registry.isEnabled("dolerite.bar"), "built-in bar option is active by default")
     root.assertTrue(!registry.isEnabled("third.bar"), "third-party bar options start inactive")
     root.assertTrue(!registry.isEnabled("third.panel"), "third-party plugins start disabled")
-    root.assertEqual(registry.resolveEnabledId("nomarchy.first-widget"), "nomarchy.first-widget", "inactive clones do not replace their source id")
+    root.assertEqual(registry.resolveEnabledId("dolerite.first-widget"), "dolerite.first-widget", "inactive clones do not replace their source id")
 
     registry.setEnabled("third.bar", true)
     root.assertEqual(root.config.bar.id, "third.bar", "enabling third-party bar options writes bar id")
     root.assertTrue(registry.isEnabled("third.bar"), "selected third-party bar options are enabled")
-    root.assertTrue(!registry.isEnabled("nomarchy.bar"), "selecting third-party bar options deactivates built-in bar")
+    root.assertTrue(!registry.isEnabled("dolerite.bar"), "selecting third-party bar options deactivates built-in bar")
     registry.setEnabled("third.bar", false)
     root.assertTrue(root.config.bar.id === undefined, "disabling active bar options resets to built-in")
-    root.assertTrue(registry.isEnabled("nomarchy.bar"), "built-in bar option returns after reset")
+    root.assertTrue(registry.isEnabled("dolerite.bar"), "built-in bar option returns after reset")
 
     registry.setEnabled("third.panel", true)
     root.assertDeepEqual(root.config.plugins, [{ id: "third.panel" }], "enabling third-party panels writes plugins array")
@@ -200,10 +200,10 @@ ShellRoot {
       version: 1,
       bar: {
         layout: {
-          left: [{ id: "nomarchy.workspaces" }, { id: "nomarchy.menu" }],
-          center: [{ id: "nomarchy.clock" }],
-          centerEnd: [{ id: "nomarchy.weather" }, { id: "nomarchy.elsewhen" }],
-          right: [{ id: "nomarchy.tray" }]
+          left: [{ id: "dolerite.workspaces" }, { id: "dolerite.menu" }],
+          center: [{ id: "dolerite.clock" }],
+          centerEnd: [{ id: "dolerite.weather" }, { id: "dolerite.elsewhen" }],
+          right: [{ id: "dolerite.tray" }]
         }
       },
       plugins: []
@@ -211,20 +211,20 @@ ShellRoot {
     registry.setEnabled("third.widget", true)
     root.assertDeepEqual(
       root.config.bar.layout.left,
-      [{ id: "nomarchy.workspaces" }, { id: "third.widget" }, { id: "nomarchy.menu" }],
+      [{ id: "dolerite.workspaces" }, { id: "third.widget" }, { id: "dolerite.menu" }],
       "enabling a widget inserts it after its section anchor"
     )
     registry.setEnabled("third.center-widget", true)
     root.assertDeepEqual(
       root.config.bar.layout.centerEnd,
-      [{ id: "nomarchy.weather" }, { id: "third.center-widget" }, { id: "nomarchy.elsewhen" }],
+      [{ id: "dolerite.weather" }, { id: "third.center-widget" }, { id: "dolerite.elsewhen" }],
       "widgets without a default section land after the weather, beside the center box"
     )
-    root.assertDeepEqual(root.config.bar.layout.center, [{ id: "nomarchy.clock" }], "widgets without a default section leave the center box alone")
+    root.assertDeepEqual(root.config.bar.layout.center, [{ id: "dolerite.clock" }], "widgets without a default section leave the center box alone")
     registry.setEnabled("third.right-widget", true)
     root.assertDeepEqual(
       root.config.bar.layout.right,
-      [{ id: "nomarchy.tray" }, { id: "third.right-widget" }],
+      [{ id: "dolerite.tray" }, { id: "third.right-widget" }],
       "right widgets use the right anchor"
     )
     registry.setEnabled("third.begin-widget", true)
@@ -232,10 +232,10 @@ ShellRoot {
     registry.setEnabled("third.legacy-center", true)
     root.assertDeepEqual(
       root.config.bar.layout.centerEnd,
-      [{ id: "nomarchy.weather" }, { id: "third.legacy-center" }, { id: "third.center-widget" }, { id: "nomarchy.elsewhen" }],
+      [{ id: "dolerite.weather" }, { id: "third.legacy-center" }, { id: "third.center-widget" }, { id: "dolerite.elsewhen" }],
       "a manifest written for the old center lands beside the clock, not in its box"
     )
-    root.assertDeepEqual(root.config.bar.layout.center, [{ id: "nomarchy.clock" }], "a manifest written for the old center leaves the box alone")
+    root.assertDeepEqual(root.config.bar.layout.center, [{ id: "dolerite.clock" }], "a manifest written for the old center leaves the box alone")
 
     root.config = { version: 1, bar: { layout: { left: [], center: [], right: [] } }, plugins: [] }
     registry.setEnabled("third.right-widget", true)
@@ -262,10 +262,10 @@ ShellRoot {
     root.assertEqual(registry.moveBarWidget("third.widget", { section: "right" }), "", "registry moves widgets out of the tray section")
     root.assertDeepEqual(root.config.bar.layout.tray, [], "a widget moved out of the tray section leaves it")
 
-    root.config = { version: 1, bar: { layout: { left: [], center: [], right: [{ id: "nomarchy.tray" }], tray: [{ id: "third.widget" }] } }, plugins: [] }
-    root.assertEqual(registry.moveBarWidget("nomarchy.tray", { section: "tray" }), "the tray cannot go in its own drawer", "registry keeps the tray out of its own drawer")
-    root.assertEqual(registry.moveBarWidget("nomarchy.tray", { after: "third.widget" }), "the tray cannot go in its own drawer", "registry keeps the tray out of its own drawer when placed beside a widget in it")
-    root.assertDeepEqual(root.config.bar.layout.right, [{ id: "nomarchy.tray" }], "a refused tray move leaves the tray where it was")
+    root.config = { version: 1, bar: { layout: { left: [], center: [], right: [{ id: "dolerite.tray" }], tray: [{ id: "third.widget" }] } }, plugins: [] }
+    root.assertEqual(registry.moveBarWidget("dolerite.tray", { section: "tray" }), "the tray cannot go in its own drawer", "registry keeps the tray out of its own drawer")
+    root.assertEqual(registry.moveBarWidget("dolerite.tray", { after: "third.widget" }), "the tray cannot go in its own drawer", "registry keeps the tray out of its own drawer when placed beside a widget in it")
+    root.assertDeepEqual(root.config.bar.layout.right, [{ id: "dolerite.tray" }], "a refused tray move leaves the tray where it was")
     root.config = { version: 1, bar: { layout: { left: [], center: [], right: [{ id: "local.tray" }], tray: [] } }, plugins: [] }
     root.assertEqual(registry.moveBarWidget("local.tray", { section: "tray" }), "the tray cannot go in its own drawer", "registry keeps a tray clone out of its own drawer")
     root.config = { version: 1, bar: { layout: { left: [], center: [], right: [], tray: [] } }, plugins: [] }
@@ -280,61 +280,61 @@ ShellRoot {
     // A bar the placement's neighbour is not on still gets the widget.
     root.config = {
       version: 1,
-      bar: { layout: { left: [], center: [], centerEnd: [{ id: "nomarchy.weather" }], right: [] } },
+      bar: { layout: { left: [], center: [], centerEnd: [{ id: "dolerite.weather" }], right: [] } },
       plugins: []
     }
     root.assertTrue(
-      !registry.setEnabled("third.center-widget", true, { after: "nomarchy.first-widget" }),
+      !registry.setEnabled("third.center-widget", true, { after: "dolerite.first-widget" }),
       "enabling against a widget the bar does not carry is refused"
     )
     root.assertEqual(
       registry.lastEnableError,
-      "could not find target widget nomarchy.first-widget",
+      "could not find target widget dolerite.first-widget",
       "a refused enable names the target it could not find"
     )
-    root.assertDeepEqual(root.config.bar.layout.centerEnd, [{ id: "nomarchy.weather" }], "a refused enable places nothing")
+    root.assertDeepEqual(root.config.bar.layout.centerEnd, [{ id: "dolerite.weather" }], "a refused enable places nothing")
     root.assertEqual(
-      registry.putBarWidget("third.center-widget", { after: "nomarchy.first-widget" }),
+      registry.putBarWidget("third.center-widget", { after: "dolerite.first-widget" }),
       "",
       "put accepts a placement target the bar does not carry"
     )
     root.assertDeepEqual(
       root.config.bar.layout.centerEnd,
-      [{ id: "nomarchy.weather" }, { id: "third.center-widget" }],
+      [{ id: "dolerite.weather" }, { id: "third.center-widget" }],
       "put falls back to the section anchor when its target is missing"
     )
 
     // The anchor sits after the clone, so a fallback would land elsewhere.
     root.config = {
       version: 1,
-      bar: { layout: { left: [], center: [{ id: "local.first-widget" }, { id: "nomarchy.weather" }], right: [] } },
+      bar: { layout: { left: [], center: [{ id: "local.first-widget" }, { id: "dolerite.weather" }], right: [] } },
       plugins: []
     }
     root.assertEqual(
-      registry.putBarWidget("third.center-widget", { after: "nomarchy.first-widget" }),
+      registry.putBarWidget("third.center-widget", { after: "dolerite.first-widget" }),
       "",
       "put places against a target that has been cloned"
     )
     root.assertDeepEqual(
       root.config.bar.layout.center,
-      [{ id: "local.first-widget" }, { id: "third.center-widget" }, { id: "nomarchy.weather" }],
+      [{ id: "local.first-widget" }, { id: "third.center-widget" }, { id: "dolerite.weather" }],
       "a clone stands in for the widget it was cloned from as a placement target"
     )
 
     // The anchor a fallback lands against is as clonable as the target.
     root.config = {
       version: 1,
-      bar: { layout: { left: [], center: [], centerEnd: [{ id: "local.weather" }, { id: "nomarchy.elsewhen" }], right: [] } },
+      bar: { layout: { left: [], center: [], centerEnd: [{ id: "local.weather" }, { id: "dolerite.elsewhen" }], right: [] } },
       plugins: []
     }
     root.assertEqual(
-      registry.putBarWidget("third.center-widget", { after: "nomarchy.first-widget" }),
+      registry.putBarWidget("third.center-widget", { after: "dolerite.first-widget" }),
       "",
       "put falls back past a cloned anchor"
     )
     root.assertDeepEqual(
       root.config.bar.layout.centerEnd,
-      [{ id: "local.weather" }, { id: "third.center-widget" }, { id: "nomarchy.elsewhen" }],
+      [{ id: "local.weather" }, { id: "third.center-widget" }, { id: "dolerite.elsewhen" }],
       "a cloned anchor still anchors the section it was cloned into"
     )
 
@@ -357,7 +357,7 @@ ShellRoot {
       bar: { layout: { left: [], center: [{ id: "local.first-widget", size: 5 }], right: [] } },
       plugins: []
     }
-    root.assertEqual(registry.putBarWidget("nomarchy.first-widget", {}), "", "put accepts a widget whose clone is on the bar")
+    root.assertEqual(registry.putBarWidget("dolerite.first-widget", {}), "", "put accepts a widget whose clone is on the bar")
     root.assertDeepEqual(
       root.config.bar.layout.center,
       [{ id: "local.first-widget", size: 5 }],
@@ -374,7 +374,7 @@ ShellRoot {
 
     root.config = {
       version: 1,
-      bar: { layout: { left: [], center: [{ id: "nomarchy.first-widget", size: 4 }], right: [] } },
+      bar: { layout: { left: [], center: [{ id: "dolerite.first-widget", size: 4 }], right: [] } },
       plugins: []
     }
     registry.setEnabled("local.first-widget", true)
@@ -383,47 +383,47 @@ ShellRoot {
       [{ id: "local.first-widget", size: 4 }],
       "enabling a widget clone replaces its source in place"
     )
-    root.assertEqual(registry.resolveEnabledId("nomarchy.first-widget"), "local.first-widget", "enabled clones receive calls made to their source id")
-    registry.setEnabled("nomarchy.first-widget", true)
+    root.assertEqual(registry.resolveEnabledId("dolerite.first-widget"), "local.first-widget", "enabled clones receive calls made to their source id")
+    registry.setEnabled("dolerite.first-widget", true)
     root.assertDeepEqual(
       root.config.bar.layout.center,
-      [{ id: "nomarchy.first-widget", size: 4 }],
+      [{ id: "dolerite.first-widget", size: 4 }],
       "enabling a clone source switches back without duplicates"
     )
     registry.setEnabled("local.first-widget", true)
     registry.setEnabled("local.first-widget", false)
     root.assertDeepEqual(
       root.config.bar.layout.center,
-      [{ id: "nomarchy.first-widget", size: 4 }],
+      [{ id: "dolerite.first-widget", size: 4 }],
       "disabling a widget clone restores its source in place"
     )
 
     root.config = {
       version: 1,
-      bar: { layout: { left: [], center: ["nomarchy.first-widget"], right: [] } },
+      bar: { layout: { left: [], center: ["dolerite.first-widget"], right: [] } },
       plugins: []
     }
     registry.setEnabled("local.first-widget", true)
     root.assertDeepEqual(root.config.bar.layout.center, [{ id: "local.first-widget" }], "clone replacement normalizes string entries")
     registry.setEnabled("local.first-widget", false)
-    root.assertDeepEqual(root.config.bar.layout.center, [{ id: "nomarchy.first-widget" }], "clone restoration normalizes string entries")
+    root.assertDeepEqual(root.config.bar.layout.center, [{ id: "dolerite.first-widget" }], "clone restoration normalizes string entries")
 
     root.config = {
       version: 1,
-      bar: { layout: { left: [{ id: "nomarchy.hybrid" }], center: [], right: [] } },
+      bar: { layout: { left: [{ id: "dolerite.hybrid" }], center: [], right: [] } },
       plugins: []
     }
     registry.setEnabled("local.hybrid", true)
     root.assertDeepEqual(root.config.bar.layout.left, [{ id: "local.hybrid" }], "enabling a multi-kind clone replaces its widget")
-    root.assertDeepEqual(root.config.disabledPlugins, ["nomarchy.hybrid"], "enabling a multi-kind clone disables the source")
+    root.assertDeepEqual(root.config.disabledPlugins, ["dolerite.hybrid"], "enabling a multi-kind clone disables the source")
     registry.setEnabled("local.hybrid", false)
-    root.assertDeepEqual(root.config.bar.layout.left, [{ id: "nomarchy.hybrid" }], "disabling a multi-kind clone restores its widget")
+    root.assertDeepEqual(root.config.bar.layout.left, [{ id: "dolerite.hybrid" }], "disabling a multi-kind clone restores its widget")
     root.assertTrue(root.config.disabledPlugins === undefined, "disabling a multi-kind clone enables the source")
 
     root.config = { version: 1, bar: { layout: { left: [], center: [], right: [] } }, plugins: [] }
     registry.setEnabled("local.grouped-panel", true)
     root.assertDeepEqual(root.config.plugins, [{ id: "local.grouped-panel" }], "enabling an ordinary clone adds it")
-    root.assertDeepEqual(root.config.disabledPlugins, ["nomarchy.grouped-panel"], "enabling an ordinary clone disables the source")
+    root.assertDeepEqual(root.config.disabledPlugins, ["dolerite.grouped-panel"], "enabling an ordinary clone disables the source")
     registry.setEnabled("local.grouped-panel", false)
     root.assertDeepEqual(root.config.plugins, [], "disabling an ordinary clone removes it")
     root.assertTrue(root.config.disabledPlugins === undefined, "disabling an ordinary clone restores the source")
@@ -432,13 +432,13 @@ ShellRoot {
       version: 1,
       bar: { layout: { left: [], center: [], right: [] } },
       plugins: [],
-      disabledPlugins: ["nomarchy.grouped-panel"]
+      disabledPlugins: ["dolerite.grouped-panel"]
     }
     registry.setEnabled("local.grouped-panel", true)
-    root.assertDeepEqual(root.config.disabledPlugins, ["nomarchy.grouped-panel"], "cloning an already-disabled source keeps it disabled")
+    root.assertDeepEqual(root.config.disabledPlugins, ["dolerite.grouped-panel"], "cloning an already-disabled source keeps it disabled")
     root.assertTrue(root.config.cloneSourceRestores === undefined, "an already-disabled source is not marked for restoration")
     registry.setEnabled("local.grouped-panel", false)
-    root.assertDeepEqual(root.config.disabledPlugins, ["nomarchy.grouped-panel"], "disabling the clone preserves the source's prior disabled state")
+    root.assertDeepEqual(root.config.disabledPlugins, ["dolerite.grouped-panel"], "disabling the clone preserves the source's prior disabled state")
 
     registry.setEnabled("local.bar", true)
     root.assertEqual(root.config.bar.id, "local.bar", "enabling a cloned bar selects it")
@@ -461,41 +461,41 @@ ShellRoot {
     // A built-in loads by default, so switching one off is recorded the other
     // way round and has to survive round-tripping back on.
     root.config = { version: 1, bar: { layout: { left: [], center: [], right: [] } }, plugins: [] }
-    registry.setEnabled("nomarchy.grouped-panel", false)
-    root.assertDeepEqual(root.config.disabledPlugins, ["nomarchy.grouped-panel"], "disabling a first-party plugin records it")
-    root.assertTrue(!registry.isEnabled("nomarchy.grouped-panel"), "a recorded first-party plugin is disabled")
+    registry.setEnabled("dolerite.grouped-panel", false)
+    root.assertDeepEqual(root.config.disabledPlugins, ["dolerite.grouped-panel"], "disabling a first-party plugin records it")
+    root.assertTrue(!registry.isEnabled("dolerite.grouped-panel"), "a recorded first-party plugin is disabled")
     root.assertDeepEqual(root.config.plugins, [], "disabling a first-party plugin leaves the plugins array alone")
-    registry.setEnabled("nomarchy.grouped-panel", true)
+    registry.setEnabled("dolerite.grouped-panel", true)
     root.assertTrue(root.config.disabledPlugins === undefined, "re-enabling drops the disabled record entirely")
-    root.assertTrue(registry.isEnabled("nomarchy.grouped-panel"), "a first-party plugin returns to enabled")
+    root.assertTrue(registry.isEnabled("dolerite.grouped-panel"), "a first-party plugin returns to enabled")
     root.assertDeepEqual(root.config.plugins, [], "re-enabling a first-party plugin adds no redundant entry")
 
     // A widget's place in the bar is its on/off switch. Loadability must not
-    // follow it down, or a plugin that is both widget and menu (nomarchy.menu)
+    // follow it down, or a plugin that is both widget and menu (dolerite.menu)
     // would be locked out of the shell by taking its button off the bar.
     root.config = {
       version: 1,
-      bar: { layout: { left: [], center: [], right: [{ id: "nomarchy.first-widget" }] } },
+      bar: { layout: { left: [], center: [], right: [{ id: "dolerite.first-widget" }] } },
       plugins: []
     }
-    root.assertTrue(registry.inBar("nomarchy.first-widget"), "inBar sees a widget in the layout")
-    registry.setEnabled("nomarchy.first-widget", false)
+    root.assertTrue(registry.inBar("dolerite.first-widget"), "inBar sees a widget in the layout")
+    registry.setEnabled("dolerite.first-widget", false)
     root.assertDeepEqual(root.config.bar.layout.right, [], "disabling a first-party widget removes its layout entry")
     root.assertTrue(root.config.disabledPlugins === undefined, "disabling a first-party widget records nothing else")
-    root.assertTrue(!registry.inBar("nomarchy.first-widget"), "inBar follows the widget out of the layout")
-    root.assertTrue(registry.isEnabled("nomarchy.first-widget"), "a first-party widget stays loadable off the bar")
-    registry.setEnabled("nomarchy.first-widget", true)
-    root.assertDeepEqual(root.config.bar.layout.centerEnd, [{ id: "nomarchy.first-widget" }], "a widget without a default section falls back to centerEnd")
+    root.assertTrue(!registry.inBar("dolerite.first-widget"), "inBar follows the widget out of the layout")
+    root.assertTrue(registry.isEnabled("dolerite.first-widget"), "a first-party widget stays loadable off the bar")
+    registry.setEnabled("dolerite.first-widget", true)
+    root.assertDeepEqual(root.config.bar.layout.centerEnd, [{ id: "dolerite.first-widget" }], "a widget without a default section falls back to centerEnd")
 
     root.config = {
       version: 1,
-      bar: { layout: { left: [{ id: "nomarchy.hybrid" }], center: [], right: [] } },
+      bar: { layout: { left: [{ id: "dolerite.hybrid" }], center: [], right: [] } },
       plugins: []
     }
-    registry.setEnabled("nomarchy.hybrid", false)
+    registry.setEnabled("dolerite.hybrid", false)
     root.assertDeepEqual(root.config.bar.layout.left, [], "disabling a multi-kind built-in removes its widget")
     root.assertTrue(root.config.disabledPlugins === undefined, "disabling a multi-kind widget records nothing else")
-    root.assertTrue(registry.isEnabled("nomarchy.hybrid"), "a multi-kind built-in remains loadable without its widget")
+    root.assertTrue(registry.isEnabled("dolerite.hybrid"), "a multi-kind built-in remains loadable without its widget")
 
     var cloneBase = registry.pluginsDir + "/dhh.clock"
     root.assertEqual(registry.localPluginIdForPath(cloneBase + "/BarWidget.qml"), "dhh.clock", "personal clone changes are watched")
@@ -532,15 +532,15 @@ ShellRoot {
 
     root.config = {
       version: 1,
-      bar: { layout: { left: [{ id: "nomarchy.hybrid", size: 2 }], center: [], right: [] } },
+      bar: { layout: { left: [{ id: "dolerite.hybrid", size: 2 }], center: [], right: [] } },
       plugins: [{ id: "local.hybrid" }]
     }
     registry.setEnabled("local.hybrid", true)
     root.assertDeepEqual(root.config.bar.layout.left, [{ id: "local.hybrid", size: 2 }], "enabling a multi-kind clone with a plugins record replaces its source")
     registry.setEnabled("local.hybrid", false)
-    root.assertDeepEqual(root.config.bar.layout.left, [{ id: "nomarchy.hybrid", size: 2 }], "disabling a multi-kind clone with a plugins record restores its source")
+    root.assertDeepEqual(root.config.bar.layout.left, [{ id: "dolerite.hybrid", size: 2 }], "disabling a multi-kind clone with a plugins record restores its source")
     root.assertDeepEqual(root.config.plugins, [], "disabling a multi-kind clone drops its plugins record")
-    root.assertEqual(registry.resolveEnabledId("nomarchy.hybrid"), "nomarchy.hybrid", "a disabled multi-kind clone stops receiving its source's calls")
+    root.assertEqual(registry.resolveEnabledId("dolerite.hybrid"), "dolerite.hybrid", "a disabled multi-kind clone stops receiving its source's calls")
 
     // Disabling a widget takes its slot and leaves its plugins[] entry behind.
     root.config = {
@@ -573,13 +573,13 @@ ShellRoot {
 
     root.config = {
       version: 1,
-      bar: { layout: { left: [], center: [], centerEnd: [{ id: "nomarchy.weather" }], right: [] } },
+      bar: { layout: { left: [], center: [], centerEnd: [{ id: "dolerite.weather" }], right: [] } },
       plugins: [{ id: "third.center-widget" }]
     }
     root.assertEqual(registry.putBarWidget("third.center-widget", {}), "", "put with no section accepts a widget listed only in plugins[]")
     root.assertDeepEqual(
       root.config.bar.layout.centerEnd,
-      [{ id: "nomarchy.weather" }, { id: "third.center-widget" }],
+      [{ id: "dolerite.weather" }, { id: "third.center-widget" }],
       "put with no section places a widget listed only in plugins[] in its default section"
     )
 
@@ -591,17 +591,17 @@ ShellRoot {
     registry.setEnabled("third.widget", true)
     root.assertDeepEqual(root.config.bar.layout.left, [{ id: "third.widget" }], "a widget named as bar.id and already on the bar is not placed twice")
 
-    // Plugin ids written for Omarchy keep resolving to their Nomarchy plugin.
-    root.assertEqual(Util.canonicalPluginId("omarchy.bar"), "nomarchy.bar", "omarchy.* ids map to nomarchy.*")
-    root.assertEqual(Util.canonicalPluginId("nomarchy.bar"), "nomarchy.bar", "nomarchy.* ids are unchanged")
+    // Plugin ids written for Omarchy keep resolving to their Dolerite plugin.
+    root.assertEqual(Util.canonicalPluginId("omarchy.bar"), "dolerite.bar", "omarchy.* ids map to dolerite.*")
+    root.assertEqual(Util.canonicalPluginId("dolerite.bar"), "dolerite.bar", "dolerite.* ids are unchanged")
     root.assertEqual(Util.canonicalPluginId("third.bar"), "third.bar", "other ids are unchanged")
     root.assertEqual(Util.canonicalPluginId("omarchy"), "omarchy", "a bare omarchy word is unchanged")
     root.assertEqual(Util.canonicalPluginId(undefined), "", "a missing id canonicalizes to the empty string")
     root.config = { version: 1, bar: { id: "omarchy.bar", layout: { left: [], center: [], right: [] } }, plugins: [] }
-    root.assertTrue(registry.isEnabled("nomarchy.bar"), "shell.json naming omarchy.bar selects nomarchy.bar")
+    root.assertTrue(registry.isEnabled("dolerite.bar"), "shell.json naming omarchy.bar selects dolerite.bar")
     root.assertTrue(!registry.isEnabled("third.bar"), "an omarchy.bar selection does not enable other bars")
     root.config = { version: 1, bar: { layout: { left: [], center: [], right: [] } }, plugins: [], disabledPlugins: ["omarchy.first-widget"] }
-    root.assertTrue(!registry.isEnabled("nomarchy.first-widget"), "disabledPlugins naming omarchy.first-widget disables nomarchy.first-widget")
+    root.assertTrue(!registry.isEnabled("dolerite.first-widget"), "disabledPlugins naming omarchy.first-widget disables dolerite.first-widget")
 
     var played = []
     var mediaService = serviceApiComponent.createObject(null, {
@@ -627,7 +627,7 @@ ShellRoot {
   PluginRegistry {
     id: registry
     firstPartyDir: ""
-    pluginsDir: Quickshell.env("HOME") + "/.config/nomarchy/plugins"
+    pluginsDir: Quickshell.env("HOME") + "/.config/dolerite/plugins"
     shellConfigProvider: function() { return root.config }
     shellConfigMutator: function(mutator) {
       var next = JSON.parse(JSON.stringify(root.config || {}))

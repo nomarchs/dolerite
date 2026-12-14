@@ -5,8 +5,8 @@ import qs.Commons
 ShellRoot {
   id: root
 
-  readonly property string resultPath: Quickshell.env("NOMARCHY_QML_TEST_RESULT")
-  readonly property string rootPath: Quickshell.env("NOMARCHY_PATH")
+  readonly property string resultPath: Quickshell.env("DOLERITE_QML_TEST_RESULT")
+  readonly property string rootPath: Quickshell.env("DOLERITE_PATH")
   property var failures: []
 
   function fail(message) {

@@ -14,9 +14,9 @@ Singleton {
 
   signal changed()
 
-  // Tests point this at a fixture root, the way NOMARCHY_PROC_ROOT and
-  // NOMARCHY_SYS_ROOT stand in for /proc and /sys.
-  readonly property string fixtureRoot: Quickshell.env("NOMARCHY_INPUT_ROOT") || ""
+  // Tests point this at a fixture root, the way DOLERITE_PROC_ROOT and
+  // DOLERITE_SYS_ROOT stand in for /proc and /sys.
+  readonly property string fixtureRoot: Quickshell.env("DOLERITE_INPUT_ROOT") || ""
   readonly property string devDir: fixtureRoot + "/dev"
   readonly property string inputDir: devDir + "/input"
   readonly property string udevDir: fixtureRoot + "/run/udev/data"

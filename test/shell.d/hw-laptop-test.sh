@@ -17,26 +17,26 @@ busctl_log="$test_tmp/busctl.log"
 cat >"$stub_bin/busctl" <<'SH'
 #!/bin/bash
 printf '%s\n' "$*" >>"$BUSCTL_LOG"
-[[ ${NOMARCHY_TEST_LID_STATE:-} != "fail" ]] || exit 1
-printf '%s\n' "${NOMARCHY_TEST_LID_STATE:-}"
+[[ ${DOLERITE_TEST_LID_STATE:-} != "fail" ]] || exit 1
+printf '%s\n' "${DOLERITE_TEST_LID_STATE:-}"
 SH
 chmod +x "$stub_bin/busctl"
 
 run_laptop() {
-  NOMARCHY_DMI_CHASSIS_TYPE_PATH="$dmi_chassis" \
-    NOMARCHY_ACPI_LID_PATH="$acpi_lid" \
-    NOMARCHY_INPUT_CLASS_PATH="$input_class" \
+  DOLERITE_DMI_CHASSIS_TYPE_PATH="$dmi_chassis" \
+    DOLERITE_ACPI_LID_PATH="$acpi_lid" \
+    DOLERITE_INPUT_CLASS_PATH="$input_class" \
     PATH="$stub_bin:$PATH" \
-    "$ROOT/bin/nomarchy-hw-laptop"
+    "$ROOT/bin/dolerite-hw-laptop"
 }
 
 run_lid_closed() {
-  NOMARCHY_ACPI_LID_PATH="$acpi_lid" \
-    NOMARCHY_INPUT_CLASS_PATH="$input_class" \
+  DOLERITE_ACPI_LID_PATH="$acpi_lid" \
+    DOLERITE_INPUT_CLASS_PATH="$input_class" \
     BUSCTL_LOG="$busctl_log" \
     PATH="$stub_bin:$PATH" \
-    NOMARCHY_TEST_LID_STATE="$1" \
-    "$ROOT/bin/nomarchy-hw-laptop-closed"
+    DOLERITE_TEST_LID_STATE="$1" \
+    "$ROOT/bin/dolerite-hw-laptop-closed"
 }
 
 # Input devices as sysfs shows them: a name and a switch capability bitmap

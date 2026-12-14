@@ -39,7 +39,7 @@ JSON
 }
 
 validate() {
-  NOMARCHY_PATH="$ROOT" "$ROOT/bin/nomarchy-plugin-validate" "$1" 2>&1
+  DOLERITE_PATH="$ROOT" "$ROOT/bin/dolerite-plugin-validate" "$1" 2>&1
 }
 
 # Every kind the shell knows how to load names the entry point it loads from.

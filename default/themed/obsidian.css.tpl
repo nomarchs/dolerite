@@ -1,4 +1,4 @@
-/* Nomarchy Theme for Obsidian */
+/* Dolerite Theme for Obsidian */
 
 .theme-dark, .theme-light {
   /* Core colors */

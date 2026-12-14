@@ -16,17 +16,17 @@ pkg_log="$test_tmp/pkg-log"
 mkdir -p "$mock_bin" "$test_home/.local/bin"
 : >"$mise_log"
 
-cat >"$mock_bin/nomarchy-pkg-present" <<'SH'
+cat >"$mock_bin/dolerite-pkg-present" <<'SH'
 #!/bin/bash
-[[ ${NOMARCHY_TEST_DESKTOP_INSTALLED:-0} == 1 ]]
+[[ ${DOLERITE_TEST_DESKTOP_INSTALLED:-0} == 1 ]]
 SH
 
 # Installing the package is the first thing the runtime setup does, so a mock
 # that fails there proves the installer would have installed without running
 # the rest of the setup, which hermes-desktop-install-test.sh covers.
-cat >"$mock_bin/nomarchy-pkg-aur-add" <<'SH'
+cat >"$mock_bin/dolerite-pkg-aur-add" <<'SH'
 #!/bin/bash
-printf '%s\n' "$*" >>"$NOMARCHY_TEST_PKG_LOG"
+printf '%s\n' "$*" >>"$DOLERITE_TEST_PKG_LOG"
 exit 1
 SH
 
@@ -36,53 +36,53 @@ SH
 # until uninstalled and unrequested respectively. Every call is logged.
 cat >"$mock_bin/mise" <<'SH'
 #!/bin/bash
-printf 'mise %s\n' "$*" >>"$NOMARCHY_TEST_MISE_LOG"
+printf 'mise %s\n' "$*" >>"$DOLERITE_TEST_MISE_LOG"
 case "$1" in
   where)
-    [[ ${NOMARCHY_TEST_MISE_BUILT:-0} == 1 && ! -e $NOMARCHY_TEST_MISE_LOG.removed ]]
+    [[ ${DOLERITE_TEST_MISE_BUILT:-0} == 1 && ! -e $DOLERITE_TEST_MISE_LOG.removed ]]
     ;;
   ls)
-    if [[ ${NOMARCHY_TEST_MISE_BUILT:-0} == 1 && ! -e $NOMARCHY_TEST_MISE_LOG.unrequested ]]; then
+    if [[ ${DOLERITE_TEST_MISE_BUILT:-0} == 1 && ! -e $DOLERITE_TEST_MISE_LOG.unrequested ]]; then
       echo '{"pipx:hermes-agent[extras=all]": [{"version": "latest"}]}'
-    elif [[ ${NOMARCHY_TEST_MISE_SIBLING:-0} == 1 ]]; then
+    elif [[ ${DOLERITE_TEST_MISE_SIBLING:-0} == 1 ]]; then
       echo '{"pipx:hermes-agent-tools": [{"version": "latest"}]}'
     else
       echo '{}'
     fi
     ;;
   rm)
-    touch "$NOMARCHY_TEST_MISE_LOG.unrequested"
+    touch "$DOLERITE_TEST_MISE_LOG.unrequested"
     ;;
   uninstall)
-    touch "$NOMARCHY_TEST_MISE_LOG.removed"
-    rm -f "${NOMARCHY_TEST_SHIM:-}"
+    touch "$DOLERITE_TEST_MISE_LOG.removed"
+    rm -f "${DOLERITE_TEST_SHIM:-}"
     ;;
 esac
 SH
 
 chmod +x "$mock_bin"/*
 
-# ~/.local/bin is on PATH the way Nomarchy puts it there, after the mocks, so
+# ~/.local/bin is on PATH the way Dolerite puts it there, after the mocks, so
 # `hermes` resolves to the command under test unless a test shadows it.
 run_installer() {
-  NOMARCHY_TEST_DESKTOP_INSTALLED="${NOMARCHY_TEST_DESKTOP_INSTALLED:-0}" \
-    NOMARCHY_TEST_MISE_LOG="$mise_log" \
-    NOMARCHY_TEST_PKG_LOG="$pkg_log" \
-    NOMARCHY_TEST_RAN="$ran" \
+  DOLERITE_TEST_DESKTOP_INSTALLED="${DOLERITE_TEST_DESKTOP_INSTALLED:-0}" \
+    DOLERITE_TEST_MISE_LOG="$mise_log" \
+    DOLERITE_TEST_PKG_LOG="$pkg_log" \
+    DOLERITE_TEST_RAN="$ran" \
     HOME="$test_home" \
     PATH="$mock_bin:$test_home/.local/bin:$PATH" \
-    bash "$ROOT/bin/nomarchy-install-hermes-cli" "$@" >"$test_tmp/output" 2>&1
+    bash "$ROOT/bin/dolerite-install-hermes-cli" "$@" >"$test_tmp/output" 2>&1
 }
 
-# A hermes that runs, defines the flags nomarchy-agent passes unless a test says
+# A hermes that runs, defines the flags dolerite-agent passes unless a test says
 # otherwise, and records that it ran. With "ours" it names the runtime the way
 # upstream's launcher does; without, it is a command from somewhere else.
 write_hermes() {
   cat >"$hermes" <<'SH'
 #!/bin/bash
-touch "$NOMARCHY_TEST_RAN"
+touch "$DOLERITE_TEST_RAN"
 if [[ ${1:-} == "chat" && ${2:-} == "--help" ]]; then
-  printf '%s\n' "${NOMARCHY_TEST_HERMES_HELP-[-q QUERY, --query QUERY] [--tui]}"
+  printf '%s\n' "${DOLERITE_TEST_HERMES_HELP-[-q QUERY, --query QUERY] [--tui]}"
 else
   echo "hermes-agent 0.0.0-test"
 fi
@@ -93,10 +93,10 @@ SH
   chmod +x "$hermes"
 }
 
-legacy_marker="# Written by nomarchy-install-hermes-cli."
+legacy_marker="# Written by dolerite-install-hermes-cli."
 
 write_legacy_stub() {
-  printf '%s\n' "#!/bin/bash" "$legacy_marker" 'touch "$NOMARCHY_TEST_RAN"' >"$1"
+  printf '%s\n' "#!/bin/bash" "$legacy_marker" 'touch "$DOLERITE_TEST_RAN"' >"$1"
   chmod +x "$1"
 }
 
@@ -159,42 +159,42 @@ pass "--now installs over the retired mise wrapper without running it"
 runtime="$test_home/.hermes/hermes-agent"
 native="$runtime/apps/desktop/release/linux-unpacked/resources"
 write_hermes ours
-NOMARCHY_TEST_DESKTOP_INSTALLED=1 run_installer --check && fail "--check calls an app with no runtime installed"
+DOLERITE_TEST_DESKTOP_INSTALLED=1 run_installer --check && fail "--check calls an app with no runtime installed"
 mkdir -p "$runtime" "$native"
 touch "$runtime/.hermes-bootstrap-complete"
-NOMARCHY_TEST_DESKTOP_INSTALLED=1 run_installer --check && fail "--check calls an app whose packaged build is not seeded installed"
+DOLERITE_TEST_DESKTOP_INSTALLED=1 run_installer --check && fail "--check calls an app whose packaged build is not seeded installed"
 touch "$native/app.asar" "$native/install-stamp.json"
 printf '#!/bin/bash\nexit 0\n' >"$native/../Hermes"
 chmod +x "$native/../Hermes"
-NOMARCHY_TEST_DESKTOP_INSTALLED=1 run_installer --check || fail "--check follows a finished install"
+DOLERITE_TEST_DESKTOP_INSTALLED=1 run_installer --check || fail "--check follows a finished install"
 pass "--check says no while --now still has work to do behind the app"
 
 # With the app installed, the terminal has to be on the app's Hermes: a working
 # command from somewhere else beside a finished runtime is not installed, so
 # --now gets to put the runtime's own command back.
 write_hermes
-NOMARCHY_TEST_DESKTOP_INSTALLED=1 run_installer --check && fail "--check calls the app installed while the command is somebody else's"
+DOLERITE_TEST_DESKTOP_INSTALLED=1 run_installer --check && fail "--check calls the app installed while the command is somebody else's"
 write_hermes ours
-NOMARCHY_TEST_DESKTOP_INSTALLED=1 run_installer --check || fail "--check follows the runtime's own command"
+DOLERITE_TEST_DESKTOP_INSTALLED=1 run_installer --check || fail "--check follows the runtime's own command"
 pass "--check needs the app's own command once the app is installed"
 
 # The flags have to be defined by the help, not merely mentioned in it, and
-# both of them: nomarchy-agent passes --query to seed the session and --tui to
+# both of them: dolerite-agent passes --query to seed the session and --tui to
 # keep it interactive.
-NOMARCHY_TEST_DESKTOP_INSTALLED=1 NOMARCHY_TEST_HERMES_HELP='Run with --tui for a terminal session; see --query in the docs.' run_installer --check &&
+DOLERITE_TEST_DESKTOP_INSTALLED=1 DOLERITE_TEST_HERMES_HELP='Run with --tui for a terminal session; see --query in the docs.' run_installer --check &&
   fail "--check accepts flags that are only mentioned"
-NOMARCHY_TEST_DESKTOP_INSTALLED=1 NOMARCHY_TEST_HERMES_HELP='[--tui]' run_installer --check && fail "--check accepts a hermes without --query"
-NOMARCHY_TEST_DESKTOP_INSTALLED=1 NOMARCHY_TEST_HERMES_HELP='[-q QUERY, --query QUERY]' run_installer --check && fail "--check accepts a hermes without --tui"
+DOLERITE_TEST_DESKTOP_INSTALLED=1 DOLERITE_TEST_HERMES_HELP='[--tui]' run_installer --check && fail "--check accepts a hermes without --query"
+DOLERITE_TEST_DESKTOP_INSTALLED=1 DOLERITE_TEST_HERMES_HELP='[-q QUERY, --query QUERY]' run_installer --check && fail "--check accepts a hermes without --tui"
 pass "--check needs both flags defined, not mentioned"
 
 chmod -x "$hermes"
-NOMARCHY_TEST_DESKTOP_INSTALLED=1 run_installer --check && fail "--check accepts a hermes that is not executable"
+DOLERITE_TEST_DESKTOP_INSTALLED=1 run_installer --check && fail "--check accepts a hermes that is not executable"
 rm -f "$hermes"
 mkdir "$hermes"
-NOMARCHY_TEST_DESKTOP_INSTALLED=1 run_installer --check && fail "--check accepts a directory at the command's path"
+DOLERITE_TEST_DESKTOP_INSTALLED=1 run_installer --check && fail "--check accepts a directory at the command's path"
 rmdir "$hermes"
 ln -s "$test_tmp/nowhere" "$hermes"
-NOMARCHY_TEST_DESKTOP_INSTALLED=1 run_installer --check && fail "--check accepts a dangling link"
+DOLERITE_TEST_DESKTOP_INSTALLED=1 run_installer --check && fail "--check accepts a dangling link"
 rm -f "$hermes"
 write_hermes ours
 pass "--check rejects what is not a command that runs"
@@ -202,7 +202,7 @@ pass "--check rejects what is not a command that runs"
 # Installed and finished: nothing to do, and quickly, because choosing the
 # agent from the menu runs this.
 : >"$pkg_log"
-NOMARCHY_TEST_DESKTOP_INSTALLED=1 run_installer --now || fail "--now accepts a finished install" "$(cat "$test_tmp/output")"
+DOLERITE_TEST_DESKTOP_INSTALLED=1 run_installer --now || fail "--now accepts a finished install" "$(cat "$test_tmp/output")"
 [[ ! -s $pkg_log && ! -s $test_tmp/output ]] || fail "a finished install is set up again" "$(cat "$test_tmp/output")"
 pass "--now has nothing to do once the app and its runtime are in"
 
@@ -212,23 +212,23 @@ pass "Hermes never goes through mise"
 # A PATH that finds no hermes at all is not in the way: the theme unit asks
 # from a service whose PATH has no ~/.local/bin and runs the command by path.
 run_installer_bare_path() {
-  NOMARCHY_TEST_DESKTOP_INSTALLED="${NOMARCHY_TEST_DESKTOP_INSTALLED:-0}" \
-    NOMARCHY_TEST_MISE_LOG="$mise_log" NOMARCHY_TEST_PKG_LOG="$pkg_log" NOMARCHY_TEST_RAN="$ran" \
+  DOLERITE_TEST_DESKTOP_INSTALLED="${DOLERITE_TEST_DESKTOP_INSTALLED:-0}" \
+    DOLERITE_TEST_MISE_LOG="$mise_log" DOLERITE_TEST_PKG_LOG="$pkg_log" DOLERITE_TEST_RAN="$ran" \
     HOME="$test_home" PATH="$mock_bin:/usr/bin" \
-    bash "$ROOT/bin/nomarchy-install-hermes-cli" "$@" >"$test_tmp/output" 2>&1
+    bash "$ROOT/bin/dolerite-install-hermes-cli" "$@" >"$test_tmp/output" 2>&1
 }
-NOMARCHY_TEST_DESKTOP_INSTALLED=1 run_installer_bare_path --check || fail "--check from a PATH without ~/.local/bin still follows a finished install" "$(cat "$test_tmp/output")"
+DOLERITE_TEST_DESKTOP_INSTALLED=1 run_installer_bare_path --check || fail "--check from a PATH without ~/.local/bin still follows a finished install" "$(cat "$test_tmp/output")"
 pass "--check does not need ~/.local/bin on the caller's PATH"
 
-# What nomarchy-agent runs is whichever hermes PATH finds first, and Nomarchy
+# What dolerite-agent runs is whichever hermes PATH finds first, and Dolerite
 # puts mise's shims ahead of ~/.local/bin. A command ahead of the one the probe
 # vets means the agent would run something else, so it is not installed, and
 # --now says what is in the way rather than reporting a Hermes that is not the
 # one the agent gets.
 cp "$hermes" "$mock_bin/hermes"
-NOMARCHY_TEST_DESKTOP_INSTALLED=1 run_installer --check && fail "--check calls a shadowed command installed"
+DOLERITE_TEST_DESKTOP_INSTALLED=1 run_installer --check && fail "--check calls a shadowed command installed"
 rm -f "$mock_bin/hermes"
-NOMARCHY_TEST_DESKTOP_INSTALLED=1 run_installer --check || fail "--check follows the command once nothing shadows it"
+DOLERITE_TEST_DESKTOP_INSTALLED=1 run_installer --check || fail "--check follows the command once nothing shadows it"
 pass "a hermes ahead of ~/.local/bin on PATH is not the one the agent gets"
 
 # The retired wrapper's environment goes with the wrapper's proof, wherever
@@ -237,20 +237,20 @@ pass "a hermes ahead of ~/.local/bin on PATH is not the one the agent gets"
 # before their migration ran is not left with mise's shim answering `hermes`.
 write_legacy_stub "$hermes"
 : >"$mise_log"; rm -f "$mise_log.removed" "$mise_log.unrequested"
-NOMARCHY_TEST_MISE_BUILT=1 run_installer --retire-mise || fail "--retire-mise succeeds over the wrapper" "$(cat "$test_tmp/output")"
+DOLERITE_TEST_MISE_BUILT=1 run_installer --retire-mise || fail "--retire-mise succeeds over the wrapper" "$(cat "$test_tmp/output")"
 [[ ! -e $hermes ]] || fail "--retire-mise removes the wrapper"
 grep -qF "mise rm -g pipx:hermes-agent[extras=all]" "$mise_log" || fail "--retire-mise removes the global mise Hermes" "$(cat "$mise_log")"
 grep -qF "mise uninstall --all pipx:hermes-agent[extras=all]" "$mise_log" || fail "--retire-mise uninstalls the mise Hermes" "$(cat "$mise_log")"
 : >"$mise_log"
-run_installer --retire-mise || fail "--retire-mise succeeds with nothing of Nomarchy's"
-[[ ! -s $mise_log ]] || fail "--retire-mise asks mise about an environment nothing proves Nomarchy's" "$(cat "$mise_log")"
+run_installer --retire-mise || fail "--retire-mise succeeds with nothing of Dolerite's"
+[[ ! -s $mise_log ]] || fail "--retire-mise asks mise about an environment nothing proves Dolerite's" "$(cat "$mise_log")"
 pass "--retire-mise removes the wrapper and the environment it built, and only with proof"
 
 # A global tool whose name merely starts the same way is not the retired one;
 # read as it, it could never be removed and the migration would stay pending.
 write_legacy_stub "$hermes"
 : >"$mise_log"
-NOMARCHY_TEST_MISE_SIBLING=1 run_installer --retire-mise || fail "--retire-mise succeeds beside a tool named like the retired one" "$(cat "$test_tmp/output")"
+DOLERITE_TEST_MISE_SIBLING=1 run_installer --retire-mise || fail "--retire-mise succeeds beside a tool named like the retired one" "$(cat "$test_tmp/output")"
 [[ ! -e $hermes ]] || fail "the wrapper goes when only a similarly named tool is requested"
 ! grep -q '^mise rm' "$mise_log" || fail "a similarly named tool is taken for the retired one" "$(cat "$mise_log")"
 pass "a mise tool named like the retired one does not keep the migration pending"

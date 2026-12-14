@@ -1,0 +1,7 @@
+[SddmGreeterTheme]
+Name=Dolerite
+Description=Minimal terminal-style login theme matching the Limine bootloader aesthetic
+Author=Dolerite
+Type=sddm-theme
+Version=1.0
+QtVersion=6

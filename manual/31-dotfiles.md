@@ -1,22 +1,22 @@
 # Dotfiles
 
-Nomarchy is primarily configured through the so-called dotfiles that live in `~/.config`. Those are considered your files for your changes. The files that live in `/usr/share/nomarchy` belong to Nomarchy itself, and you shouldn't be messing with those. If you need to change anything in `/usr/share/nomarchy`, you should be overwriting the value in `~/.config` instead.
+Dolerite is primarily configured through the so-called dotfiles that live in `~/.config`. Those are considered your files for your changes. The files that live in `/usr/share/dolerite` belong to Dolerite itself, and you shouldn't be messing with those. If you need to change anything in `/usr/share/dolerite`, you should be overwriting the value in `~/.config` instead.
 
-The key configs can be edited straight from the Nomarchy menu (`Super + Space`), like _Setup > Monitors_, _Setup > Keybindings_, _Setup > Input_, and _Setup > Config > [file]_. When you do it this way, any process that needs restarting after config edits automatically will be after you quit the editor (Neovim by default — `:wq`, remember! — but you can change that via _Setup > Defaults > Editor_).
+The key configs can be edited straight from the Dolerite menu (`Super + Space`), like _Setup > Monitors_, _Setup > Keybindings_, _Setup > Input_, and _Setup > Config > [file]_. When you do it this way, any process that needs restarting after config edits automatically will be after you quit the editor (Neovim by default — `:wq`, remember! — but you can change that via _Setup > Defaults > Editor_).
 
 Here's a list of the key files in `~/.config` and what they control:
 
 | File                  | Purpose              |
 | ----------------------- | --------------------- |
-| `~/.config/hypr/hyprland.lua` | The main Hyprland config. Loads the Nomarchy defaults plus your override files below. [Learn more about Hyprland configs](https://wiki.hypr.land/Configuring/).  |
+| `~/.config/hypr/hyprland.lua` | The main Hyprland config. Loads the Dolerite defaults plus your override files below. [Learn more about Hyprland configs](https://wiki.hypr.land/Configuring/).  |
 | `~/.config/hypr/bindings.lua` | Your own keybindings and overrides of the defaults. |
 | `~/.config/hypr/monitors.lua` | Controls your monitors, resolution, and position. |
 | `~/.config/hypr/input.lua` | Controls your keyboard layout, mouse, and trackpad settings. |
 | `~/.config/hypr/looknfeel.lua` | Controls gaps, borders, animations, and the rest of the look. |
 | `~/.config/hypr/autostart.lua` | Controls extra processes started with the session. |
-| `~/.config/nomarchy/shell.json` | Controls the Nomarchy shell: bar position, layout, and widgets, plus screensaver, lock, and idle timings. |
+| `~/.config/dolerite/shell.json` | Controls the Dolerite shell: bar position, layout, and widgets, plus screensaver, lock, and idle timings. |
 | `~/.config/foot/foot.ini` | Controls your terminal (foot is the default). |
-| `~/.XCompose` | Defines your quick-access emoji and name/email autocomplete. Make sure to run `nomarchy-restart-xcompose` after making changes. |
+| `~/.XCompose` | Defines your quick-access emoji and name/email autocomplete. Make sure to run `dolerite-restart-xcompose` after making changes. |
 
 If you end up making a lot of changes to tweak your own setup, it's a good idea to backup all these dotfiles. [Stow is a great way to do that](https://www.youtube.com/watch?v=NoFiYOqnC4o).
 
@@ -32,45 +32,45 @@ That starts the command as part of the session, so it's properly cleaned up when
 
 ### Running scripts on system events
 
-Nomarchy fires hooks at a handful of moments, and you can hang your own scripts off them. They live in `~/.config/nomarchy/hooks/<event>.d/`, one directory per event, and every executable file in there runs when the event happens:
+Dolerite fires hooks at a handful of moments, and you can hang your own scripts off them. They live in `~/.config/dolerite/hooks/<event>.d/`, one directory per event, and every executable file in there runs when the event happens:
 
 | Event | When it runs |
 | ----- | ------------ |
 | `post-boot` | Right after the desktop has started |
-| `post-update` | Near the end of `nomarchy update`, after packages, migrations, and service restarts, before mise tools are updated |
-| `pre-refresh-pacman` | After `nomarchy refresh pacman` re-syncs the package config, before it updates packages; a channel switch runs it during that same refresh step |
+| `post-update` | Near the end of `dolerite update`, after packages, migrations, and service restarts, before mise tools are updated |
+| `pre-refresh-pacman` | After `dolerite refresh pacman` re-syncs the package config, before it updates packages; a channel switch runs it during that same refresh step |
 | `theme-set` | After a theme change (theme name in `$1`) |
 | `font-set` | After a font change (font name in `$1`) |
 | `battery-low` | When the battery gets low (percentage in `$1`) |
 
-The `pre-refresh-pacman` hook is where custom repositories or `IgnorePkg` lines belong, since it runs before the package transaction. Both update-related hooks run as your user after Nomarchy clears its cached sudo authorization, so a hook that uses `sudo` needs its own authorization and may ask for your password.
+The `pre-refresh-pacman` hook is where custom repositories or `IgnorePkg` lines belong, since it runs before the package transaction. Both update-related hooks run as your user after Dolerite clears its cached sudo authorization, so a hook that uses `sudo` needs its own authorization and may ask for your password.
 
-Each of those directories already holds a `.sample` file showing the shape of a hook — drop the `.sample` from the name to put it to work. To install a script you've written elsewhere, use `nomarchy hook install post-boot ~/my-hook`, which copies it in and makes it executable.
+Each of those directories already holds a `.sample` file showing the shape of a hook — drop the `.sample` from the name to put it to work. To install a script you've written elsewhere, use `dolerite hook install post-boot ~/my-hook`, which copies it in and makes it executable.
 
 ### Adding your own menu entries
 
-The Nomarchy menu (`Super + Space`) can be extended with your own rows by editing `~/.config/nomarchy/extensions/nomarchy-menu.jsonc`. Entries are keyed by a dotted id, and the id is what places them in the tree, so `personal` shows up on the root menu and `personal.notes` shows up inside it:
+The Dolerite menu (`Super + Space`) can be extended with your own rows by editing `~/.config/dolerite/extensions/dolerite-menu.jsonc`. Entries are keyed by a dotted id, and the id is what places them in the tree, so `personal` shows up on the root menu and `personal.notes` shows up inside it:
 
 ```jsonc
 "personal": {"icon":"","label":"Personal"},
-"personal.notes": {"icon":"󰎞","label":"Notes","action":"nomarchy-launch-editor ~/notes"},
+"personal.notes": {"icon":"󰎞","label":"Notes","action":"dolerite-launch-editor ~/notes"},
 ```
 
 Reuse an existing id and you override that row instead of adding a new one. The file ships with all the available fields documented as comments.
 
 ### Adding your own shell exports, functions, and aliases
 
-Nomarchy ships with a bunch of ergonomic aliases and helpful functions, but it's very common to want to add your own. You should add both aliases, functions, and exports in `~/.bashrc`. This file will not be overwritten on updates. If you want to change any of the Nomarchy defaults, you can also safely add them here.
+Dolerite ships with a bunch of ergonomic aliases and helpful functions, but it's very common to want to add your own. You should add both aliases, functions, and exports in `~/.bashrc`. This file will not be overwritten on updates. If you want to change any of the Dolerite defaults, you can also safely add them here.
 
 ### Setting environment variables for the desktop
 
 Desktop session exports belong in `~/.config/uwsm/env.d/`. These files run before your desktop starts, so a shell error can send you back to the login screen. Keep a working terminal open while editing them. To disable an override, move it out of `env.d`. See [login recovery](45-troubleshooting.md#my-password-is-accepted-but-i-return-to-the-login-screen) if a change prevents login.
 
-### Changing internal Nomarchy files
+### Changing internal Dolerite files
 
-Look, this is your computer. You can do whatever you want with it, but don't make changes to the files in `/usr/share/nomarchy` directly. They belong to the Nomarchy pacman package, so your changes will simply be overwritten on the next update. You're better off just overwriting any default values you don't like in the `~/.config/*` folder instead.
+Look, this is your computer. You can do whatever you want with it, but don't make changes to the files in `/usr/share/dolerite` directly. They belong to the Dolerite pacman package, so your changes will simply be overwritten on the next update. You're better off just overwriting any default values you don't like in the `~/.config/*` folder instead.
 
-You can change just about everything that way, like the default keybindings. Just edit `~/.config/hypr/bindings.lua` to, say, replace [Obsidian](https://obsidian.md/) with [Joplin](https://joplinapp.org/) (install with `nomarchy-pkg-add joplin-bin`):
+You can change just about everything that way, like the default keybindings. Just edit `~/.config/hypr/bindings.lua` to, say, replace [Obsidian](https://obsidian.md/) with [Joplin](https://joplinapp.org/) (install with `dolerite-pkg-add joplin-bin`):
 
 ```lua
 o.rebind("SUPER + SHIFT + O", "Joplin", "joplin-desktop")
@@ -78,8 +78,8 @@ o.rebind("SUPER + SHIFT + O", "Joplin", "joplin-desktop")
 
 `o.rebind` removes the existing binding before adding its replacement. It takes the same arguments as `o.bind`, including launch helpers and binding options. Use `o.bind` to add a binding, or `hl.unbind` to remove one without replacing it.
 
-If you insist on hacking on the internal Nomarchy files, switch to the dev channel via _Update > Channel > Dev_. That links Nomarchy to a git checkout of the source code in `~/nomarchy`, which you're free to change to your heart's content. Ain't nobody here to tell you what to do!
+If you insist on hacking on the internal Dolerite files, switch to the dev channel via _Update > Channel > Dev_. That links Dolerite to a git checkout of the source code in `~/dolerite`, which you're free to change to your heart's content. Ain't nobody here to tell you what to do!
 
 ### Resetting any changes
 
-If you end up making a mess of the configurations, you can always revert them to the defaults via _Update > Config_ in the Nomarchy menu. Or by running `nomarchy reinstall configs` to reset everything.
+If you end up making a mess of the configurations, you can always revert them to the defaults via _Update > Config_ in the Dolerite menu. Or by running `dolerite reinstall configs` to reset everything.

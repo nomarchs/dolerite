@@ -169,7 +169,7 @@ Item {
   OverlayWindow {
     id: panel
     shown: root.opened
-    WlrLayershell.namespace: "nomarchy-dock-apps"
+    WlrLayershell.namespace: "dolerite-dock-apps"
     Rectangle {
       anchors.fill: parent
       color: Commons.Color.menu.scrim

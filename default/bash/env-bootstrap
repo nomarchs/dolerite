@@ -1,54 +1,54 @@
-# Single source of truth for NOMARCHY_PATH + PATH adjustments. Sourced by:
-#   /etc/profile.d/nomarchy.sh                 (system login shells)
+# Single source of truth for DOLERITE_PATH + PATH adjustments. Sourced by:
+#   /etc/profile.d/dolerite.sh                 (system login shells)
 #   /etc/skel/.bashrc                         (interactive shells)
-#   /usr/share/uwsm/env.d/10-nomarchy          (Hyprland session via uwsm)
-#   /usr/share/nomarchy/default/bash/envs      (bash rc chain; SSH/non-login)
+#   /usr/share/uwsm/env.d/10-dolerite          (Hyprland session via uwsm)
+#   /usr/share/dolerite/default/bash/envs      (bash rc chain; SSH/non-login)
 
-# /etc/nomarchy.conf is written by nomarchy-dev-link and reset by
-# nomarchy-dev-unlink. When absent, force the packaged default instead of
+# /etc/dolerite.conf is written by dolerite-dev-link and reset by
+# dolerite-dev-unlink. When absent, force the packaged default instead of
 # preserving a stale inherited value.
-if [ -f /etc/nomarchy.conf ]; then
-  . /etc/nomarchy.conf
-  : "${NOMARCHY_PATH:=/usr/share/nomarchy}"
+if [ -f /etc/dolerite.conf ]; then
+  . /etc/dolerite.conf
+  : "${DOLERITE_PATH:=/usr/share/dolerite}"
 else
-  NOMARCHY_PATH=/usr/share/nomarchy
+  DOLERITE_PATH=/usr/share/dolerite
 fi
-export NOMARCHY_PATH
+export DOLERITE_PATH
 # Needed by owe (owed.service starts $OMARCHY_PATH/bin/...) and the other
 # programs written for Omarchy (omazed, omasnap, monologue, hype, aether,
 # voxtype-bin, omarchy-emacs), which still read OMARCHY_PATH.
-export OMARCHY_PATH="$NOMARCHY_PATH"
+export OMARCHY_PATH="$DOLERITE_PATH"
 
 # Only prepend in dev-link mode. On a production install, the binaries are
-# already on PATH as /usr/bin/nomarchy-* via the nomarchy package — prepending
-# /usr/share/nomarchy/bin would just be noise.
-if [ "$NOMARCHY_PATH" != /usr/share/nomarchy ]; then
+# already on PATH as /usr/bin/dolerite-* via the dolerite package — prepending
+# /usr/share/dolerite/bin would just be noise.
+if [ "$DOLERITE_PATH" != /usr/share/dolerite ]; then
   case ":$PATH:" in
-    *":${NOMARCHY_PATH%/}/bin:"*) ;;
-    *) PATH="${NOMARCHY_PATH%/}/bin${PATH:+:$PATH}" ;;
+    *":${DOLERITE_PATH%/}/bin:"*) ;;
+    *) PATH="${DOLERITE_PATH%/}/bin${PATH:+:$PATH}" ;;
   esac
 fi
 
 # mise's command wrappers must precede real tool directories inherited from a
 # parent shell, so scripts follow account switches without Bash functions.
 # mise activate also keeps this directory ahead of its managed tool binaries.
-nomarchy_wrapper_dir="${MISE_DATA_DIR:-${XDG_DATA_HOME:-$HOME/.local/share}/mise}/command-wrappers/bin"
-nomarchy_wrapper_path=$nomarchy_wrapper_dir
+dolerite_wrapper_dir="${MISE_DATA_DIR:-${XDG_DATA_HOME:-$HOME/.local/share}/mise}/command-wrappers/bin"
+dolerite_wrapper_path=$dolerite_wrapper_dir
 if [ -n "${PATH:-}" ]; then
-  nomarchy_remaining_path=$PATH
+  dolerite_remaining_path=$PATH
   while :; do
-    nomarchy_path_entry=${nomarchy_remaining_path%%:*}
-    if [ "$nomarchy_path_entry" != "$nomarchy_wrapper_dir" ]; then
-      nomarchy_wrapper_path="$nomarchy_wrapper_path:$nomarchy_path_entry"
+    dolerite_path_entry=${dolerite_remaining_path%%:*}
+    if [ "$dolerite_path_entry" != "$dolerite_wrapper_dir" ]; then
+      dolerite_wrapper_path="$dolerite_wrapper_path:$dolerite_path_entry"
     fi
-    case "$nomarchy_remaining_path" in
-      *:*) nomarchy_remaining_path=${nomarchy_remaining_path#*:} ;;
+    case "$dolerite_remaining_path" in
+      *:*) dolerite_remaining_path=${dolerite_remaining_path#*:} ;;
       *) break ;;
     esac
   done
 fi
-PATH=$nomarchy_wrapper_path
-unset nomarchy_wrapper_dir nomarchy_wrapper_path nomarchy_remaining_path nomarchy_path_entry
+PATH=$dolerite_wrapper_path
+unset dolerite_wrapper_dir dolerite_wrapper_path dolerite_remaining_path dolerite_path_entry
 
 # User-level tool paths, appended so system binaries keep precedence. This is
 # what lets login shells (ssh, bash -lc) and the uwsm session find mise-managed

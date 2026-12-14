@@ -1,0 +1,40 @@
+#!/bin/bash
+
+# dolerite:summary=Restore the preinstalled Dolerite applications (web apps, TUIs, and selected packages).
+# dolerite:requires-sudo=true
+
+if gum confirm --affirmative "$(dolerite-i18n common.yes)" --negative "$(dolerite-i18n common.no)" "$(dolerite-i18n preinstalls.confirmRestore)"; then
+  echo -e "Restoring preinstalled Dolerite applications...\n"
+
+  # Recreates the shipped .desktop launchers (web apps and TUIs).
+  dolerite-refresh-applications || exit 1
+
+  # Re-enable Dolerite's default mise tools for this user and rebuild their shims.
+  if ! dolerite-mise-default-tools enable; then
+    echo -e "\nCould not restore mise tools. Preinstalls remain marked as removed."
+    exit 1
+  fi
+
+  # Mirrors the list in dolerite-remove-preinstalls; both track dolerite-base.packages
+  if ! dolerite-pkg-add \
+    aether \
+    cliamp \
+    libreoffice-fresh \
+    pinta \
+    obsidian \
+    moonlight-qt \
+    omacut \
+    monologue \
+    omacalc \
+    omawrite \
+    hype \
+    signed; then
+    echo -e "\nPreinstalls are still marked as removed. Fix the errors above and try again."
+    exit 1
+  fi
+
+  # Last, so a failure above leaves the opt-out intact rather than restoring
+  # keybindings for apps that never came back
+  rm -f ~/.local/state/dolerite/preinstalls-removed
+  dolerite-restart-hyprctl
+fi

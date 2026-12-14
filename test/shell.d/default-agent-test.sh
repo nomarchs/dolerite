@@ -9,7 +9,7 @@ trap 'rm -rf "$test_tmp"' EXIT
 
 mock_bin="$test_tmp/bin"
 test_home="$test_tmp/home"
-agent_file="$test_home/.config/nomarchy/defaults/agent"
+agent_file="$test_home/.config/dolerite/defaults/agent"
 notification_history="$test_tmp/notification-history"
 agent_open_log="$test_tmp/agent-open"
 launch_log="$test_tmp/launch"
@@ -23,56 +23,56 @@ muse_login_log="$test_tmp/muse-login"
 clipboard_log="$test_tmp/clipboard"
 mkdir -p "$mock_bin" "$test_home"
 
-cat >"$mock_bin/nomarchy-install-chromium-claude" <<'SH'
+cat >"$mock_bin/dolerite-install-chromium-claude" <<'SH'
 #!/bin/bash
-echo claude-extension >>"$NOMARCHY_TEST_STUB_LOG"
-if [[ ${NOMARCHY_TEST_EXTENSION_FAIL:-false} == "true" ]]; then
+echo claude-extension >>"$DOLERITE_TEST_STUB_LOG"
+if [[ ${DOLERITE_TEST_EXTENSION_FAIL:-false} == "true" ]]; then
   echo "Extension installation failed" >&2
   exit 1
 fi
 SH
 
-cat >"$mock_bin/nomarchy-notification-send" <<'SH'
+cat >"$mock_bin/dolerite-notification-send" <<'SH'
 #!/bin/bash
-printf '%s\0' "$@" >>"$NOMARCHY_TEST_NOTIFICATION_HISTORY"
+printf '%s\0' "$@" >>"$DOLERITE_TEST_NOTIFICATION_HISTORY"
 SH
 
 cat >"$mock_bin/wl-copy" <<'SH'
 #!/bin/bash
-cat >"$NOMARCHY_TEST_CLIPBOARD"
+cat >"$DOLERITE_TEST_CLIPBOARD"
 SH
 
-cat >"$mock_bin/nomarchy-cmd-missing" <<'SH'
+cat >"$mock_bin/dolerite-cmd-missing" <<'SH'
 #!/bin/bash
-[[ $1 == ${NOMARCHY_TEST_MISSING_COMMAND:-} ]]
+[[ $1 == ${DOLERITE_TEST_MISSING_COMMAND:-} ]]
 SH
 
-cat >"$mock_bin/nomarchy-launch-tui" <<'SH'
+cat >"$mock_bin/dolerite-launch-tui" <<'SH'
 #!/bin/bash
-printf '%s\0' "$@" >"$NOMARCHY_TEST_AGENT_LAUNCH_LOG"
+printf '%s\0' "$@" >"$DOLERITE_TEST_AGENT_LAUNCH_LOG"
 SH
 
-cat >"$mock_bin/nomarchy-launch-floating-terminal-with-presentation" <<'SH'
+cat >"$mock_bin/dolerite-launch-floating-terminal-with-presentation" <<'SH'
 #!/bin/bash
-printf '%s\0' "$@" >"$NOMARCHY_TEST_AGENT_TERMINAL_LOG"
+printf '%s\0' "$@" >"$DOLERITE_TEST_AGENT_TERMINAL_LOG"
 SH
 
 cat >"$mock_bin/opencode" <<'SH'
 #!/bin/bash
-printf '%s\0' opencode "$@" >"$NOMARCHY_TEST_AGENT_INLINE_LOG"
+printf '%s\0' opencode "$@" >"$DOLERITE_TEST_AGENT_INLINE_LOG"
 SH
 
-cat >"$mock_bin/nomarchy-mise-install" <<'SH'
+cat >"$mock_bin/dolerite-mise-install" <<'SH'
 #!/bin/bash
-printf '%s\n' "$*" >>"$NOMARCHY_TEST_STUB_LOG"
+printf '%s\n' "$*" >>"$DOLERITE_TEST_STUB_LOG"
 SH
 
 cat >"$mock_bin/mise" <<'SH'
 #!/bin/bash
-printf '%s\0' "$@" >"$NOMARCHY_TEST_MISE_LOG"
-printf '%s\n' "$*" >>"$NOMARCHY_TEST_MISE_HISTORY"
+printf '%s\0' "$@" >"$DOLERITE_TEST_MISE_LOG"
+printf '%s\n' "$*" >>"$DOLERITE_TEST_MISE_HISTORY"
 if [[ -n ${MISE_PRERELEASES:-} ]]; then
-  printf 'prereleases=%s %s\n' "$MISE_PRERELEASES" "$*" >>"$NOMARCHY_TEST_MISE_HISTORY"
+  printf 'prereleases=%s %s\n' "$MISE_PRERELEASES" "$*" >>"$DOLERITE_TEST_MISE_HISTORY"
 fi
 
 if [[ $1 == "tool" && $3 == "--backend" ]]; then
@@ -86,35 +86,35 @@ if [[ $1 == "tool" && $3 == "--backend" ]]; then
 fi
 
 if [[ $1 == "where" || $1 == "which" ]]; then
-  [[ ${NOMARCHY_TEST_AGENT_INSTALLED:-false} == "true" ]]
+  [[ ${DOLERITE_TEST_AGENT_INSTALLED:-false} == "true" ]]
   exit
 fi
 
-[[ ${NOMARCHY_TEST_MISE_FAIL:-false} != "true" ]]
+[[ ${DOLERITE_TEST_MISE_FAIL:-false} != "true" ]]
 SH
 
-cat >"$mock_bin/nomarchy-menu" <<'SH'
+cat >"$mock_bin/dolerite-menu" <<'SH'
 #!/bin/bash
-printf '%s\0' "$@" >"$NOMARCHY_TEST_AGENT_MENU_LOG"
+printf '%s\0' "$@" >"$DOLERITE_TEST_AGENT_MENU_LOG"
 SH
 
-cat >"$mock_bin/nomarchy-pkg-add" <<'SH'
+cat >"$mock_bin/dolerite-pkg-add" <<'SH'
 #!/bin/bash
 echo "Muse must install through mise" >&2
 exit 1
 SH
-ln -s nomarchy-pkg-add "$mock_bin/nomarchy-pkg-aur-add"
+ln -s dolerite-pkg-add "$mock_bin/dolerite-pkg-aur-add"
 
 cat >"$mock_bin/muse" <<'SH'
 #!/bin/bash
 if [[ ${1:-} == "login" ]]; then
-  printf 'muse %s\n' "$*" >>"$NOMARCHY_TEST_MUSE_LOGIN_LOG"
+  printf 'muse %s\n' "$*" >>"$DOLERITE_TEST_MUSE_LOGIN_LOG"
 else
-  printf '%s\0' muse "$@" >"$NOMARCHY_TEST_AGENT_INLINE_LOG"
+  printf '%s\0' muse "$@" >"$DOLERITE_TEST_AGENT_INLINE_LOG"
 fi
 SH
 
-cat >"$mock_bin/nomarchy-test-noop" <<'SH'
+cat >"$mock_bin/dolerite-test-noop" <<'SH'
 #!/bin/bash
 exit 0
 SH
@@ -124,27 +124,27 @@ cat >"$mock_bin/sudo" <<'SH'
 exec "$@"
 SH
 
-for command in gum hyprctl nomarchy-webapp-remove-all nomarchy-tui-remove-all nomarchy-pkg-drop; do
-  ln -s nomarchy-test-noop "$mock_bin/$command"
+for command in gum hyprctl dolerite-webapp-remove-all dolerite-tui-remove-all dolerite-pkg-drop; do
+  ln -s dolerite-test-noop "$mock_bin/$command"
 done
 
 chmod +x "$mock_bin"/*
 
 export HOME="$test_home"
 export PATH="$mock_bin:$ROOT/bin:$PATH"
-export NOMARCHY_TEST_NOTIFICATION_HISTORY="$notification_history"
-export NOMARCHY_TEST_AGENT_OPEN_LOG="$agent_open_log"
-export NOMARCHY_TEST_AGENT_LAUNCH_LOG="$launch_log"
-export NOMARCHY_TEST_AGENT_INLINE_LOG="$inline_log"
-export NOMARCHY_TEST_MISE_LOG="$mise_log"
-export NOMARCHY_TEST_MISE_HISTORY="$mise_history"
-export NOMARCHY_TEST_STUB_LOG="$stub_log"
-export NOMARCHY_TEST_AGENT_TERMINAL_LOG="$terminal_log"
-export NOMARCHY_TEST_AGENT_MENU_LOG="$menu_log"
-export NOMARCHY_TEST_MUSE_LOGIN_LOG="$muse_login_log"
-export NOMARCHY_TEST_CLIPBOARD="$clipboard_log"
-export NOMARCHY_PATH="$ROOT"
-export NOMARCHY_MISE_CONFIG_PATH="$test_tmp/etc/mise/config.toml"
+export DOLERITE_TEST_NOTIFICATION_HISTORY="$notification_history"
+export DOLERITE_TEST_AGENT_OPEN_LOG="$agent_open_log"
+export DOLERITE_TEST_AGENT_LAUNCH_LOG="$launch_log"
+export DOLERITE_TEST_AGENT_INLINE_LOG="$inline_log"
+export DOLERITE_TEST_MISE_LOG="$mise_log"
+export DOLERITE_TEST_MISE_HISTORY="$mise_history"
+export DOLERITE_TEST_STUB_LOG="$stub_log"
+export DOLERITE_TEST_AGENT_TERMINAL_LOG="$terminal_log"
+export DOLERITE_TEST_AGENT_MENU_LOG="$menu_log"
+export DOLERITE_TEST_MUSE_LOGIN_LOG="$muse_login_log"
+export DOLERITE_TEST_CLIPBOARD="$clipboard_log"
+export DOLERITE_PATH="$ROOT"
+export DOLERITE_MISE_CONFIG_PATH="$test_tmp/etc/mise/config.toml"
 
 grok_package="grok"
 omp_package="oh-my-pi"
@@ -154,7 +154,7 @@ ori_package="ori"
 kimi_package="npm:@moonshot-ai/kimi-code"
 qwen_package="qwen"
 dsh_package="npm:@deepseek-ai/dsh"
-# Nomarchy declares a tool with backend options under its bare name; the
+# Dolerite declares a tool with backend options under its bare name; the
 # bracketed package is what a user without the declarations gets.
 mcode_tool="npm:@minimax-ai/code"
 mcode_package="$mcode_tool[allow_builds=better-sqlite3]"
@@ -174,7 +174,7 @@ assert_lazy_stub() {
   local command=$2
 
   : >"$mise_history"
-  "$ROOT/bin/nomarchy-mise-install" "$package" "$command"
+  "$ROOT/bin/dolerite-mise-install" "$package" "$command"
   "$test_home/.local/bin/$command" --version
   mapfile -t mise_calls <"$mise_history"
 
@@ -192,8 +192,8 @@ assert_lazy_stub "$muse_package" muse
 pass "custom agent lazy stubs preserve their mise packages"
 
 source "$ROOT/install/user/mise.sh"
-lazy_config="$ROOT/etc/mise/conf.d/nomarchy-tools.toml"
-[[ -f $lazy_config ]] || fail "Nomarchy ships the system mise config"
+lazy_config="$ROOT/etc/mise/conf.d/dolerite-tools.toml"
+[[ -f $lazy_config ]] || fail "Dolerite ships the system mise config"
 grep -Fx 'locked_scopes = ["project", "global"]' "$lazy_config" >/dev/null ||
   fail "system tools remain installable when the user enables locked mode"
 for tool in "$agy_package" "$grok_package" "$omp_package" "$crush_package" "$cursor_agent_package" "$muse_package"; do
@@ -255,14 +255,14 @@ source "$ROOT/install/user/mise.sh"
 [[ ! -s $stub_log ]] || fail "user setup must not create handwritten mise wrappers"
 pass "user setup leaves ordinary lazy wrappers to mise"
 
-"$ROOT/bin/nomarchy-mise-install" "$muse_package" muse
-"$ROOT/bin/nomarchy-mise-install" "$kimi_package" kimi
-"$ROOT/bin/nomarchy-mise-install" "$cursor_agent_package" cursor-agent
-"$ROOT/bin/nomarchy-mise-install" "$grok_package" grok
-"$ROOT/bin/nomarchy-mise-install" "$omp_package" omp
-"$ROOT/bin/nomarchy-mise-install" "$crush_package" crush
+"$ROOT/bin/dolerite-mise-install" "$muse_package" muse
+"$ROOT/bin/dolerite-mise-install" "$kimi_package" kimi
+"$ROOT/bin/dolerite-mise-install" "$cursor_agent_package" cursor-agent
+"$ROOT/bin/dolerite-mise-install" "$grok_package" grok
+"$ROOT/bin/dolerite-mise-install" "$omp_package" omp
+"$ROOT/bin/dolerite-mise-install" "$crush_package" crush
 touch "$test_home/.local/bin/agy" "$test_home/.local/bin/ori"
-nomarchy-remove-preinstalls >/dev/null
+dolerite-remove-preinstalls >/dev/null
 for command in agy omp ori grok crush cursor-agent muse kimi; do
   [[ ! -e $test_home/.local/bin/$command ]] || fail "Remove Preinstalls deletes the $command lazy stub"
 done
@@ -272,23 +272,23 @@ pass "Remove Preinstalls deletes every optional agent lazy stub"
 # the user's own install.
 touch "$test_home/.local/bin/cursor-agent.official"
 ln -s cursor-agent.official "$test_home/.local/bin/cursor-agent"
-nomarchy-remove-preinstalls >/dev/null
+dolerite-remove-preinstalls >/dev/null
 [[ -L $test_home/.local/bin/cursor-agent ]] || fail "Remove Preinstalls keeps an official Cursor CLI install"
 rm -f "$test_home/.local/bin/cursor-agent" "$test_home/.local/bin/cursor-agent.official"
 pass "Remove Preinstalls keeps an official Cursor CLI install"
 printf '#!/bin/bash\necho user-muse\n' >"$test_home/.local/bin/muse"
 chmod +x "$test_home/.local/bin/muse"
-nomarchy-remove-preinstalls >/dev/null
+dolerite-remove-preinstalls >/dev/null
 [[ $("$test_home/.local/bin/muse") == "user-muse" ]] || fail "Remove Preinstalls deletes a user-managed Muse"
 rm "$test_home/.local/bin/muse"
 pass "Remove Preinstalls keeps a user-managed Muse install"
 
 
-[[ -z $(nomarchy-default-agent) ]] || fail "default agent is unset until one is chosen"
+[[ -z $(dolerite-default-agent) ]] || fail "default agent is unset until one is chosen"
 pass "default agent is unset until one is chosen"
 
 : >"$launch_log"
-if nomarchy-agent >"$test_tmp/no-agent-output" 2>&1; then
+if dolerite-agent >"$test_tmp/no-agent-output" 2>&1; then
   fail "agent launcher refuses to launch without a default"
 fi
 grep -Fq "Choose default agent with" "$test_tmp/no-agent-output" ||
@@ -300,7 +300,7 @@ pass "agent launcher refuses to launch without a default"
 # the keypress look broken. It offers the choice instead.
 : >"$launch_log"
 : >"$menu_log"
-nomarchy-agent --pick
+dolerite-agent --pick
 mapfile -d '' -t menu_args <"$menu_log"
 [[ ${menu_args[*]} == "summon setup.default.agent" ]] ||
   fail "--pick opens the agent defaults menu when none is set"
@@ -308,20 +308,20 @@ mapfile -d '' -t menu_args <"$menu_log"
 pass "--pick opens the agent defaults menu when none is set"
 
 source "$ROOT/default/bash/aliases"
-[[ $(alias a) == "alias a='nomarchy-agent --inline'" ]] ||
+[[ $(alias a) == "alias a='dolerite-agent --inline'" ]] ||
   fail "terminal alias launches the default agent inline"
 pass "terminal alias launches the default agent inline"
 
-grep -Fq 'o.bind("SUPER + SHIFT + CTRL + A", "Agent", "nomarchy-agent --pick")' \
+grep -Fq 'o.bind("SUPER + SHIFT + CTRL + A", "Agent", "dolerite-agent --pick")' \
   "$ROOT/default/hypr/bindings/utilities.lua" ||
   fail "agent launcher has a keyboard shortcut"
 pass "agent launcher has a keyboard shortcut"
 
-cat >"$mock_bin/nomarchy-agent" <<'SH'
+cat >"$mock_bin/dolerite-agent" <<'SH'
 #!/bin/bash
-printf '%s\0' nomarchy-agent "$@" >"$NOMARCHY_TEST_AGENT_OPEN_LOG"
+printf '%s\0' dolerite-agent "$@" >"$DOLERITE_TEST_AGENT_OPEN_LOG"
 SH
-chmod +x "$mock_bin/nomarchy-agent"
+chmod +x "$mock_bin/dolerite-agent"
 hash -r
 
 declare -A expected_agents=(
@@ -403,8 +403,8 @@ for selection in "${!expected_agents[@]}"; do
   expected=${expected_agents[$selection]}
   : >"$agent_open_log"
   : >"$stub_log"
-  NOMARCHY_TEST_AGENT_INSTALLED=true nomarchy-default-agent "$selection"
-  [[ $(nomarchy-default-agent) == $expected ]] || fail "default agent canonicalizes $selection"
+  DOLERITE_TEST_AGENT_INSTALLED=true dolerite-default-agent "$selection"
+  [[ $(dolerite-default-agent) == $expected ]] || fail "default agent canonicalizes $selection"
 
   if [[ $expected == "claude" ]]; then
     grep -qx claude-extension "$stub_log" || fail "Claude selection installs the browser extension"
@@ -421,58 +421,58 @@ for selection in "${!expected_agents[@]}"; do
   esac
 
   mapfile -d '' -t agent_open_args <"$agent_open_log"
-  [[ ${#agent_open_args[@]} == 1 && ${agent_open_args[0]} == "nomarchy-agent" ]] ||
+  [[ ${#agent_open_args[@]} == 1 && ${agent_open_args[0]} == "dolerite-agent" ]] ||
     fail "default agent opens $selection after selecting it"
 done
 pass "default agent selects and opens every supported provider and alias"
-[[ -f $agent_file && ! -e $test_home/.local/state/nomarchy/defaults/agent ]] ||
-  fail "default agent stores its selection in Nomarchy user config"
-pass "default agent stores its selection in Nomarchy user config"
+[[ -f $agent_file && ! -e $test_home/.local/state/dolerite/defaults/agent ]] ||
+  fail "default agent stores its selection in Dolerite user config"
+pass "default agent stores its selection in Dolerite user config"
 
-NOMARCHY_TEST_AGENT_INSTALLED=true nomarchy-default-agent pi
+DOLERITE_TEST_AGENT_INSTALLED=true dolerite-default-agent pi
 : >"$agent_open_log"
-NOMARCHY_TEST_AGENT_INSTALLED=true NOMARCHY_TEST_EXTENSION_FAIL=true nomarchy-default-agent claude >"$test_tmp/extension-failure" 2>&1
-[[ $(nomarchy-default-agent) == "claude" ]] || fail "extension installation failure still selects Claude"
+DOLERITE_TEST_AGENT_INSTALLED=true DOLERITE_TEST_EXTENSION_FAIL=true dolerite-default-agent claude >"$test_tmp/extension-failure" 2>&1
+[[ $(dolerite-default-agent) == "claude" ]] || fail "extension installation failure still selects Claude"
 mapfile -d '' -t agent_open_args <"$agent_open_log"
-[[ ${agent_open_args[*]} == "nomarchy-agent" ]] || fail "extension installation failure still launches Claude"
+[[ ${agent_open_args[*]} == "dolerite-agent" ]] || fail "extension installation failure still launches Claude"
 [[ ! -s $test_tmp/extension-failure ]] || fail "extension installation failure is silent"
 pass "extension installation failure silently continues selecting and launching Claude"
-NOMARCHY_TEST_AGENT_INSTALLED=true nomarchy-default-agent pi
+DOLERITE_TEST_AGENT_INSTALLED=true dolerite-default-agent pi
 : >"$notification_history"
 : >"$agent_open_log"
 : >"$terminal_log"
-nomarchy-default-agent github-copilot
+dolerite-default-agent github-copilot
 mapfile -d '' -t terminal_args <"$terminal_log"
-[[ ${terminal_args[0]} == "nomarchy-default-agent" && ${terminal_args[1]} == "--install" && ${terminal_args[2]} == "copilot" ]] ||
+[[ ${terminal_args[0]} == "dolerite-default-agent" && ${terminal_args[1]} == "--install" && ${terminal_args[2]} == "copilot" ]] ||
   fail "missing agent installation opens in a terminal"
 [[ ! -s $notification_history ]] || fail "missing agent installation skips notifications"
 [[ ! -s $agent_open_log ]] || fail "missing agent installation waits to open the agent"
-[[ $(nomarchy-default-agent) == "pi" ]] || fail "missing agent installation waits to change the selection"
+[[ $(dolerite-default-agent) == "pi" ]] || fail "missing agent installation waits to change the selection"
 
-nomarchy-default-agent --install github-copilot >"$test_tmp/install-output"
+dolerite-default-agent --install github-copilot >"$test_tmp/install-output"
 mapfile -d '' -t mise_args <"$mise_log"
 [[ ${mise_args[0]} == "use" && ${mise_args[1]} == "-g" && ${mise_args[2]} == "copilot" ]] ||
   fail "visible agent installation activates the provider globally through mise"
-[[ $(nomarchy-default-agent) == "copilot" ]] || fail "visible agent installation changes the selection after mise succeeds"
+[[ $(dolerite-default-agent) == "copilot" ]] || fail "visible agent installation changes the selection after mise succeeds"
 [[ ! -s $notification_history ]] || fail "visible agent installation leaves progress to the terminal"
 [[ $(<"$test_tmp/install-output") == $'\033[2J\033[3J\033[H' ]] ||
   fail "visible agent installation clears its terminal before opening the agent"
 mapfile -d '' -t agent_open_args <"$agent_open_log"
-[[ ${#agent_open_args[@]} == 2 && ${agent_open_args[0]} == "nomarchy-agent" && ${agent_open_args[1]} == "--inline" ]] ||
+[[ ${#agent_open_args[@]} == 2 && ${agent_open_args[0]} == "dolerite-agent" && ${agent_open_args[1]} == "--inline" ]] ||
   fail "newly installed agent opens in the installation terminal"
 pass "missing agents install visibly and open in the same terminal"
 
 : >"$notification_history"
 : >"$agent_open_log"
 : >"$terminal_log"
-NOMARCHY_TEST_AGENT_INSTALLED=true nomarchy-default-agent github-copilot
+DOLERITE_TEST_AGENT_INSTALLED=true dolerite-default-agent github-copilot
 [[ ! -s $terminal_log ]] || fail "installed agent selection skips the terminal"
 [[ ! -s $notification_history ]] || fail "installed agent selection skips notifications"
 mapfile -d '' -t mise_args <"$mise_log"
 [[ ${mise_args[0]} == "use" && ${mise_args[1]} == "-g" && ${mise_args[2]} == "copilot" ]] ||
   fail "default agent still activates an installed provider globally through mise"
 mapfile -d '' -t agent_open_args <"$agent_open_log"
-[[ ${#agent_open_args[@]} == 1 && ${agent_open_args[0]} == "nomarchy-agent" ]] ||
+[[ ${#agent_open_args[@]} == 1 && ${agent_open_args[0]} == "dolerite-agent" ]] ||
   fail "installed agent opens in a new terminal after selection"
 pass "installed agents select and open without notifications"
 
@@ -484,12 +484,12 @@ ln -s cursor-agent.official "$test_home/.local/bin/cursor-agent"
 : >"$terminal_log"
 : >"$mise_log"
 : >"$agent_open_log"
-nomarchy-default-agent cursor-agent
+dolerite-default-agent cursor-agent
 [[ ! -s $terminal_log ]] || fail "an official Cursor CLI install needs no install terminal"
 [[ ! -s $mise_log ]] || fail "an official Cursor CLI install is left to itself by mise"
 [[ $(<"$agent_file") == "cursor-agent" ]] || fail "an official Cursor CLI install becomes the default"
 mapfile -d '' -t agent_open_args <"$agent_open_log"
-[[ ${#agent_open_args[@]} == 1 && ${agent_open_args[0]} == "nomarchy-agent" ]] ||
+[[ ${#agent_open_args[@]} == 1 && ${agent_open_args[0]} == "dolerite-agent" ]] ||
   fail "an official Cursor CLI install opens after selection"
 rm -f "$test_home/.local/bin/cursor-agent" "$test_home/.local/bin/cursor-agent.official"
 printf '%s\n' copilot >"$agent_file"
@@ -498,29 +498,29 @@ pass "selecting an official Cursor CLI install skips mise"
 # A file nothing can run is not an install; the wrapper is still wanted.
 touch "$test_home/.local/bin/cursor-agent"
 : >"$terminal_log"
-nomarchy-default-agent cursor-agent
+dolerite-default-agent cursor-agent
 mapfile -d '' -t terminal_args <"$terminal_log"
-[[ ${terminal_args[*]} == "nomarchy-default-agent --install cursor-agent" ]] ||
+[[ ${terminal_args[*]} == "dolerite-default-agent --install cursor-agent" ]] ||
   fail "a dead file at the wrapper's path still installs Cursor CLI"
 rm -f "$test_home/.local/bin/cursor-agent"
 pass "a dead file at the wrapper's path does not pass for an install"
 
 : >"$agent_open_log"
-if nomarchy-default-agent unsupported >"$test_tmp/invalid-output" 2>&1; then
+if dolerite-default-agent unsupported >"$test_tmp/invalid-output" 2>&1; then
   fail "default agent rejects unsupported providers"
 fi
-grep -F "Usage: nomarchy-default-agent" "$test_tmp/invalid-output" >/dev/null ||
+grep -F "Usage: dolerite-default-agent" "$test_tmp/invalid-output" >/dev/null ||
   fail "default agent explains supported providers"
-[[ $(nomarchy-default-agent) == "copilot" ]] || fail "invalid selection preserves the current default agent"
+[[ $(dolerite-default-agent) == "copilot" ]] || fail "invalid selection preserves the current default agent"
 [[ ! -s $agent_open_log ]] || fail "invalid selection does not open an agent"
 pass "default agent rejects unsupported providers without changing the selection"
 
 : >"$notification_history"
 : >"$agent_open_log"
-if NOMARCHY_TEST_MISE_FAIL=true nomarchy-default-agent --install codex >"$test_tmp/install-failure-output" 2>&1; then
+if DOLERITE_TEST_MISE_FAIL=true dolerite-default-agent --install codex >"$test_tmp/install-failure-output" 2>&1; then
   fail "default agent rejects a failed mise installation"
 fi
-[[ $(nomarchy-default-agent) == "copilot" ]] || fail "failed installation preserves the current default agent"
+[[ $(dolerite-default-agent) == "copilot" ]] || fail "failed installation preserves the current default agent"
 grep -F "Could not install Codex with mise" "$test_tmp/install-failure-output" >/dev/null ||
   fail "default agent reports a failed mise installation in the terminal"
 [[ ! -s $notification_history ]] || fail "failed visible agent installation skips notifications"
@@ -529,10 +529,10 @@ pass "default agent opens only after mise installs the provider"
 
 : >"$notification_history"
 : >"$agent_open_log"
-if NOMARCHY_TEST_AGENT_INSTALLED=true NOMARCHY_TEST_MISE_FAIL=true nomarchy-default-agent codex >"$test_tmp/setup-failure-output" 2>&1; then
+if DOLERITE_TEST_AGENT_INSTALLED=true DOLERITE_TEST_MISE_FAIL=true dolerite-default-agent codex >"$test_tmp/setup-failure-output" 2>&1; then
   fail "default agent rejects a failed mise activation"
 fi
-[[ $(nomarchy-default-agent) == "copilot" ]] || fail "failed activation preserves the current default agent"
+[[ $(dolerite-default-agent) == "copilot" ]] || fail "failed activation preserves the current default agent"
 grep -F "Could not set Codex as the default coding agent" "$test_tmp/setup-failure-output" >/dev/null ||
   fail "default agent reports a failed activation for an installed provider"
 [[ ! -s $notification_history ]] || fail "failed activation skips notifications"
@@ -543,47 +543,47 @@ pass "default agent reports mise failures without notifications"
 : >"$notification_history"
 : >"$agent_open_log"
 : >"$terminal_log"
-nomarchy-default-agent muse
+dolerite-default-agent muse
 mapfile -d '' -t terminal_args <"$terminal_log"
-[[ ${terminal_args[0]} == "nomarchy-default-agent" && ${terminal_args[1]} == "--install" && ${terminal_args[2]} == "muse" ]] ||
+[[ ${terminal_args[0]} == "dolerite-default-agent" && ${terminal_args[1]} == "--install" && ${terminal_args[2]} == "muse" ]] ||
   fail "missing Muse installation opens in a terminal"
 [[ ! -s $notification_history ]] || fail "missing Muse installation skips notifications"
 [[ ! -s $agent_open_log ]] || fail "missing Muse installation waits to open the agent"
-[[ $(nomarchy-default-agent) == "copilot" ]] || fail "missing Muse installation waits to change the selection"
+[[ $(dolerite-default-agent) == "copilot" ]] || fail "missing Muse installation waits to change the selection"
 
-if NOMARCHY_TEST_MISE_FAIL=true nomarchy-default-agent --install muse >"$test_tmp/muse-install-failure-output" 2>&1; then
+if DOLERITE_TEST_MISE_FAIL=true dolerite-default-agent --install muse >"$test_tmp/muse-install-failure-output" 2>&1; then
   fail "missing Muse rejects a failed mise installation"
 fi
-[[ $(nomarchy-default-agent) == "copilot" ]] || fail "failed Muse installation preserves the current default"
+[[ $(dolerite-default-agent) == "copilot" ]] || fail "failed Muse installation preserves the current default"
 [[ ! -s $muse_login_log && ! -s $agent_open_log ]] || fail "failed Muse installation skips login and launch"
 grep -F "Could not install Muse Code with mise" "$test_tmp/muse-install-failure-output" >/dev/null ||
   fail "failed Muse installation identifies mise"
 pass "failed Muse mise installation preserves the selection and skips login"
 
-# Without Nomarchy's declarations nothing declares Muse, so selecting it adds it
+# Without Dolerite's declarations nothing declares Muse, so selecting it adds it
 # to the user's config.
 : >"$mise_history"
-nomarchy-default-agent --install muse >/dev/null
+dolerite-default-agent --install muse >/dev/null
 grep -Fx "use -g $muse_package" "$mise_history" >/dev/null ||
   fail "Muse selection adds Muse to the user config when no system config declares it"
 rm -f "$agent_file"
 
 # mise skips the declarations for a user who removed the preinstalls, so the
 # same applies.
-mkdir -p "$(dirname "$NOMARCHY_MISE_CONFIG_PATH")" "$test_home/.config/mise"
-cp "$ROOT/etc/mise/conf.d/nomarchy-tools.toml" "$NOMARCHY_MISE_CONFIG_PATH"
-printf 'ignored_config_paths = ["%s"]\n' "$NOMARCHY_MISE_CONFIG_PATH" >"$test_home/.config/mise/miserc.toml"
+mkdir -p "$(dirname "$DOLERITE_MISE_CONFIG_PATH")" "$test_home/.config/mise"
+cp "$ROOT/etc/mise/conf.d/dolerite-tools.toml" "$DOLERITE_MISE_CONFIG_PATH"
+printf 'ignored_config_paths = ["%s"]\n' "$DOLERITE_MISE_CONFIG_PATH" >"$test_home/.config/mise/miserc.toml"
 : >"$mise_history"
-nomarchy-default-agent --install muse >/dev/null
+dolerite-default-agent --install muse >/dev/null
 grep -Fx "use -g $muse_package" "$mise_history" >/dev/null ||
   fail "Muse selection adds Muse to the user config after Remove Preinstalls"
 # Every DSH release is a prerelease, which `mise use` skips unless told otherwise.
 : >"$mise_history"
-nomarchy-default-agent --install dsh >/dev/null
+dolerite-default-agent --install dsh >/dev/null
 grep -Fx "prereleases=true use -g $dsh_package" "$mise_history" >/dev/null ||
   fail "DSH selection lets mise pick a prerelease after Remove Preinstalls"
 : >"$mise_history"
-nomarchy-default-agent --install kilo >/dev/null
+dolerite-default-agent --install kilo >/dev/null
 grep -q '^prereleases=' "$mise_history" && fail "other agents install only stable releases after Remove Preinstalls"
 # An npm-backed agent brings node along here too, since node may still be
 # declared without being installed; Muse isn't npm-backed and doesn't.
@@ -592,21 +592,21 @@ kilo_line=$(grep -nFx "use -g $kilo_package" "$mise_history" | cut -d: -f1)
 [[ -n $node_line && -n $kilo_line ]] && (( node_line < kilo_line )) ||
   fail "an npm-backed agent installs node before it after Remove Preinstalls"
 : >"$mise_history"
-nomarchy-default-agent --install muse >/dev/null
+dolerite-default-agent --install muse >/dev/null
 grep -qx "install node" "$mise_history" && fail "an agent that isn't npm-backed installs no node after Remove Preinstalls"
 rm -f "$agent_file" "$test_home/.config/mise/miserc.toml"
 
-# With Nomarchy's system config, installing is enough; the user config stays alone.
+# With Dolerite's system config, installing is enough; the user config stays alone.
 : >"$mise_history"
 : >"$stub_log"
-nomarchy-default-agent --install muse >"$test_tmp/muse-install-output"
+dolerite-default-agent --install muse >"$test_tmp/muse-install-output"
 grep -Fx "install $muse_package" "$mise_history" >/dev/null || fail "visible Muse installation uses the registry shorthand"
 grep -q '^use ' "$mise_history" && fail "Muse selection leaves the user config alone when the system config declares it"
 [[ ! -s $stub_log ]] || fail "Muse selection recreates its preinstalled wrapper"
 [[ ! -s $muse_login_log ]] || fail "Muse selection runs a separate login flow"
-[[ $(nomarchy-default-agent) == "muse" ]] || fail "visible Muse installation changes the selection"
+[[ $(dolerite-default-agent) == "muse" ]] || fail "visible Muse installation changes the selection"
 mapfile -d '' -t agent_open_args <"$agent_open_log"
-[[ ${#agent_open_args[@]} == 2 && ${agent_open_args[0]} == "nomarchy-agent" && ${agent_open_args[1]} == "--inline" ]] ||
+[[ ${#agent_open_args[@]} == 2 && ${agent_open_args[0]} == "dolerite-agent" && ${agent_open_args[1]} == "--inline" ]] ||
   fail "newly installed Muse opens in the installation terminal"
 pass "Muse installs visibly through mise and opens directly"
 
@@ -616,60 +616,60 @@ for agent in qwen dsh mcode kiro-cli freebuff kilo devin amp commandcode; do
   package_var="${agent//-/_}_package"
   declared_tool=${!tool_var:-${!package_var}}
   : >"$mise_history"
-  nomarchy-default-agent --install "$agent" >/dev/null
+  dolerite-default-agent --install "$agent" >/dev/null
   # npm-backed agents bring node along, which a fresh machine doesn't have yet.
   case "$agent" in
   kiro-cli | devin) expected_install="install $declared_tool" ;;
   *) expected_install="install node $declared_tool" ;;
   esac
-  grep -Fx "$expected_install" "$mise_history" >/dev/null || fail "visible $agent installation installs Nomarchy's declaration (expected: $expected_install)"
+  grep -Fx "$expected_install" "$mise_history" >/dev/null || fail "visible $agent installation installs Dolerite's declaration (expected: $expected_install)"
   : >"$mise_history"
-  NOMARCHY_TEST_AGENT_INSTALLED=true nomarchy-default-agent "$agent" >/dev/null
-  grep -Fx "where $declared_tool" "$mise_history" >/dev/null || fail "$agent selection looks for Nomarchy's declaration"
+  DOLERITE_TEST_AGENT_INSTALLED=true dolerite-default-agent "$agent" >/dev/null
+  grep -Fx "where $declared_tool" "$mise_history" >/dev/null || fail "$agent selection looks for Dolerite's declaration"
   grep -q '^use ' "$mise_history" && fail "$agent selection leaves the user config alone when the system config declares it"
-  [[ $(nomarchy-default-agent) == "$agent" ]] || fail "visible $agent installation changes the selection"
+  [[ $(dolerite-default-agent) == "$agent" ]] || fail "visible $agent installation changes the selection"
 done
 printf '%s\n' "$saved_agent" >"$agent_file"
-pass "the added agents install through Nomarchy's mise declarations"
+pass "the added agents install through Dolerite's mise declarations"
 
 : >"$terminal_log"
 : >"$muse_login_log"
 : >"$agent_open_log"
-NOMARCHY_TEST_AGENT_INSTALLED=true nomarchy-default-agent muse-code
+DOLERITE_TEST_AGENT_INSTALLED=true dolerite-default-agent muse-code
 [[ ! -s $terminal_log ]] || fail "installed Muse selection skips the terminal"
 [[ ! -s $muse_login_log ]] || fail "installed Muse selection skips the login"
-[[ $(nomarchy-default-agent) == "muse" ]] || fail "default agent canonicalizes muse-code"
+[[ $(dolerite-default-agent) == "muse" ]] || fail "default agent canonicalizes muse-code"
 mapfile -d '' -t agent_open_args <"$agent_open_log"
-[[ ${#agent_open_args[@]} == 1 && ${agent_open_args[0]} == "nomarchy-agent" ]] ||
+[[ ${#agent_open_args[@]} == 1 && ${agent_open_args[0]} == "dolerite-agent" ]] ||
   fail "installed Muse opens in a new terminal after selection"
 pass "installed Muse selects and opens directly"
 
-NOMARCHY_TEST_AGENT_INSTALLED=true nomarchy-default-agent pi
+DOLERITE_TEST_AGENT_INSTALLED=true dolerite-default-agent pi
 : >"$agent_open_log"
-if NOMARCHY_TEST_AGENT_INSTALLED=true NOMARCHY_TEST_MISE_FAIL=true nomarchy-default-agent musecode >"$test_tmp/muse-failure-output" 2>&1; then
+if DOLERITE_TEST_AGENT_INSTALLED=true DOLERITE_TEST_MISE_FAIL=true dolerite-default-agent musecode >"$test_tmp/muse-failure-output" 2>&1; then
   fail "default agent rejects a failed Muse activation"
 fi
-[[ $(nomarchy-default-agent) == "pi" ]] || fail "failed Muse activation preserves the current default agent"
+[[ $(dolerite-default-agent) == "pi" ]] || fail "failed Muse activation preserves the current default agent"
 grep -F "Could not set Muse Code as the default coding agent" "$test_tmp/muse-failure-output" >/dev/null ||
   fail "default agent reports a failed Muse activation"
 [[ ! -s $agent_open_log ]] || fail "failed Muse activation does not open an agent"
 pass "default agent reports Muse mise failures without changing the selection"
 
 # A manually installed launcher belongs to the user; selecting it must not
-# install a second copy or replace it with the Nomarchy wrapper.
+# install a second copy or replace it with the Dolerite wrapper.
 printf '#!/bin/bash\necho user-muse\n' >"$test_home/.local/bin/muse"
 chmod +x "$test_home/.local/bin/muse"
 : >"$mise_history"
 : >"$stub_log"
 : >"$terminal_log"
-nomarchy-default-agent muse
-[[ $(nomarchy-default-agent) == "muse" ]] || fail "a user-installed Muse can be selected"
+dolerite-default-agent muse
+[[ $(dolerite-default-agent) == "muse" ]] || fail "a user-installed Muse can be selected"
 [[ ! -s $mise_history && ! -s $stub_log && ! -s $terminal_log ]] || fail "a user-installed Muse skips installation and wrapper creation"
 [[ $("$test_home/.local/bin/muse") == "user-muse" ]] || fail "a user-installed Muse is preserved"
 rm "$test_home/.local/bin/muse"
 pass "selecting a user-installed Muse preserves its launcher"
 
-rm "$mock_bin/nomarchy-agent"
+rm "$mock_bin/dolerite-agent"
 hash -r
 
 assert_launched() {
@@ -678,7 +678,7 @@ assert_launched() {
   shift 2
   # Every agent window launches under the same app-id, whichever agent is
   # default, so window rules and themes see one class for all of them.
-  local expected=(--app-id=org.nomarchy.agent "$@")
+  local expected=(--app-id=org.dolerite.agent "$@")
 
   mapfile -d '' -t actual <"$launch_log"
 
@@ -698,7 +698,7 @@ assert_launch() {
   shift
 
   printf '%s\n' "$agent" >"$agent_file"
-  nomarchy-agent-prompt "Review this" project
+  dolerite-agent-prompt "Review this" project
   assert_launched "$agent" "forwards the interactive prompt" "$@"
 }
 
@@ -707,7 +707,7 @@ assert_bypass() {
   shift
 
   printf '%s\n' "$agent" >"$agent_file"
-  nomarchy-agent
+  dolerite-agent
   assert_launched "$agent" "skips permission prompts" "$@"
 }
 
@@ -715,11 +715,11 @@ assert_launch pi pi "Review this project"
 assert_launch omp omp --auto-approve -- "Review this project"
 assert_launch opencode opencode --auto --prompt "Review this project"
 assert_launch ori ori code --interactive --prompt "Review this project"
-assert_launch claude env -u CLAUDE_CONFIG_DIR NOMARCHY_AGENT_CLAUDE_HOME= claude --permission-mode auto -- "Review this project"
-assert_launch codex env -u CODEX_HOME NOMARCHY_AGENT_CODEX_HOME= codex --approve-for-me -- "Review this project"
+assert_launch claude env -u CLAUDE_CONFIG_DIR DOLERITE_AGENT_CLAUDE_HOME= claude --permission-mode auto -- "Review this project"
+assert_launch codex env -u CODEX_HOME DOLERITE_AGENT_CODEX_HOME= codex --approve-for-me -- "Review this project"
 assert_launch muse muse --approval-mode never -- "Review this project"
 assert_launch crush crush run "Review this project"
-assert_launch grok env -u GROK_HOME NOMARCHY_AGENT_GROK_HOME= grok --permission-mode bypassPermissions -- "Review this project"
+assert_launch grok env -u GROK_HOME DOLERITE_AGENT_GROK_HOME= grok --permission-mode bypassPermissions -- "Review this project"
 assert_launch cursor-agent cursor-agent --yolo --trust agent -- "Review this project"
 assert_launch hermes env -u HERMES_SESSION_SOURCE hermes chat --yolo --tui "--query=Review this project"
 assert_launch agy agy --dangerously-skip-permissions --prompt-interactive "Review this project"
@@ -727,13 +727,13 @@ assert_launch copilot copilot --allow-all --interactive "Review this project"
 assert_launch kimi kimi --prompt "Review this project"
 assert_launch qwen qwen --yolo "--prompt-interactive=Review this project"
 printf '%s\n' qwen >"$agent_file"
-nomarchy-agent-prompt '-n --help; echo literal'
+dolerite-agent-prompt '-n --help; echo literal'
 assert_launched qwen "keeps an option-like prompt literal" qwen --yolo "--prompt-interactive=-n --help; echo literal"
 # DSH's browser UI takes no prompt, and its headless profile would run one with
 # full access in a window that closes with the answer.
 : >"$notification_history"
 printf '%s\n' dsh >"$agent_file"
-nomarchy-agent-prompt '-n --help; echo literal'
+dolerite-agent-prompt '-n --help; echo literal'
 assert_launched dsh "opens its browser UI for a prompt" env DSH_PERMISSION_MODE=danger-full-access dsh web
 [[ $(<"$clipboard_log") == '-n --help; echo literal' ]] || fail "DSH launcher puts the prompt on the clipboard"
 mapfile -d '' -t notification_args <"$notification_history"
@@ -753,13 +753,13 @@ pass "agent launcher adapts initial prompts for every supported agent"
 
 literal_muse_prompt=$'--disable-sandbox !Crash {$(touch must-not-run)}\ntrailing\\ '
 printf '%s\n' "muse" >"$agent_file"
-nomarchy-agent-prompt "$literal_muse_prompt"
+dolerite-agent-prompt "$literal_muse_prompt"
 assert_launched muse "separates prompt text from options" muse --approval-mode never -- "$literal_muse_prompt"
 pass "Muse receives option-like prompts as one literal argument"
 
 literal_hermes_prompt=$' --help !Crash /quit {$(touch must-not-run)}\ntrailing\\ '
 printf '%s\n' "hermes" >"$agent_file"
-nomarchy-agent-prompt "$literal_hermes_prompt"
+dolerite-agent-prompt "$literal_hermes_prompt"
 assert_launched hermes "binds its literal initial prompt" env -u HERMES_SESSION_SOURCE \
   hermes chat --yolo --tui "--query=$literal_hermes_prompt"
 pass "Hermes receives prompted launches as one literal query argument"
@@ -768,11 +768,11 @@ assert_bypass pi pi
 assert_bypass omp omp --auto-approve
 assert_bypass opencode opencode --auto
 assert_bypass ori ori code
-assert_bypass claude env -u CLAUDE_CONFIG_DIR NOMARCHY_AGENT_CLAUDE_HOME= claude --permission-mode auto
-assert_bypass codex env -u CODEX_HOME NOMARCHY_AGENT_CODEX_HOME= codex --approve-for-me
+assert_bypass claude env -u CLAUDE_CONFIG_DIR DOLERITE_AGENT_CLAUDE_HOME= claude --permission-mode auto
+assert_bypass codex env -u CODEX_HOME DOLERITE_AGENT_CODEX_HOME= codex --approve-for-me
 assert_bypass muse muse --approval-mode never
 assert_bypass crush crush --yolo
-assert_bypass grok env -u GROK_HOME NOMARCHY_AGENT_GROK_HOME= grok --permission-mode bypassPermissions
+assert_bypass grok env -u GROK_HOME DOLERITE_AGENT_GROK_HOME= grok --permission-mode bypassPermissions
 assert_bypass cursor-agent cursor-agent --yolo --trust
 assert_bypass hermes hermes --yolo
 assert_bypass agy agy --dangerously-skip-permissions
@@ -793,13 +793,13 @@ assert_bypass commandcode commandcode --yolo
 pass "agent launcher skips permission prompts for every supported agent"
 
 printf '%s\n' "opencode" >"$agent_file"
-nomarchy-agent
+dolerite-agent
 mapfile -d '' -t launch_args <"$launch_log"
-[[ ${launch_args[*]} == "--app-id=org.nomarchy.agent opencode --auto" ]] ||
+[[ ${launch_args[*]} == "--app-id=org.dolerite.agent opencode --auto" ]] ||
   fail "agent launcher starts the selected agent without an initial prompt"
 pass "agent launcher starts the selected agent without an initial prompt"
 
-nomarchy-agent-prompt --inline "Review this project"
+dolerite-agent-prompt --inline "Review this project"
 mapfile -d '' -t inline_args <"$inline_log"
 [[ ${inline_args[*]} == "opencode --auto --prompt Review this project" ]] ||
   fail "inline agent launcher runs in the current terminal"
@@ -808,38 +808,38 @@ pass "inline agent launcher runs in the current terminal"
 # The prompt route exists so the router can tell a prompt from a subcommand, so
 # cover the public routes and not only the binaries behind them.
 : >"$launch_log"
-nomarchy agent
+dolerite agent
 mapfile -d '' -t launch_args <"$launch_log"
-[[ ${launch_args[*]} == "--app-id=org.nomarchy.agent opencode --auto" ]] ||
-  fail "nomarchy agent routes to the launcher"
+[[ ${launch_args[*]} == "--app-id=org.dolerite.agent opencode --auto" ]] ||
+  fail "dolerite agent routes to the launcher"
 
 # With an agent chosen there is nothing to pick, so the keybinding launches.
 : >"$launch_log"
 : >"$menu_log"
-nomarchy-agent --pick
+dolerite-agent --pick
 mapfile -d '' -t launch_args <"$launch_log"
-[[ ${launch_args[*]} == "--app-id=org.nomarchy.agent opencode --auto" ]] ||
+[[ ${launch_args[*]} == "--app-id=org.dolerite.agent opencode --auto" ]] ||
   fail "--pick launches once an agent is chosen"
 [[ ! -s $menu_log ]] || fail "--pick opens no menu once an agent is chosen"
 pass "--pick launches once an agent is chosen"
 
 : >"$launch_log"
-nomarchy agent prompt "Review this project"
+dolerite agent prompt "Review this project"
 mapfile -d '' -t launch_args <"$launch_log"
-[[ ${launch_args[*]} == "--app-id=org.nomarchy.agent opencode --auto --prompt Review this project" ]] ||
-  fail "nomarchy agent prompt routes the prompt to the launcher"
+[[ ${launch_args[*]} == "--app-id=org.dolerite.agent opencode --auto --prompt Review this project" ]] ||
+  fail "dolerite agent prompt routes the prompt to the launcher"
 
 : >"$launch_log"
-if nomarchy agent Review this project >"$test_tmp/positional-output" 2>&1; then
-  fail "nomarchy agent rejects a positional prompt"
+if dolerite agent Review this project >"$test_tmp/positional-output" 2>&1; then
+  fail "dolerite agent rejects a positional prompt"
 fi
-grep -F "nomarchy agent prompt" "$test_tmp/positional-output" >/dev/null ||
-  fail "nomarchy agent points a positional prompt at the prompt route"
-[[ ! -s $launch_log ]] || fail "nomarchy agent starts nothing for a positional prompt"
-pass "nomarchy agent keeps prompts on the prompt route"
+grep -F "dolerite agent prompt" "$test_tmp/positional-output" >/dev/null ||
+  fail "dolerite agent points a positional prompt at the prompt route"
+[[ ! -s $launch_log ]] || fail "dolerite agent starts nothing for a positional prompt"
+pass "dolerite agent keeps prompts on the prompt route"
 
 printf '%s\n' "missing" >"$agent_file"
-if NOMARCHY_TEST_MISSING_COMMAND=missing nomarchy-agent >"$test_tmp/missing-output" 2>&1; then
+if DOLERITE_TEST_MISSING_COMMAND=missing dolerite-agent >"$test_tmp/missing-output" 2>&1; then
   fail "agent launcher rejects a missing default command"
 fi
 grep -F "missing is not installed" "$test_tmp/missing-output" >/dev/null ||
@@ -847,65 +847,65 @@ grep -F "missing is not installed" "$test_tmp/missing-output" >/dev/null ||
 pass "agent launcher reports a missing default command"
 
 # OpenClaw is its own self-updating runtime, not mise's: choosing it must route
-# through nomarchy-install-openclaw-cli and never touch a mise environment.
+# through dolerite-install-openclaw-cli and never touch a mise environment.
 # openclaw-cli-test.sh covers the installer itself.
-cat >"$mock_bin/nomarchy-install-openclaw-cli" <<'SH'
+cat >"$mock_bin/dolerite-install-openclaw-cli" <<'SH'
 #!/bin/bash
 if [[ $1 == "--check" ]]; then
-  [[ ${NOMARCHY_TEST_OPENCLAW_INSTALLED:-false} == "true" ]]
+  [[ ${DOLERITE_TEST_OPENCLAW_INSTALLED:-false} == "true" ]]
 else
-  printf '%s\n' "install-openclaw-cli $*" >>"$NOMARCHY_TEST_STUB_LOG"
+  printf '%s\n' "install-openclaw-cli $*" >>"$DOLERITE_TEST_STUB_LOG"
 fi
 SH
-cat >"$mock_bin/nomarchy-launch-openclaw" <<'SH'
+cat >"$mock_bin/dolerite-launch-openclaw" <<'SH'
 #!/bin/bash
-printf '%s\0' nomarchy-launch-openclaw "$@" >"$NOMARCHY_TEST_AGENT_INLINE_LOG"
+printf '%s\0' dolerite-launch-openclaw "$@" >"$DOLERITE_TEST_AGENT_INLINE_LOG"
 SH
 cat >"$mock_bin/openclaw" <<'SH'
 #!/bin/bash
 exit 0
 SH
-chmod +x "$mock_bin/nomarchy-install-openclaw-cli" \
-  "$mock_bin/nomarchy-launch-openclaw" "$mock_bin/openclaw"
+chmod +x "$mock_bin/dolerite-install-openclaw-cli" \
+  "$mock_bin/dolerite-launch-openclaw" "$mock_bin/openclaw"
 
 : >"$launch_log"
 : >"$terminal_log"
 : >"$mise_history"
-NOMARCHY_TEST_OPENCLAW_INSTALLED=true nomarchy-default-agent openclaw
+DOLERITE_TEST_OPENCLAW_INSTALLED=true dolerite-default-agent openclaw
 read -r chosen <"$agent_file"
 [[ $chosen == openclaw ]] || fail "choosing OpenClaw records it as the default agent"
 mapfile -d '' -t launch_args <"$launch_log"
-[[ ${launch_args[*]} == "--app-id=org.nomarchy.agent nomarchy-launch-openclaw --tui" ]] ||
+[[ ${launch_args[*]} == "--app-id=org.dolerite.agent dolerite-launch-openclaw --tui" ]] ||
   fail "choosing OpenClaw launches its terminal UI"
 [[ ! -s $terminal_log ]] || fail "an installed OpenClaw needs no install terminal"
 ! grep -q 'use -g openclaw' "$mise_history" || fail "OpenClaw never installs through mise"
 pass "choosing OpenClaw uses its runtime and launches its terminal UI"
 
 : >"$terminal_log"
-NOMARCHY_TEST_OPENCLAW_INSTALLED=false nomarchy-default-agent openclaw
+DOLERITE_TEST_OPENCLAW_INSTALLED=false dolerite-default-agent openclaw
 mapfile -d '' -t terminal_args <"$terminal_log"
-[[ ${terminal_args[*]} == "nomarchy-default-agent --install openclaw" ]] ||
+[[ ${terminal_args[*]} == "dolerite-default-agent --install openclaw" ]] ||
   fail "a missing OpenClaw routes through the install terminal"
 pass "a missing OpenClaw routes through the install terminal"
 
 : >"$stub_log"
 : >"$inline_log"
-NOMARCHY_TEST_OPENCLAW_INSTALLED=false nomarchy-default-agent --install openclaw >/dev/null
+DOLERITE_TEST_OPENCLAW_INSTALLED=false dolerite-default-agent --install openclaw >/dev/null
 grep -Fx "install-openclaw-cli --now" "$stub_log" >/dev/null ||
   fail "installing OpenClaw as default agent sets up its runtime"
 mapfile -d '' -t inline_args <"$inline_log"
-[[ ${inline_args[*]} == "nomarchy-launch-openclaw --tui" ]] ||
+[[ ${inline_args[*]} == "dolerite-launch-openclaw --tui" ]] ||
   fail "installing OpenClaw as default agent hands over to its terminal UI"
 pass "installing OpenClaw as default agent sets up its runtime"
 
 : >"$launch_log"
-nomarchy agent prompt "Review this project"
+dolerite agent prompt "Review this project"
 mapfile -d '' -t launch_args <"$launch_log"
 # Element-wise: the prompt must travel as one argv entry, which a space-joined
 # comparison could not tell apart from a prompt split into words.
 [[ ${#launch_args[@]} == 5 &&
-  ${launch_args[0]} == "--app-id=org.nomarchy.agent" &&
-  ${launch_args[1]} == "nomarchy-launch-openclaw" &&
+  ${launch_args[0]} == "--app-id=org.dolerite.agent" &&
+  ${launch_args[1]} == "dolerite-launch-openclaw" &&
   ${launch_args[2]} == "--tui" &&
   ${launch_args[3]} == "--message" &&
   ${launch_args[4]} == "Review this project" ]] ||
@@ -914,19 +914,19 @@ pass "OpenClaw receives prompts through --message"
 
 # With the package and no openclaw command, the launcher sets OpenClaw up, so
 # the agent hands over to it rather than calling OpenClaw missing.
-cat >"$mock_bin/nomarchy-pkg-present" <<'SH'
+cat >"$mock_bin/dolerite-pkg-present" <<'SH'
 #!/bin/bash
-[[ " ${NOMARCHY_TEST_PACKAGES:-} " == *" $1 "* ]]
+[[ " ${DOLERITE_TEST_PACKAGES:-} " == *" $1 "* ]]
 SH
-chmod +x "$mock_bin/nomarchy-pkg-present"
+chmod +x "$mock_bin/dolerite-pkg-present"
 : >"$launch_log"
-NOMARCHY_TEST_MISSING_COMMAND=openclaw NOMARCHY_TEST_PACKAGES=openclaw nomarchy-agent >/dev/null 2>&1 ||
+DOLERITE_TEST_MISSING_COMMAND=openclaw DOLERITE_TEST_PACKAGES=openclaw dolerite-agent >/dev/null 2>&1 ||
   fail "OpenClaw's agent launches with the package and no command yet"
 mapfile -d '' -t launch_args <"$launch_log"
-[[ ${launch_args[*]} == "--app-id=org.nomarchy.agent nomarchy-launch-openclaw --tui" ]] ||
+[[ ${launch_args[*]} == "--app-id=org.dolerite.agent dolerite-launch-openclaw --tui" ]] ||
   fail "OpenClaw's agent hands a missing command to its launcher when the package is there" "argv: ${launch_args[*]}"
 : >"$launch_log"
-if NOMARCHY_TEST_MISSING_COMMAND=openclaw NOMARCHY_TEST_PACKAGES= nomarchy-agent >/dev/null 2>&1; then
+if DOLERITE_TEST_MISSING_COMMAND=openclaw DOLERITE_TEST_PACKAGES= dolerite-agent >/dev/null 2>&1; then
   fail "OpenClaw's agent without the package is still missing"
 fi
 [[ ! -s $launch_log ]] || fail "OpenClaw's agent without the package starts nothing"
@@ -942,18 +942,18 @@ for agent in cursor-agent muse claude kiro-cli devin amp dsh hermes; do
   printf '#!/bin/bash\nprintf "lazy shim %s\\n"\n' "$agent" >"$lazy_shims/$agent"
   chmod +x "$test_home/.local/bin/$agent" "$lazy_shims/$agent"
   printf '%s\n' "$agent" >"$agent_file"
-  output=$(PATH="$lazy_shims:$PATH" "$ROOT/bin/nomarchy-agent" --inline)
+  output=$(PATH="$lazy_shims:$PATH" "$ROOT/bin/dolerite-agent" --inline)
   [[ $output == "official $agent" ]] || fail "agent launcher preserves the user-installed $agent ahead of a mise shim"
-  output=$(PATH="$lazy_shims:$PATH" nomarchy-agent-prompt --inline "Review this project")
+  output=$(PATH="$lazy_shims:$PATH" dolerite-agent-prompt --inline "Review this project")
   [[ $output == "official $agent" ]] || fail "prompted agent launcher preserves the user-installed $agent ahead of a mise shim"
   # Once mise has its own copy installed, a terminal runs that one, so the
   # launcher does too rather than a leftover install in ~/.local/bin.
-  output=$(NOMARCHY_TEST_AGENT_INSTALLED=true PATH="$lazy_shims:$PATH" "$ROOT/bin/nomarchy-agent" --inline)
+  output=$(DOLERITE_TEST_AGENT_INSTALLED=true PATH="$lazy_shims:$PATH" "$ROOT/bin/dolerite-agent" --inline)
   [[ $output == "lazy shim $agent" ]] || fail "agent launcher runs mise's installed $agent over a leftover ~/.local/bin copy"
   # An older wrapper set its variable on the install line; it is still a
   # wrapper, not the user's own install.
   printf '#!/bin/bash\nMISE_MINIMUM_RELEASE_AGE=0 mise use -g --quiet "%s" || exit 1\nprintf "old wrapper %s\\n"\n' "$agent" "$agent" >"$test_home/.local/bin/$agent"
-  output=$(PATH="$lazy_shims:$PATH" "$ROOT/bin/nomarchy-agent" --inline)
+  output=$(PATH="$lazy_shims:$PATH" "$ROOT/bin/dolerite-agent" --inline)
   [[ $output == "lazy shim $agent" ]] || fail "agent launcher treats an older one-line mise wrapper for $agent as a wrapper"
   rm "$test_home/.local/bin/$agent" "$lazy_shims/$agent"
 done

@@ -1,0 +1,19 @@
+# Runs the hardware setup an image build deferred, on the machine it was built
+# for, before owner setup and the login screen. Armed with its queue by
+# dolerite-apply-hardware during the build (install/helpers/image-target.sh);
+# retried on every boot until the queue is empty, then it disables itself (the
+# unit file stays; with no queue left it no longer runs).
+[Unit]
+Description=Dolerite first-boot hardware setup deferred from the image build
+ConditionPathExists=|/var/lib/dolerite/image/deferred-steps
+Before=dolerite-provision-owner.service display-manager.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/dolerite-provision-hardware
+TimeoutStartSec=infinity
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

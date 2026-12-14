@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "idle": {
+    "screensaver": 150,
+    "lock": 300
+  },
+  "bar": {
+    "position": "top",
+    "background": "opaque",
+    "layout": {
+      "left": [
+        {
+          "id": "dolerite.menu"
+        },
+        {
+          "id": "dolerite.workspaces"
+        }
+      ],
+      "centerBegin": [
+        {
+          "id": "dolerite.indicators"
+        }
+      ],
+      "center": [
+        {
+          "id": "dolerite.clock",
+          "format": "dddd HH:mm",
+          "formatAlt": "d MMMM 'W'ww yyyy",
+          "verticalFormat": "HH\n\u2014\nmm"
+        }
+      ],
+      "centerEnd": [
+        {
+          "id": "dolerite.elsewhen"
+        },
+        {
+          "id": "dolerite.weather"
+        },
+        {
+          "id": "dolerite.system-update"
+        }
+      ],
+      "right": [
+        {
+          "id": "dolerite.tray"
+        },
+        {
+          "id": "dolerite.keyboard-layout"
+        },
+        {
+          "id": "dolerite.agents"
+        },
+        {
+          "id": "dolerite.bluetooth"
+        },
+        {
+          "id": "dolerite.network"
+        },
+        {
+          "id": "dolerite.audio"
+        },
+        {
+          "id": "dolerite.monitor"
+        },
+        {
+          "id": "dolerite.power"
+        }
+      ]
+    }
+  },
+  "dock": {
+    "position": "bottom",
+    "pinned": [
+      "org.gnome.Nautilus",
+      "chromium",
+      "foot",
+      "omacalc",
+      "omawrite",
+      "X",
+      "YouTube"
+    ]
+  },
+  "plugins": []
+}

@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "id": "nomarchy.lock",
+  "id": "dolerite.lock",
   "name": "Lock Screen",
   "version": "1.0.0",
-  "author": "Nomarchy",
+  "author": "Dolerite",
   "description": "Quickshell session lock with separate password and fingerprint PAM flows.",
-  "nomarchy": {
+  "dolerite": {
     "capabilities": [
       "authentication"
     ]

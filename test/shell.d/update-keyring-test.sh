@@ -12,7 +12,7 @@ log_file="$test_tmp/keyring.log"
 mkdir -p "$stub_bin"
 
 # Behavior is driven by env vars so each case can pick its failure point:
-# KEYRING_TEST_PKG_MISSING     exit status of nomarchy-pkg-missing (default 1: installed)
+# KEYRING_TEST_PKG_MISSING     exit status of dolerite-pkg-missing (default 1: installed)
 # KEYRING_TEST_LIST_FAIL_ON    which --list-keys call fails, counted per run (default: none)
 # KEYRING_TEST_CURL_FAIL       mirrors whose key download fails: pkgs1, pkgs2 or both
 # KEYRING_TEST_REINSTALL_STATUS exit status of the archlinux-keyring refresh (default 0)
@@ -46,7 +46,7 @@ if [[ $1 == "pacman" && $* == *archlinux-keyring* ]]; then
   # warning that must still reach the person running the update.
   if [[ ${KEYRING_TEST_WARN:-0} == 1 ]]; then
     echo "warning: archlinux-keyring-20260909-1 is up to date -- skipping" >&2
-    echo "warning: nomarchy-keyring-20251027-1 is up to date -- skipping" >&2
+    echo "warning: dolerite-keyring-20251027-1 is up to date -- skipping" >&2
     echo "warning: some other warning" >&2
     echo " there is nothing to do"
   fi
@@ -63,7 +63,7 @@ cat >"$stub_bin/curl" <<'SH'
 url=${!#}
 printf 'curl\t%s\n' "$url" >>"$KEYRING_TEST_LOG"
 for host in ${KEYRING_TEST_CURL_FAIL:-}; do
-  [[ $url != "https://$host.nomarchy.dev/"* ]] || exit 22
+  [[ $url != "https://$host.dolerite.dev/"* ]] || exit 22
 done
 while (( $# )); do
   [[ $1 == "-o" ]] && printf 'key\n' >"$2"
@@ -73,26 +73,26 @@ exit 0
 SH
 chmod +x "$stub_bin/curl"
 
-cat >"$stub_bin/nomarchy-pkg-missing" <<'SH'
+cat >"$stub_bin/dolerite-pkg-missing" <<'SH'
 #!/bin/bash
 
 exit "${KEYRING_TEST_PKG_MISSING:-1}"
 SH
-chmod +x "$stub_bin/nomarchy-pkg-missing"
+chmod +x "$stub_bin/dolerite-pkg-missing"
 
-cat >"$stub_bin/nomarchy-pkg-add" <<'SH'
+cat >"$stub_bin/dolerite-pkg-add" <<'SH'
 #!/bin/bash
 
 printf 'pkg-add\t%s\n' "$1" >>"$KEYRING_TEST_LOG"
 exit 0
 SH
-chmod +x "$stub_bin/nomarchy-pkg-add"
+chmod +x "$stub_bin/dolerite-pkg-add"
 
 run_keyring() {
   KEYRING_TEST_LOG="$log_file" \
     KEYRING_TEST_DIR="$test_tmp" \
     PATH="$stub_bin:$PATH" \
-    "$ROOT/bin/nomarchy-update-keyring" "$@"
+    "$ROOT/bin/dolerite-update-keyring" "$@"
 }
 
 # Everything healthy: the key and package are present, the reinstall works.
@@ -106,43 +106,43 @@ grep -F "Keys are correct" "$test_tmp/ok.out" >/dev/null ||
   fail "update-keyring reports success when the keyring is healthy" "$(cat "$test_tmp/ok.out")"
 pass "update-keyring reports success when the keyring is healthy"
 
-grep -Eq $'^sudo\tpacman\t-Sy\t--needed\t--noconfirm\tarchlinux-keyring\tnomarchy-keyring$' "$log_file" ||
-  fail "update-keyring refreshes the Arch and Nomarchy keyrings, installing only newer ones" "$(cat "$log_file")"
-pass "update-keyring refreshes the Arch and Nomarchy keyrings, installing only newer ones"
+grep -Eq $'^sudo\tpacman\t-Sy\t--needed\t--noconfirm\tarchlinux-keyring\tdolerite-keyring$' "$log_file" ||
+  fail "update-keyring refreshes the Arch and Dolerite keyrings, installing only newer ones" "$(cat "$log_file")"
+pass "update-keyring refreshes the Arch and Dolerite keyrings, installing only newer ones"
 
 if grep -F "is up to date" "$test_tmp/ok.err" >/dev/null || ! grep -Fx "warning: some other warning" "$test_tmp/ok.err" >/dev/null; then
   fail "update-keyring hides only the up-to-date notice of a current keyring" "$(cat "$test_tmp/ok.err")"
 fi
 pass "update-keyring hides only the up-to-date notice of a current keyring"
 
-# Key and package missing# Key and package missing: the key comes from Nomarchy's mirror, only
+# Key and package missing# Key and package missing: the key comes from Dolerite's mirror, only
 # its fingerprint is signed, and the keyring package follows.
-nomarchy_key=218E346DFA0ADB9433EC3792610DD9DAF90DFD89
+dolerite_key=218E346DFA0ADB9433EC3792610DD9DAF90DFD89
 : >"$log_file"
 rm -f "$test_tmp/list-calls"
 KEYRING_TEST_PKG_MISSING=0 run_keyring >"$test_tmp/populate.out"
 grep -F "Keys are correct" "$test_tmp/populate.out" >/dev/null ||
-  fail "update-keyring populates a missing Nomarchy keyring and reports success" "$(cat "$test_tmp/populate.out")"
-for expected in $'^curl\thttps://pkgs1.nomarchy.dev/nomarchy.gpg$' $'^sudo\tpacman-key\t--add\t' \
-  $'^sudo\tpacman-key\t--lsign-key\t'"$nomarchy_key"'$' $'^pkg-add\tnomarchy-keyring$'; do
+  fail "update-keyring populates a missing Dolerite keyring and reports success" "$(cat "$test_tmp/populate.out")"
+for expected in $'^curl\thttps://pkgs1.dolerite.dev/dolerite.gpg$' $'^sudo\tpacman-key\t--add\t' \
+  $'^sudo\tpacman-key\t--lsign-key\t'"$dolerite_key"'$' $'^pkg-add\tdolerite-keyring$'; do
   grep -Eq "$expected" "$log_file" ||
-    fail "update-keyring populates a missing Nomarchy keyring and reports success" "$(cat "$log_file")"
+    fail "update-keyring populates a missing Dolerite keyring and reports success" "$(cat "$log_file")"
 done
 if grep -q 'recv-keys' "$log_file"; then
-  fail "the key comes from Nomarchy's mirror, not a keyserver" "$(cat "$log_file")"
+  fail "the key comes from Dolerite's mirror, not a keyserver" "$(cat "$log_file")"
 fi
 add_line=$(grep -nE $'^sudo\tpacman-key\t--add\t' "$log_file" | cut -d: -f1 || true)
 sync_line=$(grep -nxE $'sudo\tpacman\t-Sy' "$log_file" | cut -d: -f1 || true)
-pkg_line=$(grep -nE $'^pkg-add\tnomarchy-keyring$' "$log_file" | cut -d: -f1 || true)
+pkg_line=$(grep -nE $'^pkg-add\tdolerite-keyring$' "$log_file" | cut -d: -f1 || true)
 [[ -n $add_line && -n $sync_line && -n $pkg_line ]] && (( add_line < sync_line && sync_line < pkg_line )) ||
   fail "the key is added before the sync, and the sync before the keyring package" "$(cat "$log_file")"
-pass "update-keyring populates a missing Nomarchy keyring from the mirror and reports success"
+pass "update-keyring populates a missing Dolerite keyring from the mirror and reports success"
 
 : >"$log_file"
 rm -f "$test_tmp/list-calls"
 KEYRING_TEST_PKG_MISSING=0 KEYRING_TEST_CURL_FAIL=pkgs1 run_keyring >"$test_tmp/fallback.out" 2>&1 ||
   fail "update-keyring falls back to the second mirror" "$(cat "$test_tmp/fallback.out")"
-grep -Eq $'^curl\thttps://pkgs2.nomarchy.dev/nomarchy.gpg$' "$log_file" ||
+grep -Eq $'^curl\thttps://pkgs2.dolerite.dev/dolerite.gpg$' "$log_file" ||
   fail "update-keyring falls back to the second mirror" "$(cat "$log_file")"
 pass "update-keyring falls back to the second mirror for the key"
 

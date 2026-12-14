@@ -1,0 +1,26 @@
+#!/bin/bash
+
+# dolerite:summary=Disable a shell plugin
+# dolerite:group=plugin
+# dolerite:args=<id>
+
+set -euo pipefail
+
+fail() {
+  echo "dolerite-plugin-disable: $*" >&2
+  exit 1
+}
+
+if [[ ${1:-} == "-h" || ${1:-} == "--help" ]]; then
+  echo "Usage: dolerite plugin disable <id>"
+  exit 0
+fi
+
+id="${1:-}"
+[[ -n $id ]] || fail "plugin id is required"
+
+result=$(dolerite-shell shell setPluginEnabled "$id" false)
+[[ $result == "ok" ]] ||
+  fail "plugin '$id' is not known; run: dolerite-shell shell rescanPlugins"
+
+echo "Disabled $id"

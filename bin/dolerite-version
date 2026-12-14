@@ -1,0 +1,24 @@
+#!/bin/bash
+
+# dolerite:summary=Print the installed Dolerite version
+
+dolerite_path=${DOLERITE_PATH:-/usr/share/dolerite}
+dolerite_path=${dolerite_path%/}
+
+if [[ $dolerite_path != "/usr/share/dolerite" ]]; then
+  hash=$(git -C "$dolerite_path" rev-parse --short HEAD 2>/dev/null || true)
+
+  if [[ -n $hash ]]; then
+    echo "dev ($hash)"
+  else
+    echo "dev"
+  fi
+
+  exit 0
+fi
+
+version=$(pacman -Q dolerite 2>/dev/null | awk '{ print $2 }')
+
+[[ -n $version ]] || exit 1
+
+echo "$version"

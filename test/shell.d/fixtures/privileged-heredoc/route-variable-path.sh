@@ -1,6 +1,6 @@
-DROP_IN=/etc/systemd/system/nomarchy-agent.service.d/override.conf
+DROP_IN=/etc/systemd/system/dolerite-agent.service.d/override.conf
 
 cat <<EOF | sudo tee "$DROP_IN" >/dev/null
 [Service]
-ExecStart=$NOMARCHY_PATH/bin/nomarchy-agent
+ExecStart=$DOLERITE_PATH/bin/dolerite-agent
 EOF

@@ -4,18 +4,18 @@ import Quickshell
 ShellRoot {
   id: root
 
-  readonly property string resultPath: Quickshell.env("NOMARCHY_QML_TEST_RESULT")
-  readonly property string rootPath: Quickshell.env("NOMARCHY_PATH")
+  readonly property string resultPath: Quickshell.env("DOLERITE_QML_TEST_RESULT")
+  readonly property string rootPath: Quickshell.env("DOLERITE_PATH")
   property var failures: []
   property var createdIds: []
   property var createdObjects: []
   property var panelBarIds: [
-    "nomarchy.audio",
-    "nomarchy.bluetooth",
-    "nomarchy.monitor",
-    "nomarchy.network",
-    "nomarchy.power",
-    "nomarchy.weather"
+    "dolerite.audio",
+    "dolerite.bluetooth",
+    "dolerite.monitor",
+    "dolerite.network",
+    "dolerite.power",
+    "dolerite.weather"
   ]
 
   function fail(message) {
@@ -44,7 +44,7 @@ ShellRoot {
 
   function manifests() {
     try {
-      return JSON.parse(Qt.atob(Quickshell.env("NOMARCHY_QML_MANIFESTS") || "W10="))
+      return JSON.parse(Qt.atob(Quickshell.env("DOLERITE_QML_MANIFESTS") || "W10="))
     } catch (error) {
       fail("manifest list failed to parse: " + error)
       return []
@@ -54,7 +54,7 @@ ShellRoot {
   function initialProperties(entry) {
     var props = {}
     if (entry.kind === "bar") {
-      props.nomarchyPath = rootPath
+      props.doleritePath = rootPath
       props.barWidgetRegistry = fakeBarWidgetRegistry
       props.barConfig = {
         position: "top",
@@ -72,7 +72,7 @@ ShellRoot {
 
   function injectProperties(item, entry) {
     if (!item) return
-    if ("nomarchyPath" in item) item.nomarchyPath = rootPath
+    if ("doleritePath" in item) item.doleritePath = rootPath
     if ("shell" in item) item.shell = mockShell
     if ("manifest" in item) item.manifest = entry.manifest
     if ("pluginRegistry" in item) item.pluginRegistry = mockPluginRegistry
@@ -155,7 +155,7 @@ ShellRoot {
     id: fakeBar
     property bool vertical: false
     property int barSize: 26
-    property string nomarchyPath: root.rootPath
+    property string doleritePath: root.rootPath
     property string fontFamily: "monospace"
     property color foreground: "white"
     property color background: "black"

@@ -1,0 +1,11 @@
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Package
+Target = dolerite-settings
+
+[Action]
+Description = Reloading Hyprland after Dolerite settings update...
+When = PostTransaction
+Depends = dolerite
+Exec = /usr/bin/dolerite-hyprland-reload-guard resume

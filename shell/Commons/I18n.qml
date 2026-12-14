@@ -6,7 +6,7 @@ import "Plural.js" as Plural
 import "Numbers.js" as Numbers
 
 // Display-language strings for the shell. The selected code lives in
-// ~/.config/nomarchy/language (nomarchy-language owns it); a missing file
+// ~/.config/dolerite/language (dolerite-language owns it); a missing file
 // means English. Strings come from default/i18n/<code>/shell.json layered
 // over the English catalog, so a missing translation falls back to English
 // per string. Use as I18n.t("common.search"), with .arg(...) for %1 holes,
@@ -17,7 +17,7 @@ import "Numbers.js" as Numbers
 QtObject {
   id: root
 
-  readonly property string nomarchyPath: Quickshell.env("NOMARCHY_PATH")
+  readonly property string doleritePath: Quickshell.env("DOLERITE_PATH")
   readonly property string configHome: Quickshell.env("XDG_CONFIG_HOME") || (Quickshell.env("HOME") + "/.config")
 
   readonly property string language: languageCode(languageFile.text())
@@ -83,9 +83,9 @@ QtObject {
   // The catalogs are small local files, read synchronously so the first
   // binding to call t() already gets the string rather than the raw key.
   property FileView languageFile: FileView {
-    // NOMARCHY_LANGUAGE_FILE overrides the location, as it does for
-    // nomarchy-i18n, so tests can pin a language whatever the machine uses.
-    path: Quickshell.env("NOMARCHY_LANGUAGE_FILE") || (root.configHome + "/nomarchy/language")
+    // DOLERITE_LANGUAGE_FILE overrides the location, as it does for
+    // dolerite-i18n, so tests can pin a language whatever the machine uses.
+    path: Quickshell.env("DOLERITE_LANGUAGE_FILE") || (root.configHome + "/dolerite/language")
     watchChanges: true
     printErrors: false
     blockLoading: true
@@ -93,7 +93,7 @@ QtObject {
   }
 
   property FileView englishCatalogFile: FileView {
-    path: root.nomarchyPath + "/default/i18n/en/shell.json"
+    path: root.doleritePath + "/default/i18n/en/shell.json"
     watchChanges: true
     printErrors: false
     blockLoading: true
@@ -101,7 +101,7 @@ QtObject {
   }
 
   property FileView languageCatalogFile: FileView {
-    path: root.nomarchyPath + "/default/i18n/" + root.language + "/shell.json"
+    path: root.doleritePath + "/default/i18n/" + root.language + "/shell.json"
     watchChanges: true
     printErrors: false
     blockLoading: true
@@ -109,7 +109,7 @@ QtObject {
   }
 
   property FileView registryFile: FileView {
-    path: root.nomarchyPath + "/default/i18n/locales.json"
+    path: root.doleritePath + "/default/i18n/locales.json"
     watchChanges: true
     printErrors: false
     blockLoading: true

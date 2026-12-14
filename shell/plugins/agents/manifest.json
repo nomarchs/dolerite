@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "id": "nomarchy.agents",
+  "id": "dolerite.agents",
   "name": "Agents",
   "version": "1.0.0",
-  "author": "Nomarchy",
+  "author": "Dolerite",
   "license": "MIT",
-  "description": "Usage, limits, pace, and prepaid balances for every AI agent and provider in a native Nomarchy bar panel.",
+  "description": "Usage, limits, pace, and prepaid balances for every AI agent and provider in a native Dolerite bar panel.",
   "kinds": ["bar-widget"],
   "activation": "on-demand",
   "entryPoints": {

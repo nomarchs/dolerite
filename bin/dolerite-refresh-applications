@@ -1,0 +1,13 @@
+#!/bin/bash
+
+# dolerite:summary=Ensure default application launchers are installed.
+
+# Copy .desktop declarations
+mkdir -p ~/.local/share/applications
+cp "$DOLERITE_PATH"/applications/*.desktop ~/.local/share/applications/
+
+if dolerite-cmd-present alacritty; then
+  cp "$DOLERITE_PATH/default/alacritty/Alacritty.desktop" ~/.local/share/applications/
+fi
+
+update-desktop-database ~/.local/share/applications

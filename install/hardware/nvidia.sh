@@ -1,14 +1,14 @@
 if lspci | grep -qi 'nvidia'; then
   # The 32-bit libraries come from multilib, which only x86_64 has.
-  if nomarchy-hw-nvidia-gsp; then
+  if dolerite-hw-nvidia-gsp; then
     PACKAGES=(nvidia-open-dkms nvidia-utils)
-    if nomarchy-hw-x86; then
+    if dolerite-hw-x86; then
       PACKAGES+=(lib32-nvidia-utils)
     fi
     PACKAGES+=(libva-nvidia-driver)
-  elif nomarchy-hw-nvidia-without-gsp; then
+  elif dolerite-hw-nvidia-without-gsp; then
     PACKAGES=(nvidia-580xx-dkms nvidia-580xx-utils)
-    if nomarchy-hw-x86; then
+    if dolerite-hw-x86; then
       PACKAGES+=(lib32-nvidia-580xx-utils)
     fi
   fi
@@ -19,7 +19,7 @@ if lspci | grep -qi 'nvidia'; then
     exit 0
   fi
 
-  nomarchy-pkg-add "${PACKAGES[@]}"
+  dolerite-pkg-add "${PACKAGES[@]}"
 
   # Per-session Hyprland NVIDIA env vars are handled by default/hypr/nvidia.lua.
 

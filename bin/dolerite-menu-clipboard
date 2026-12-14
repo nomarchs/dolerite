@@ -1,0 +1,6 @@
+#!/bin/bash
+# dolerite:summary=Launch the clipboard manager
+# dolerite:group=menu
+# dolerite:examples=dolerite menu clipboard
+
+dolerite-shell shell toggle dolerite.clipboard

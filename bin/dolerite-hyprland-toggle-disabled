@@ -1,0 +1,6 @@
+#!/bin/bash
+
+# dolerite:summary=Check if a Hyprland toggle is currently disabled (missing).
+# dolerite:args=<flag-name>
+
+[[ ! -f "$HOME/.local/state/dolerite/toggles/hypr/$1.lua" ]]

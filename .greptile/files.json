@@ -2,7 +2,7 @@
   "files": [
     {
       "path": "AGENTS.md",
-      "description": "Contributor contract: style, command naming, the runtime environment (NOMARCHY_PATH is always set in the session), platform names, helper commands and tests. CLAUDE.md only imports this file."
+      "description": "Contributor contract: style, command naming, the runtime environment (DOLERITE_PATH is always set in the session), platform names, helper commands and tests. CLAUDE.md only imports this file."
     },
     {
       "path": "agents/skills/command-metadata.md",
@@ -13,7 +13,7 @@
     },
     {
       "path": "docs/cli-router.md",
-      "description": "How bin/nomarchy resolves routes and what nomarchy commands --check enforces",
+      "description": "How bin/dolerite resolves routes and what dolerite commands --check enforces",
       "scope": [
         "bin/**",
         "test/cli"
@@ -24,8 +24,8 @@
       "description": "Rules for install/ leaves and the apply/finalize/provision commands",
       "scope": [
         "install/**",
-        "bin/nomarchy-apply-*",
-        "bin/nomarchy-provision-*"
+        "bin/dolerite-apply-*",
+        "bin/dolerite-provision-*"
       ]
     },
     {
@@ -33,18 +33,18 @@
       "description": "Migration model, format, ordering and when tests are kept",
       "scope": [
         "migrations/**",
-        "bin/nomarchy-migrate*"
+        "bin/dolerite-migrate*"
       ]
     },
     {
       "path": "docs/update-process.md",
-      "description": "The nomarchy update pipeline, its sudo boundary, the pacman guard and channels",
+      "description": "The dolerite update pipeline, its sudo boundary, the pacman guard and channels",
       "scope": [
-        "bin/nomarchy-update*",
-        "bin/nomarchy-migrate*",
-        "bin/nomarchy-channel-*",
-        "bin/nomarchy-refresh-pacman",
-        "bin/nomarchy-reinstall-pkgs",
+        "bin/dolerite-update*",
+        "bin/dolerite-migrate*",
+        "bin/dolerite-channel-*",
+        "bin/dolerite-refresh-pacman",
+        "bin/dolerite-reinstall-pkgs",
         "default/libalpm/**",
         "default/pacman/**"
       ]
@@ -53,14 +53,14 @@
       "path": "docs/lifecycle-dispatch.md",
       "description": "Platform lifecycle operations, their callers and the trust rules for root entrypoints",
       "scope": [
-        "bin/nomarchy-lifecycle-dispatch",
-        "bin/nomarchy-provision-*",
-        "bin/nomarchy-system-factory-reset",
-        "bin/nomarchy-update-boot",
-        "bin/nomarchy-drive-password",
-        "bin/nomarchy-install-browser",
-        "bin/nomarchy-install-gaming-steam",
-        "bin/nomarchy-remove-gaming-steam",
+        "bin/dolerite-lifecycle-dispatch",
+        "bin/dolerite-provision-*",
+        "bin/dolerite-system-factory-reset",
+        "bin/dolerite-update-boot",
+        "bin/dolerite-drive-password",
+        "bin/dolerite-install-browser",
+        "bin/dolerite-install-gaming-steam",
+        "bin/dolerite-remove-gaming-steam",
         "install/provisioning/**",
         "install/hardware/platform-setup.sh",
         "install/user/platform-setup.sh"
@@ -70,8 +70,8 @@
       "path": "docs/passwordless-sudo.md",
       "description": "Grant lifecycle and package ownership for passwordless sudo",
       "scope": [
-        "bin/nomarchy-sudo-*",
-        "bin/nomarchy-security-functions",
+        "bin/dolerite-sudo-*",
+        "bin/dolerite-security-functions",
         "etc/sudoers.d/**"
       ]
     },
@@ -84,9 +84,9 @@
         "etc/**",
         "applications/**",
         "install/**",
-        "bin/nomarchy-provision-*",
-        "bin/nomarchy-reinstall-*",
-        "bin/nomarchy-dev-*"
+        "bin/dolerite-provision-*",
+        "bin/dolerite-reinstall-*",
+        "bin/dolerite-dev-*"
       ]
     },
     {
@@ -94,35 +94,35 @@
       "description": "Quickshell plugin contract, IPC, event sources instead of polling, palette imports",
       "scope": [
         "shell/**",
-        "bin/nomarchy-shell*"
+        "bin/dolerite-shell*"
       ]
     },
     {
-      "path": "docs/nomarchy-shell.md",
+      "path": "docs/dolerite-shell.md",
       "description": "Plugin manifest, third-party facades, shell.json, theme tokens and bar modules",
       "scope": [
         "shell/**",
-        "config/nomarchy/shell.json",
-        "bin/nomarchy-plugin*",
-        "bin/nomarchy-bar*"
+        "config/dolerite/shell.json",
+        "bin/dolerite-plugin*",
+        "bin/dolerite-bar*"
       ]
     },
     {
       "path": "docs/menu.md",
       "description": "Menu schema, guards, providers and select/input modes",
       "scope": [
-        "default/nomarchy/nomarchy-menu.jsonc",
+        "default/dolerite/dolerite-menu.jsonc",
         "shell/plugins/menu/**",
-        "bin/nomarchy-menu*"
+        "bin/dolerite-menu*"
       ]
     },
     {
       "path": "docs/notifications.md",
-      "description": "Notification daemon, DND rules and the nomarchy-notification-send contract",
+      "description": "Notification daemon, DND rules and the dolerite-notification-send contract",
       "scope": [
         "shell/plugins/notifications/**",
-        "bin/nomarchy-notification-*",
-        "bin/nomarchy-reminder*"
+        "bin/dolerite-notification-*",
+        "bin/dolerite-reminder*"
       ]
     },
     {
@@ -131,7 +131,7 @@
       "scope": [
         "themes/**",
         "default/themed/**",
-        "bin/nomarchy-theme-*"
+        "bin/dolerite-theme-*"
       ]
     },
     {
@@ -170,9 +170,9 @@
     },
     {
       "path": "agents/skills/icon-font.md",
-      "description": "Adding glyphs to the Nomarchy icon font",
+      "description": "Adding glyphs to the Dolerite icon font",
       "scope": [
-        "default/fonts/nomarchy/**"
+        "default/fonts/dolerite/**"
       ]
     },
     {
@@ -182,7 +182,7 @@
         "default/audio/**",
         "install/hardware/speaker-tuning.sh",
         "install/user/first-run/audio-tuning.sh",
-        "bin/nomarchy-audio-*",
+        "bin/dolerite-audio-*",
         "shell/plugins/panels/audio/**"
       ]
     },

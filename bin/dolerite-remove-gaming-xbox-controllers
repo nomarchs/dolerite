@@ -1,0 +1,15 @@
+#!/bin/bash
+
+# dolerite:summary=Remove the xpadneo Xbox controller driver and undo its module/blacklist config.
+# dolerite:group=remove
+# dolerite:name=gaming xbox-controllers
+# dolerite:requires-sudo=true
+
+set -e
+
+dolerite-pkg-drop xpadneo-dkms
+
+sudo rm -f /etc/modprobe.d/blacklist-xpad.conf /etc/modules-load.d/xpadneo.conf
+
+echo ""
+echo "Xbox controller support removed. Reboot to fully unload xpadneo and restore xpad."

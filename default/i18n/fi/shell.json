@@ -132,7 +132,7 @@
   "bar.passwordlessSudo": "Salasanaton Sudo",
   "bar.passwordlessSudoDisableFailed": "Salasanattoman sudo-käytön poistaminen epäonnistui",
   "bar.passwordlessSudoDisableFailedBody": "Tarkista sudo-asetukset ja yritä uudelleen.",
-  "bar.pendingUpdates": "Odottavat Nomarchy-päivitykset",
+  "bar.pendingUpdates": "Odottavat Dolerite-päivitykset",
   "bar.remoteSession": "Etäistunto",
   "bar.remoteSessionFrom": "Etäistunto lähteestä %1",
   "bar.screenRecording": "Näytöntallennus",

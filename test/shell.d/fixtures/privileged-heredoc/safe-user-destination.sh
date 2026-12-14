@@ -1,9 +1,9 @@
-mkdir -p ~/.config/nomarchy
+mkdir -p ~/.config/dolerite
 
-cat >~/.config/nomarchy/agent.conf <<EOF
-helper=$HOME/.local/share/nomarchy/bin/nomarchy-agent
+cat >~/.config/dolerite/agent.conf <<EOF
+helper=$HOME/.local/share/dolerite/bin/dolerite-agent
 EOF
 
-cat >"$HOME/.local/bin/nomarchy-shim" <<EOF
-exec "$NOMARCHY_PATH/bin/nomarchy-agent" "$@"
+cat >"$HOME/.local/bin/dolerite-shim" <<EOF
+exec "$DOLERITE_PATH/bin/dolerite-agent" "$@"
 EOF

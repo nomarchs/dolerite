@@ -16,7 +16,7 @@ BarIndicator {
 
   function refresh() {
     if (!root.bar || statusProc.running) return
-    statusProc.command = ["nomarchy-capture-screenrecording", "--status"]
+    statusProc.command = ["dolerite-capture-screenrecording", "--status"]
     statusProc.running = true
   }
 
@@ -38,7 +38,7 @@ BarIndicator {
 
   onPressed: function() {
     if (root.bar) {
-      root.bar.run(root.recording ? "nomarchy-capture-screenrecording --stop-recording" : "nomarchy-menu toggle trigger.capture.screenrecord")
+      root.bar.run(root.recording ? "dolerite-capture-screenrecording --stop-recording" : "dolerite-menu toggle trigger.capture.screenrecord")
     }
   }
 }

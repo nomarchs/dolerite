@@ -1,0 +1,5 @@
+#!/bin/bash
+
+# dolerite:summary=Detect ASUS Zenbook UX5406AA series laptops on Intel Panther Lake.
+
+dolerite-hw-match "ux5406aa" && dolerite-hw-intel-ptl

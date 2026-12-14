@@ -1,0 +1,9 @@
+#!/bin/bash
+
+# dolerite:summary=Restore the default Dolerite Plymouth boot theme and SDDM login screen
+# dolerite:requires-sudo=true
+
+set -euo pipefail
+
+"$DOLERITE_PATH/bin/dolerite-refresh-plymouth"
+"$DOLERITE_PATH/bin/dolerite-refresh-sddm"

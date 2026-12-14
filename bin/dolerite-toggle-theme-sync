@@ -1,0 +1,11 @@
+#!/bin/bash
+
+# dolerite:summary=Toggle mirroring theme changes to and from your herdr machines
+
+dolerite-toggle herdr-theme-sync
+
+if dolerite-toggle-enabled herdr-theme-sync; then
+  dolerite-notification-send -g 󰸌 "$(dolerite-i18n themeSync.enabled)"
+else
+  dolerite-notification-send -g 󰸌 "$(dolerite-i18n themeSync.disabled)"
+fi

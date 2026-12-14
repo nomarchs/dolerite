@@ -1,5 +1,5 @@
-tmp=/tmp/nomarchy-generated
+tmp=/tmp/dolerite-generated
 cat >"$tmp" <<EOF
-command=$HOME/.local/share/nomarchy/bin/example
+command=$HOME/.local/share/dolerite/bin/example
 EOF
-sudo install -m644 "${tmp}" /etc/nomarchy/example.conf
+sudo install -m644 "${tmp}" /etc/dolerite/example.conf

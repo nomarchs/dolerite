@@ -17,8 +17,8 @@ SUPPORTED_EXTENSIONS = {
 
 class TranscodeAction(GObject.GObject, Nautilus.MenuProvider):
     def _launch_transcode(self, paths):
-        wrapper = shutil.which("nomarchy-launch-floating-terminal-with-presentation")
-        binary = shutil.which("nomarchy-transcode")
+        wrapper = shutil.which("dolerite-launch-floating-terminal-with-presentation")
+        binary = shutil.which("dolerite-transcode")
         if not wrapper or not binary:
             return
 
@@ -66,7 +66,7 @@ class TranscodeAction(GObject.GObject, Nautilus.MenuProvider):
     def _make_item(self, paths):
         label = "Transcode" if len(paths) == 1 else f"Transcode {len(paths)} items"
         item = Nautilus.MenuItem(
-            name="NomarchyTranscodeNautilus::transcode",
+            name="DoleriteTranscodeNautilus::transcode",
             label=label,
             icon="media-playback-start",
         )
@@ -78,8 +78,8 @@ class TranscodeAction(GObject.GObject, Nautilus.MenuProvider):
 
     def _tools_available(self):
         return bool(
-            shutil.which("nomarchy-launch-floating-terminal-with-presentation")
-            and shutil.which("nomarchy-transcode")
+            shutil.which("dolerite-launch-floating-terminal-with-presentation")
+            and shutil.which("dolerite-transcode")
         )
 
     def get_file_items(self, *args):

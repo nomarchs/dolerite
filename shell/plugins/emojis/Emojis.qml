@@ -10,7 +10,7 @@ import "EmojiSearch.js" as EmojiSearch
 Item {
   id: root
 
-  property string nomarchyPath: Quickshell.env("NOMARCHY_PATH")
+  property string doleritePath: Quickshell.env("DOLERITE_PATH")
   property var shell: null
   property var manifest: null
 
@@ -59,7 +59,7 @@ Item {
   function dismiss() {
     root.opened = false
     if (root.shell && typeof root.shell.hide === "function")
-      root.shell.hide((root.manifest && root.manifest.id) || "nomarchy.emojis")
+      root.shell.hide((root.manifest && root.manifest.id) || "dolerite.emojis")
   }
 
   function toggle() {
@@ -149,19 +149,19 @@ Item {
   function applySelected(emoji) {
     if (!emoji) return
     root.dismiss()
-    Quickshell.execDetached([root.nomarchyPath + "/bin/nomarchy-menu-emoji-insert", emoji])
+    Quickshell.execDetached([root.doleritePath + "/bin/dolerite-menu-emoji-insert", emoji])
   }
 
   ListModel { id: displayModel }
 
   FileView {
-    path: root.nomarchyPath + "/shell/plugins/emojis/emojis.json"
+    path: root.doleritePath + "/shell/plugins/emojis/emojis.json"
     onLoaded: root.loadEmojis(text())
   }
   OverlayWindow {
     id: panel
     shown: root.opened
-    WlrLayershell.namespace: "nomarchy-emojis"
+    WlrLayershell.namespace: "dolerite-emojis"
 
     Rectangle {
       anchors.fill: parent

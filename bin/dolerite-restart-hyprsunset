@@ -1,0 +1,5 @@
+#!/bin/bash
+
+# dolerite:summary=Restart the hyprsunset service (used for blue light filtering/night light).
+
+dolerite-restart-app hyprsunset

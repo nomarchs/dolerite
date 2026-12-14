@@ -1,12 +1,12 @@
-# Nomarchy environment (NOMARCHY_PATH + PATH), needed even for non-interactive shells
-[[ -r /usr/share/nomarchy/default/bash/env-bootstrap ]] && source /usr/share/nomarchy/default/bash/env-bootstrap
+# Dolerite environment (DOLERITE_PATH + PATH), needed even for non-interactive shells
+[[ -r /usr/share/dolerite/default/bash/env-bootstrap ]] && source /usr/share/dolerite/default/bash/env-bootstrap
 
 # If not running interactively, don't do anything else (leave this above the rc source)
 [[ $- != *i* ]] && return
 
-# All the default Nomarchy aliases and functions
+# All the default Dolerite aliases and functions
 # (don't mess with these directly, just overwrite them here!)
-source "$NOMARCHY_PATH/default/bash/rc"
+source "$DOLERITE_PATH/default/bash/rc"
 
 # Add your own exports, aliases, and functions here.
 #

@@ -9,11 +9,11 @@ import qs.Commons
 Item {
   id: root
 
-  // Injected by nomarchy-shell (the first-party service loader).
+  // Injected by dolerite-shell (the first-party service loader).
   property var shell: null
 
   readonly property string home: Quickshell.env("HOME")
-  readonly property string stayAwakeStateDir: home + "/.local/state/nomarchy/indicators"
+  readonly property string stayAwakeStateDir: home + "/.local/state/dolerite/indicators"
   readonly property string stayAwakeStatePath: stayAwakeStateDir + "/stay-awake"
   readonly property int defaultScreensaverSeconds: 150
   readonly property int defaultLockSeconds: 300
@@ -28,7 +28,7 @@ Item {
   readonly property int screensaverDelaySeconds: IdleModel.delayAfterFirstIdle(screensaverTimeoutSeconds, firstIdleTimeoutSeconds)
   readonly property int lockDelaySeconds: IdleModel.delayAfterFirstIdle(lockTimeoutSeconds, firstIdleTimeoutSeconds)
   readonly property bool idleEnabled: stayAwakeStateLoaded && !stayAwake
-  readonly property string screensaverClass: "org.nomarchy.screensaver"
+  readonly property string screensaverClass: "org.dolerite.screensaver"
 
   property bool stayAwake: false
   property bool stayAwakeStateLoaded: false
@@ -53,7 +53,7 @@ Item {
     var suffix = details === undefined || details === null || details === "" ? "" : ": " + String(details)
     root.lastEventAt = nowIso()
     root.lastEvent = event + suffix
-    console.log("nomarchy idle " + root.lastEventAt + " " + root.lastEvent)
+    console.log("dolerite idle " + root.lastEventAt + " " + root.lastEvent)
   }
 
   function runProcess(process, label, command) {
@@ -70,7 +70,7 @@ Item {
   function launchScreensaver() {
     root.screensaverStartedThisCycle = true
     screensaverLaunchGraceTimer.restart()
-    runProcess(screensaverProcess, "screensaver", "[[ $(nomarchy-shell lock isLocked 2>/dev/null) == \"true\" ]] || nomarchy-launch-screensaver")
+    runProcess(screensaverProcess, "screensaver", "[[ $(dolerite-shell lock isLocked 2>/dev/null) == \"true\" ]] || dolerite-launch-screensaver")
   }
 
   function lockSystem(reason) {
@@ -81,7 +81,7 @@ Item {
     root.idledThisCycle = false
     root.screensaverStartedThisCycle = false
     resetScreensaverWindows()
-    runProcess(lockProcess, "lock", "nomarchy-system-lock")
+    runProcess(lockProcess, "lock", "dolerite-system-lock")
   }
 
   function startIdleCycle() {
@@ -120,7 +120,7 @@ Item {
     lockTimer.stop()
     screensaverLaunchGraceTimer.stop()
 
-    if (root.idledThisCycle) runProcess(wakeProcess, "wake", "nomarchy-system-wake")
+    if (root.idledThisCycle) runProcess(wakeProcess, "wake", "dolerite-system-wake")
 
     root.idledThisCycle = false
     root.screensaverStartedThisCycle = false
@@ -225,8 +225,8 @@ Item {
 
   function persistStayAwake(value) {
     var command = value
-      ? "mkdir -p \"$HOME/.local/state/nomarchy/indicators\" && touch \"$HOME/.local/state/nomarchy/indicators/stay-awake\""
-      : "rm -f \"$HOME/.local/state/nomarchy/indicators/stay-awake\""
+      ? "mkdir -p \"$HOME/.local/state/dolerite/indicators\" && touch \"$HOME/.local/state/dolerite/indicators/stay-awake\""
+      : "rm -f \"$HOME/.local/state/dolerite/indicators/stay-awake\""
 
     if (stayAwakeStateWriter.running) {
       root.pendingStayAwakePersist = !!value
@@ -318,7 +318,7 @@ Item {
 
   Process {
     id: stayAwakeStateProbe
-    command: ["bash", "-c", "mkdir -p \"$HOME/.local/state/nomarchy/indicators\"; if [[ -f $HOME/.local/state/nomarchy/indicators/stay-awake ]]; then echo yes; else echo no; fi"]
+    command: ["bash", "-c", "mkdir -p \"$HOME/.local/state/dolerite/indicators\"; if [[ -f $HOME/.local/state/dolerite/indicators/stay-awake ]]; then echo yes; else echo no; fi"]
     stdout: SplitParser {
       onRead: function(line) { root.applyStayAwake(String(line).trim() === "yes", false, "state-file") }
     }

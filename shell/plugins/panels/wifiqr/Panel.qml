@@ -11,14 +11,14 @@ import "Model.js" as Model
 // heavy scrim. Esc or the scrim dismiss it.
 //
 // Standalone panel plugin: each summon regenerates the code via
-// nomarchy-network-qr, which emits the interface, security, and SSID it
+// dolerite-network-qr, which emits the interface, security, and SSID it
 // shared ahead of the module matrix — so a bare summon self-detects the
 // connection. The payload may pin the interface and pre-title the card:
 // {"iface": "wlan0", "ssid": "MyWifi"}.
 Item {
   id: root
 
-  property string nomarchyPath: Quickshell.env("NOMARCHY_PATH")
+  property string doleritePath: Quickshell.env("DOLERITE_PATH")
   property var shell: null
   property var manifest: null
 
@@ -89,7 +89,7 @@ Item {
 
   function dismiss() {
     if (root.shell && typeof root.shell.hide === "function")
-      root.shell.hide((root.manifest && root.manifest.id) || "nomarchy.wifiqr")
+      root.shell.hide((root.manifest && root.manifest.id) || "dolerite.wifiqr")
     else close()
   }
 
@@ -125,8 +125,8 @@ Item {
       pwProc.running = false
     }
     qrProc.command = requestedIface
-      ? ["nomarchy-network-qr", "--meta", requestedIface]
-      : ["nomarchy-network-qr", "--meta"]
+      ? ["dolerite-network-qr", "--meta", requestedIface]
+      : ["dolerite-network-qr", "--meta"]
     qrProc.running = true
   }
 
@@ -150,7 +150,7 @@ Item {
     // Only a deliberate new lookup lowers the canceled-fetch guard, right as
     // it launches -- see the pwProc comment.
     pwExpectedStop = false
-    pwProc.command = ["nomarchy-network-password", iface]
+    pwProc.command = ["dolerite-network-password", iface]
     pwProc.running = true
   }
 
@@ -212,7 +212,7 @@ Item {
 
   OverlayWindow {
     shown: root.opened
-    WlrLayershell.namespace: "nomarchy-network-qr"
+    WlrLayershell.namespace: "dolerite-network-qr"
 
     // Deep scrim: the floating code needs the backdrop to carry the contrast
     // on any wallpaper.

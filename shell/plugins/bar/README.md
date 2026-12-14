@@ -1,22 +1,22 @@
-# Nomarchy bar
+# Dolerite bar
 
-This is the Quickshell implementation of the Nomarchy status bar. It is
-shipped as a first-party plugin of [`nomarchy-shell`](../../README.md), the
+This is the Quickshell implementation of the Dolerite status bar. It is
+shipped as a first-party plugin of [`dolerite-shell`](../../README.md), the
 long-running shell host. The bar is mounted at startup and lives inside
 the shell for its whole session.
 
-- `manifest.json` declares the plugin (`id: nomarchy.bar`, `kind: bar`) and points at `Bar.qml` as the entry point.
-- `Bar.qml` is Nomarchy-owned bar engine code, loaded by the nomarchy-shell host. Users should not edit it directly.
+- `manifest.json` declares the plugin (`id: dolerite.bar`, `kind: bar`) and points at `Bar.qml` as the entry point.
+- `Bar.qml` is Dolerite-owned bar engine code, loaded by the dolerite-shell host. Users should not edit it directly.
 - `widgets/` holds simple first-party bar widgets with sibling manifests.
 - Feature plugins such as `../panels/audio/`, `../panels/network/`, `../panels/power/`, and `../agents/` provide richer popup bar plugins.
-- The bar receives its config from the host shell as a `barConfig` property; the host loads it from `~/.config/nomarchy/shell.json` (or `config/nomarchy/shell.json` when the user has no file).
-- `nomarchy bar position` updates only the user shell.json file.
+- The bar receives its config from the host shell as a `barConfig` property; the host loads it from `~/.config/dolerite/shell.json` (or `config/dolerite/shell.json` when the user has no file).
+- `dolerite bar position` updates only the user shell.json file.
 
 ## Customizing
 
-The bar config lives under the `bar:` key of [`~/.config/nomarchy/shell.json`](../../../docs/nomarchy-shell.md#shelljson). Out of the box the shell uses [`config/nomarchy/shell.json`](../../../config/nomarchy/shell.json). Once you customize anything via the bar gestures, `nomarchy bar ...`, or by editing shell.json directly, your file is canonical — there is no deep-merge.
+The bar config lives under the `bar:` key of [`~/.config/dolerite/shell.json`](../../../docs/dolerite-shell.md#shelljson). Out of the box the shell uses [`config/dolerite/shell.json`](../../../config/dolerite/shell.json). Once you customize anything via the bar gestures, `dolerite bar ...`, or by editing shell.json directly, your file is canonical — there is no deep-merge.
 
-The bar is configured directly on the bar itself: drag empty bar space (or click-and-hold) to move the bar to another screen edge, double-left-click empty center-bar space to cycle the bar background from clear to glassy to opaque, and drag widgets to reorder them. The `nomarchy bar position`, `nomarchy bar background`, `nomarchy bar move`, and `nomarchy bar set` commands do the same from scripts. Enable or disable widgets with `nomarchy plugin enable` and `nomarchy plugin disable` (widget ids come from `nomarchy plugin list`).
+The bar is configured directly on the bar itself: drag empty bar space (or click-and-hold) to move the bar to another screen edge, double-left-click empty center-bar space to cycle the bar background from clear to glassy to opaque, and drag widgets to reorder them. The `dolerite bar position`, `dolerite bar background`, `dolerite bar move`, and `dolerite bar set` commands do the same from scripts. Enable or disable widgets with `dolerite plugin enable` and `dolerite plugin disable` (widget ids come from `dolerite plugin list`).
 
 Example `shell.json` (bar subtree only shown):
 
@@ -28,20 +28,20 @@ Example `shell.json` (bar subtree only shown):
     "background": "opaque",
     "layout": {
       "left": [
-        { "id": "nomarchy.menu" },
-        { "id": "nomarchy.spacer", "size": 12 },
-        { "id": "nomarchy.workspaces" }
+        { "id": "dolerite.menu" },
+        { "id": "dolerite.spacer", "size": 12 },
+        { "id": "dolerite.workspaces" }
       ],
       "centerBegin": [
-        { "id": "nomarchy.media" }
+        { "id": "dolerite.media" }
       ],
       "center": [
-        { "id": "nomarchy.clock", "format": "HH:mm" }
+        { "id": "dolerite.clock", "format": "HH:mm" }
       ],
       "centerEnd": [],
       "right": [
-        { "id": "nomarchy.audio" },
-        { "id": "nomarchy.power" }
+        { "id": "dolerite.audio" },
+        { "id": "dolerite.power" }
       ]
     }
   }
@@ -56,25 +56,25 @@ Example `shell.json` (bar subtree only shown):
 
 | Name | What it does | Interactions |
 |---|---|---|
-| `nomarchy.menu` | Nomarchy menu launcher | left = menu · right = terminal |
-| `nomarchy.workspaces` | Hyprland workspace switcher; the focused workspace shows its layout | left = focus workspace, or cycle the focused one's layout |
-| `nomarchy.clock` | Date/time label + popup with a month grid, ISO week numbers, and month stepping | left = popup · right = cycle label format · middle = timezone selector |
-| `nomarchy.media` | MPRIS now-playing — scrolling track + artist, cover-art popup | left = play/pause · middle = next · scroll = prev/next · right = popup |
-| `nomarchy.indicators` | Manual state indicators | left = indicator action |
-| `nomarchy.system-update` | Available update indicator | left = update |
-| `nomarchy.tray` | System tray | hover = reveal drawer · right on chevron = manage |
-| `nomarchy.weather` | Weather icon + popup with forecast | left = popup · right = full notification |
-| `nomarchy.microphone` | Mic icon + scroll volume | left = mute toggle · middle = audio panel · scroll = source volume |
+| `dolerite.menu` | Dolerite menu launcher | left = menu · right = terminal |
+| `dolerite.workspaces` | Hyprland workspace switcher; the focused workspace shows its layout | left = focus workspace, or cycle the focused one's layout |
+| `dolerite.clock` | Date/time label + popup with a month grid, ISO week numbers, and month stepping | left = popup · right = cycle label format · middle = timezone selector |
+| `dolerite.media` | MPRIS now-playing — scrolling track + artist, cover-art popup | left = play/pause · middle = next · scroll = prev/next · right = popup |
+| `dolerite.indicators` | Manual state indicators | left = indicator action |
+| `dolerite.system-update` | Available update indicator | left = update |
+| `dolerite.tray` | System tray | hover = reveal drawer · right on chevron = manage |
+| `dolerite.weather` | Weather icon + popup with forecast | left = popup · right = full notification |
+| `dolerite.microphone` | Mic icon + scroll volume | left = mute toggle · middle = audio panel · scroll = source volume |
 
-| `nomarchy.audio` | Volume icon + popup with master slider, output-device picker, per-app mixer | left = popup · right = mute · middle = popup · scroll = volume |
-| `nomarchy.network` | Wi-Fi/Ethernet icon + popup with Wi-Fi scan, signal, connect, DNS provider selection | left = popup |
-| `nomarchy.tailscale` | Tailscale status, connection switcher, machine browser, and copy actions | left = popup · right = toggle · middle = refresh |
-| `nomarchy.agents` | AI coding agent limits with pace, today, last week, and all-time model breakdown | left = panel · right = launch agent · middle = next subscription |
-| `nomarchy.power` | Battery/AC icon + popup with battery stats, power profiles, and system info | left = popup · right = toggle percentage |
-| `nomarchy.bluetooth` | Bluetooth icon + popup with device list, connect/disconnect, battery | left = popup · right = toggle radio |
-| `nomarchy.monitor` | Brightness and laptop display controls | left = popup |
+| `dolerite.audio` | Volume icon + popup with master slider, output-device picker, per-app mixer | left = popup · right = mute · middle = popup · scroll = volume |
+| `dolerite.network` | Wi-Fi/Ethernet icon + popup with Wi-Fi scan, signal, connect, DNS provider selection | left = popup |
+| `dolerite.tailscale` | Tailscale status, connection switcher, machine browser, and copy actions | left = popup · right = toggle · middle = refresh |
+| `dolerite.agents` | AI coding agent limits with pace, today, last week, and all-time model breakdown | left = panel · right = launch agent · middle = next subscription |
+| `dolerite.power` | Battery/AC icon + popup with battery stats, power profiles, and system info | left = popup · right = toggle percentage |
+| `dolerite.bluetooth` | Bluetooth icon + popup with device list, connect/disconnect, battery | left = popup · right = toggle radio |
+| `dolerite.monitor` | Brightness and laptop display controls | left = popup |
 
-The `nomarchy.indicators` widget loads individual bar indicators from `indicators/`. Omit `items` (or set it to an empty array) to show all indicators in the default order, or set `items` to a subset such as `["Dnd", "Reminder", "NightLight"]`. Set `alwaysShow` to `true` to keep inactive indicators visible instead of revealing them only on hover. Multiple `nomarchy.indicators` instances are allowed, so different sections can show different subsets.
+The `dolerite.indicators` widget loads individual bar indicators from `indicators/`. Omit `items` (or set it to an empty array) to show all indicators in the default order, or set `items` to a subset such as `["Dnd", "Reminder", "NightLight"]`. Set `alwaysShow` to `true` to keep inactive indicators visible instead of revealing them only on hover. Multiple `dolerite.indicators` instances are allowed, so different sections can show different subsets.
 
 ## Orientation
 
@@ -104,9 +104,9 @@ Command module:
   "bar": {
     "layout": {
       "right": [
-        { "id": "nomarchy.tray" },
-        { "id": "vpn", "type": "command", "exec": "~/.config/nomarchy/bar/scripts/vpn-status", "interval": 5, "tooltip": "VPN", "onClick": "nm-connection-editor" },
-        { "id": "nomarchy.audio" }
+        { "id": "dolerite.tray" },
+        { "id": "vpn", "type": "command", "exec": "~/.config/dolerite/bar/scripts/vpn-status", "interval": 5, "tooltip": "VPN", "onClick": "nm-connection-editor" },
+        { "id": "dolerite.audio" }
       ]
     }
   }
@@ -128,14 +128,14 @@ QML module:
     "layout": {
       "right": [
         { "id": "gpu", "type": "qml" },
-        { "id": "nomarchy.audio" }
+        { "id": "dolerite.audio" }
       ]
     }
   }
 }
 ```
 
-Then create `~/.config/nomarchy/bar/modules/gpu.qml`. If you want to store it elsewhere, add a `source` path.
+Then create `~/.config/dolerite/bar/modules/gpu.qml`. If you want to store it elsewhere, add a `source` path.
 
 Custom QML modules should be an `Item` with `implicitWidth` and `implicitHeight`. They may optionally define these properties, which the bar fills after loading:
 
@@ -160,7 +160,7 @@ Item {
 
   MouseArea {
     anchors.fill: parent
-    onClicked: if (bar) bar.run("nomarchy-launch-or-focus-tui btop")
+    onClicked: if (bar) bar.run("dolerite-launch-or-focus-tui btop")
   }
 }
 ```
@@ -182,8 +182,8 @@ First-party bar widgets are manifest-backed just like third-party widgets.
 Simple widgets carry sibling manifests such as `widgets/Workspaces.manifest.json`;
 richer popup plugins live in feature directories such as `../panels/audio/`,
 `../panels/network/`, and `../agents/`; and feature plugins such as
-`nomarchy.menu` and `nomarchy.media` declare their bar-widget entry points in their own
-`manifest.json`. Bar layout ids are namespaced, e.g. `nomarchy.audio`,
-`nomarchy.network`, and `nomarchy.clock`.
+`dolerite.menu` and `dolerite.media` declare their bar-widget entry points in their own
+`manifest.json`. Bar layout ids are namespaced, e.g. `dolerite.audio`,
+`dolerite.network`, and `dolerite.clock`.
 
-Third-party widgets ship as separate plugins under `~/.config/nomarchy/plugins/<plugin-id>/` with their own `manifest.json` declaring `kinds: ["bar-widget"]` and a `barWidget` entry point. See the [shell reference](../../../docs/nomarchy-shell.md#plugin-manifest) for the manifest schema. Rescan, enable, and place third-party plugins with `nomarchy-shell shell rescanPlugins`, `nomarchy plugin enable`, and `nomarchy bar move`.
+Third-party widgets ship as separate plugins under `~/.config/dolerite/plugins/<plugin-id>/` with their own `manifest.json` declaring `kinds: ["bar-widget"]` and a `barWidget` entry point. See the [shell reference](../../../docs/dolerite-shell.md#plugin-manifest) for the manifest schema. Rescan, enable, and place third-party plugins with `dolerite-shell shell rescanPlugins`, `dolerite plugin enable`, and `dolerite bar move`.

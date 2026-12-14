@@ -9,26 +9,26 @@ trap 'rm -rf "$test_tmp"' EXIT
 
 stub_bin="$test_tmp/bin"
 log_file="$test_tmp/dev.log"
-conf_file="$test_tmp/nomarchy.conf"
-sudoers_file="$test_tmp/nomarchy-dev-path"
+conf_file="$test_tmp/dolerite.conf"
+sudoers_file="$test_tmp/dolerite-dev-path"
 mkdir -p "$stub_bin" "$test_tmp/home"
 
 cat >"$stub_bin/sudo" <<'SH'
 #!/bin/bash
 
-printf 'sudo' >>"$NOMARCHY_DEV_TEST_LOG"
+printf 'sudo' >>"$DOLERITE_DEV_TEST_LOG"
 for arg in "$@"; do
-  printf '\t%s' "$arg" >>"$NOMARCHY_DEV_TEST_LOG"
+  printf '\t%s' "$arg" >>"$DOLERITE_DEV_TEST_LOG"
 done
-printf '\n' >>"$NOMARCHY_DEV_TEST_LOG"
+printf '\n' >>"$DOLERITE_DEV_TEST_LOG"
 
 case "$1" in
   tee)
-    cat >"$NOMARCHY_DEV_TEST_CONF"
+    cat >"$DOLERITE_DEV_TEST_CONF"
     ;;
   install)
     # The staged file is the second-to-last argument.
-    cp "${@: -2:1}" "$NOMARCHY_DEV_TEST_SUDOERS"
+    cp "${@: -2:1}" "$DOLERITE_DEV_TEST_SUDOERS"
     ;;
 esac
 SH
@@ -37,32 +37,32 @@ chmod +x "$stub_bin/sudo"
 cat >"$stub_bin/gum" <<'SH'
 #!/bin/bash
 
-printf 'gum' >>"$NOMARCHY_DEV_TEST_LOG"
+printf 'gum' >>"$DOLERITE_DEV_TEST_LOG"
 for arg in "$@"; do
-  printf '\t%s' "$arg" >>"$NOMARCHY_DEV_TEST_LOG"
+  printf '\t%s' "$arg" >>"$DOLERITE_DEV_TEST_LOG"
 done
-printf '\n' >>"$NOMARCHY_DEV_TEST_LOG"
+printf '\n' >>"$DOLERITE_DEV_TEST_LOG"
 SH
 chmod +x "$stub_bin/gum"
 
-cat >"$stub_bin/nomarchy-system" <<'SH'
+cat >"$stub_bin/dolerite-system" <<'SH'
 #!/bin/bash
 [[ $1 == "reboot" ]] || exit 2
 
-printf 'reboot\n' >>"$NOMARCHY_DEV_TEST_LOG"
+printf 'reboot\n' >>"$DOLERITE_DEV_TEST_LOG"
 SH
-chmod +x "$stub_bin/nomarchy-system"
+chmod +x "$stub_bin/dolerite-system"
 
 run_dev() {
   local command="$1"
   shift
 
   HOME="$test_tmp/home" \
-    NOMARCHY_DEV_TEST_LOG="$log_file" \
-    NOMARCHY_DEV_TEST_CONF="$conf_file" \
-    NOMARCHY_DEV_TEST_SUDOERS="$sudoers_file" \
+    DOLERITE_DEV_TEST_LOG="$log_file" \
+    DOLERITE_DEV_TEST_CONF="$conf_file" \
+    DOLERITE_DEV_TEST_SUDOERS="$sudoers_file" \
     PATH="$stub_bin:$PATH" \
-    "$ROOT/bin/nomarchy-dev-$command" "$@"
+    "$ROOT/bin/dolerite-dev-$command" "$@"
 }
 
 make_checkout() {
@@ -78,17 +78,17 @@ checkout=$(make_checkout checkout)
 : >"$sudoers_file"
 run_dev link "$checkout" --no-reboot >"$test_tmp/link.out"
 
-[[ $(<"$conf_file") == "export NOMARCHY_PATH=\"$checkout\"" ]] ||
-  fail "dev link points NOMARCHY_PATH at the checkout" "$(<"$conf_file")"
-pass "dev link points NOMARCHY_PATH at the checkout"
+[[ $(<"$conf_file") == "export DOLERITE_PATH=\"$checkout\"" ]] ||
+  fail "dev link points DOLERITE_PATH at the checkout" "$(<"$conf_file")"
+pass "dev link points DOLERITE_PATH at the checkout"
 
 # sudo reads secure_path, not the caller's PATH, so the checkout has to come
-# first there too or `sudo nomarchy-*` runs the packaged copy.
+# first there too or `sudo dolerite-*` runs the packaged copy.
 [[ $(<"$sudoers_file") == "Defaults secure_path=\"$checkout/bin:/usr/local/sbin:/usr/local/bin:/usr/bin\"" ]] ||
   fail "dev link prepends the checkout to sudo's secure_path" "$(<"$sudoers_file")"
 pass "dev link prepends the checkout to sudo's secure_path"
 
-grep -Eq $'^sudo\tinstall\t-Dm440\t-o\troot\t-g\troot\t[^\t]+\t/etc/sudoers\\.d/nomarchy-dev-path$' "$log_file" ||
+grep -Eq $'^sudo\tinstall\t-Dm440\t-o\troot\t-g\troot\t[^\t]+\t/etc/sudoers\\.d/dolerite-dev-path$' "$log_file" ||
   fail "dev link installs the drop-in root-owned and read-only" "$(cat "$log_file")"
 pass "dev link installs the drop-in root-owned and read-only"
 
@@ -96,7 +96,7 @@ visudo -cf "$sudoers_file" >/dev/null ||
   fail "dev link writes a sudoers drop-in sudo can parse" "$(<"$sudoers_file")"
 pass "dev link writes a sudoers drop-in sudo can parse"
 
-grep -F "sudo now resolves nomarchy-* from $checkout/bin" "$test_tmp/link.out" >/dev/null ||
+grep -F "sudo now resolves dolerite-* from $checkout/bin" "$test_tmp/link.out" >/dev/null ||
   fail "dev link reports the sudo change" "$(cat "$test_tmp/link.out")"
 pass "dev link reports the sudo change"
 
@@ -130,13 +130,13 @@ pass "dev link rejects a path that does not exist"
 : >"$log_file"
 run_dev unlink --no-reboot
 
-grep -Fx $'sudo\ttee\t/etc/nomarchy.conf' "$log_file" >/dev/null ||
+grep -Fx $'sudo\ttee\t/etc/dolerite.conf' "$log_file" >/dev/null ||
   fail "dev unlink writes the package path without rebooting" "$(cat "$log_file")"
-[[ $(<"$conf_file") == 'export NOMARCHY_PATH="/usr/share/nomarchy"' ]] ||
+[[ $(<"$conf_file") == 'export DOLERITE_PATH="/usr/share/dolerite"' ]] ||
   fail "dev unlink writes the package path guard" "$(<"$conf_file")"
 
 # Left behind, it keeps sudo running a checkout nothing else points at.
-grep -Fx $'sudo\trm\t-f\t/etc/sudoers.d/nomarchy-dev-path' "$log_file" >/dev/null ||
+grep -Fx $'sudo\trm\t-f\t/etc/sudoers.d/dolerite-dev-path' "$log_file" >/dev/null ||
   fail "dev unlink drops the sudo secure_path drop-in" "$(cat "$log_file")"
 pass "dev unlink drops the sudo secure_path drop-in"
 
@@ -157,6 +157,6 @@ pass "interactive dev unlink keeps its reboot prompt"
 if run_dev unlink --invalid >"$test_tmp/invalid.out" 2>"$test_tmp/invalid.err"; then
   fail "dev unlink rejects unknown arguments"
 fi
-grep -F 'Usage: nomarchy dev unlink [--no-reboot]' "$test_tmp/invalid.err" >/dev/null ||
+grep -F 'Usage: dolerite dev unlink [--no-reboot]' "$test_tmp/invalid.err" >/dev/null ||
   fail "dev unlink explains valid arguments" "$(cat "$test_tmp/invalid.err")"
 pass "dev unlink rejects unknown arguments"

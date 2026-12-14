@@ -1,0 +1,11 @@
+#!/bin/bash
+
+# dolerite:summary=Toggle screensaver availability
+
+dolerite-toggle screensaver-off
+
+if dolerite-toggle-enabled screensaver-off; then
+  dolerite-notification-send -g 󱄄 "$(dolerite-i18n screensaver.disabled)"
+else
+  dolerite-notification-send -g 󱄄 "$(dolerite-i18n screensaver.enabled)"
+fi

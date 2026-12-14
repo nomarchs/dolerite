@@ -4,15 +4,15 @@ set -euo pipefail
 
 source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/base-test.sh"
 
-sleep_monitor="$ROOT/bin/nomarchy-system-sleep-monitor"
+sleep_monitor="$ROOT/bin/dolerite-system-sleep-monitor"
 tmpdir=$(mktemp -d)
 trap 'rm -rf "$tmpdir"' EXIT
 
 mock_bin="$tmpdir/bin"
-mock_nomarchy="$tmpdir/nomarchy"
+mock_dolerite="$tmpdir/dolerite"
 producer_pid_file="$tmpdir/producer-pid"
 lock_log="$tmpdir/lock-log"
-mkdir -p "$mock_bin" "$mock_nomarchy/bin"
+mkdir -p "$mock_bin" "$mock_dolerite/bin"
 
 cat >"$mock_bin/systemd-inhibit" <<'SH'
 #!/bin/bash
@@ -32,7 +32,7 @@ printf '   boolean true\n'
 exec sleep 30
 SH
 
-cat >"$mock_nomarchy/bin/nomarchy-system-sleep-lock" <<'SH'
+cat >"$mock_dolerite/bin/dolerite-system-sleep-lock" <<'SH'
 #!/bin/bash
 
 echo locked >>"$LOCK_LOG"
@@ -41,11 +41,11 @@ SH
 chmod +x \
   "$mock_bin/systemd-inhibit" \
   "$mock_bin/dbus-monitor" \
-  "$mock_nomarchy/bin/nomarchy-system-sleep-lock"
-ln -s "$sleep_monitor" "$mock_nomarchy/bin/nomarchy-system-sleep-monitor"
+  "$mock_dolerite/bin/dolerite-system-sleep-lock"
+ln -s "$sleep_monitor" "$mock_dolerite/bin/dolerite-system-sleep-monitor"
 
 start_us=${EPOCHREALTIME//[!0-9]/}
-NOMARCHY_PATH="$mock_nomarchy" \
+DOLERITE_PATH="$mock_dolerite" \
   PATH="$mock_bin:$PATH" \
   PRODUCER_PID_FILE="$producer_pid_file" \
   LOCK_LOG="$lock_log" \
@@ -78,7 +78,7 @@ SH
 chmod +x "$mock_bin/dbus-monitor"
 rm -f "$producer_pid_file"
 
-NOMARCHY_PATH="$mock_nomarchy" \
+DOLERITE_PATH="$mock_dolerite" \
   PATH="$mock_bin:$PATH" \
   PRODUCER_PID_FILE="$producer_pid_file" \
   LOCK_LOG="$lock_log" \

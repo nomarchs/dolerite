@@ -10,8 +10,8 @@ import "Model.js" as Model
 
 Panel {
   id: root
-  moduleName: "nomarchy.dropbox"
-  ipcTarget: "nomarchy.dropbox"
+  moduleName: "dolerite.dropbox"
+  ipcTarget: "dolerite.dropbox"
   manageIpc: false
 
   // Items inside the panel's lazily built content, null until it first
@@ -20,7 +20,7 @@ Panel {
   readonly property Item hero: panel.loadedContent ? panel.loadedContent.hero : null
   readonly property Item fileColumn: panel.loadedContent ? panel.loadedContent.fileColumn : null
 
-  property string nomarchyPath: Quickshell.env("NOMARCHY_PATH")
+  property string doleritePath: Quickshell.env("DOLERITE_PATH")
   property string focusSection: "login"
   property int fileIndex: 0
   property bool cursorActive: false
@@ -153,7 +153,7 @@ Panel {
   Service {
     id: dropbox
     settings: root.settings
-    nomarchyPath: root.nomarchyPath
+    doleritePath: root.doleritePath
   }
 
   Connections {

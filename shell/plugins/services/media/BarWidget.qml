@@ -6,9 +6,9 @@ import qs.Commons as Commons
 
 BarWidget {
   id: root
-  moduleName: "nomarchy.media"
+  moduleName: "dolerite.media"
 
-  readonly property var mediaService: bar?.shell?.firstPartyServiceFor("nomarchy.media")
+  readonly property var mediaService: bar?.shell?.firstPartyServiceFor("dolerite.media")
   readonly property var activePlayer: mediaService ? mediaService.activePlayer : null
   readonly property var sourcePlayers: mediaService ? mediaService.sourcePlayers : []
 

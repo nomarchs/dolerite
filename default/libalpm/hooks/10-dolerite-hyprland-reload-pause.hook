@@ -1,0 +1,11 @@
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Package
+Target = dolerite-settings
+
+[Action]
+Description = Pausing Hyprland config auto-reload for Dolerite settings update...
+When = PreTransaction
+Depends = dolerite
+Exec = /usr/bin/dolerite-hyprland-reload-guard pause

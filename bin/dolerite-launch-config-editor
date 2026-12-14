@@ -1,0 +1,15 @@
+#!/bin/bash
+
+# dolerite:summary=Open a config file in the user's editor and surface a toast
+# dolerite:args=<path>
+# dolerite:examples=dolerite launch config-editor ~/.config/hypr/hyprland.lua
+
+path="${1-}"
+
+if [[ -z $path ]]; then
+  echo "Usage: dolerite-launch-config-editor <path>" >&2
+  exit 1
+fi
+
+dolerite-notification-send -u low "$(dolerite-i18n config.editing)" "$path"
+exec dolerite-launch-editor "$path"

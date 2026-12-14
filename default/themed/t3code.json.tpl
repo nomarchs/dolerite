@@ -1,5 +1,5 @@
 {
-  "name": "Nomarchy",
+  "name": "Dolerite",
   "appearance": "{{ mode }}",
   "canvas": "{{ background }}",
   "accent": "{{ accent }}",

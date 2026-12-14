@@ -1,4 +1,4 @@
 cat <<EOF |
-command=$HOME/.local/share/nomarchy/bin/example
+command=$HOME/.local/share/dolerite/bin/example
 EOF
-  sudo tee /etc/nomarchy/example.conf
+  sudo tee /etc/dolerite/example.conf

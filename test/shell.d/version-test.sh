@@ -15,9 +15,9 @@ cat >"$stub_bin/pacman" <<'STUB'
 [[ $1 == "-Q" ]] || exit 1
 shift
 for package in "$@"; do
-  case ",${NOMARCHY_TEST_PACKAGES:-}," in
+  case ",${DOLERITE_TEST_PACKAGES:-}," in
     *",$package,"*)
-      echo "$package ${NOMARCHY_TEST_VERSION:-0.1.0rc2-1}"
+      echo "$package ${DOLERITE_TEST_VERSION:-0.1.0rc2-1}"
       exit 0
       ;;
   esac
@@ -28,13 +28,13 @@ STUB
 chmod +x "$stub_bin/pacman"
 
 version() {
-  NOMARCHY_TEST_PACKAGES="$1" \
-    NOMARCHY_PATH="${2:-/usr/share/nomarchy}" \
+  DOLERITE_TEST_PACKAGES="$1" \
+    DOLERITE_PATH="${2:-/usr/share/dolerite}" \
     PATH="$stub_bin:$PATH" \
-    "$ROOT/bin/nomarchy-version"
+    "$ROOT/bin/dolerite-version"
 }
 
-[[ $(version nomarchy) == "0.1.0rc2-1" ]] || fail "version reports the stable package"
+[[ $(version dolerite) == "0.1.0rc2-1" ]] || fail "version reports the stable package"
 pass "version reports the stable package"
 
 # A checkout reports its hash instead, so packages are irrelevant there.
@@ -42,6 +42,6 @@ pass "version reports the stable package"
 pass "version reports a dev checkout"
 
 if version "" >/dev/null 2>&1; then
-  fail "version fails when no Nomarchy package is installed"
+  fail "version fails when no Dolerite package is installed"
 fi
-pass "version fails when no Nomarchy package is installed"
+pass "version fails when no Dolerite package is installed"

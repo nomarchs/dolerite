@@ -1,0 +1,7 @@
+#!/bin/bash
+
+# dolerite:summary=Returns true when clamshell mode is active
+# dolerite:hidden=true
+
+# Clamshell = lid closed while driving one or more external monitors.
+dolerite-hw-laptop-closed && dolerite-hw-external-monitors

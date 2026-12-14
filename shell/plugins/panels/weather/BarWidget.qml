@@ -4,7 +4,7 @@ import qs.Ui
 
 BarWidget {
   id: root
-  moduleName: "nomarchy.weather"
+  moduleName: "dolerite.weather"
 
   function injectPanel() {
     var target = panelLoader.item
@@ -75,7 +75,7 @@ BarWidget {
 
     onPressed: function(b) {
       if (!root.bar) return
-      if (b === Qt.RightButton) root.bar.run("nomarchy-notification-send \"$(nomarchy-weather-status)\"")
+      if (b === Qt.RightButton) root.bar.run("dolerite-notification-send \"$(dolerite-weather-status)\"")
       else if (b === Qt.MiddleButton) root.refresh()
       else root.togglePanel()
     }

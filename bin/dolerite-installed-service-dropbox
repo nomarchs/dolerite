@@ -1,0 +1,12 @@
+#!/bin/bash
+
+# dolerite:summary=Check whether Dropbox is installed and running
+# dolerite:hidden=true
+
+set -euo pipefail
+
+if dolerite-cmd-present dropbox-cli && dropbox-cli running >/dev/null 2>&1; then
+  exit 0
+fi
+
+pgrep -x dropbox >/dev/null 2>&1

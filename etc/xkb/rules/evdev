@@ -1,6 +1,6 @@
-// Nomarchy's own XKB option. libxkbcommon reads /etc/xkb before the system
+// Dolerite's own XKB option. libxkbcommon reads /etc/xkb before the system
 // rules, which supply everything else.
 ! include %S/evdev
 
 ! option = symbols
-  nomarchy:shift_caps_compose = +nomarchy(shift_caps_compose)
+  dolerite:shift_caps_compose = +dolerite(shift_caps_compose)

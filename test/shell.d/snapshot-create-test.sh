@@ -26,7 +26,7 @@ chmod +x "$fake_bin/dolerite-cmd-missing"
 
 cat >"$fake_bin/dolerite-version" <<'STUB'
 #!/bin/bash
-echo 0.1.0rc2-1
+echo 0.1.0rc3-1
 STUB
 chmod +x "$fake_bin/dolerite-version"
 
@@ -70,7 +70,7 @@ chmod +x "$fake_bin/snapper"
 TEST_LOG="$test_tmp/calls.log" PATH="$fake_bin:$PATH" \
   bash "$snapshot" create >/dev/null
 
-grep -qFx 'snapper -c root create -c number -d 0.1.0rc2-1' "$test_tmp/calls.log" ||
+grep -qFx 'snapper -c root create -c number -d 0.1.0rc3-1' "$test_tmp/calls.log" ||
   fail "snapshot create snapshots each configured subvolume" "$(cat "$test_tmp/calls.log")"
 grep -qFx 'snapper -c root cleanup number' "$test_tmp/calls.log" ||
   fail "snapshot create prunes older snapshots"

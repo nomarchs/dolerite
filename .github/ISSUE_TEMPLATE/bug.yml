@@ -11,7 +11,7 @@ body:
     id: system-details
     attributes:
       label: System details
-      placeholder: e.g. AMD 9950X, NVIDIA 5090, Dolerite 0.1.0rc2
+      placeholder: e.g. AMD 9950X, NVIDIA 5090, Dolerite 0.1.0rc3
     validations:
       required: true
 

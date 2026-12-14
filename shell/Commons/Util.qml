@@ -87,7 +87,7 @@ QtObject {
   // else, including a bare "omarchy", is left alone.
   function canonicalPluginId(id) {
     var value = String(id || "")
-    return value.indexOf("omarchy.") === 0 ? "n" + value : value
+    return value.indexOf("omarchy.") === 0 ? "dolerite." + value.slice("omarchy.".length) : value
   }
 
   function canonicalWidgetId(id) {

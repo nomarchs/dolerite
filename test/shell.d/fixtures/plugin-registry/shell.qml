@@ -131,6 +131,11 @@ ShellRoot {
     registry.parseScanOutput(scan)
 
     root.assertDeepEqual(pluginIds(), [
+      "dolerite.bar",
+      "dolerite.first-widget",
+      "dolerite.future-auth",
+      "dolerite.grouped-panel",
+      "dolerite.hybrid",
       "local.bar",
       "local.first-widget",
       "local.future-auth",
@@ -138,11 +143,6 @@ ShellRoot {
       "local.hybrid",
       "local.tray",
       "local.weather",
-      "dolerite.bar",
-      "dolerite.first-widget",
-      "dolerite.future-auth",
-      "dolerite.grouped-panel",
-      "dolerite.hybrid",
       "third.bar",
       "third.begin-widget",
       "third.center-widget",

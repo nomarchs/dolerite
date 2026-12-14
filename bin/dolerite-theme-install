@@ -31,7 +31,7 @@ REPO_PATH="$REPO_URL"
 [[ $REPO_PATH != *"://"* && $REPO_PATH == *:* && ${REPO_PATH%%:*} != */* ]] && REPO_PATH="${REPO_PATH#*:}"
 # Community themes made for Omarchy are named omarchy-<name>-theme (needed by
 # those repos); they install under the same name as dolerite-<name>-theme.
-THEME_NAME=$(basename -- "$REPO_PATH" .git | sed -E 's/^n?omarchy-//; s/-theme$//' | tr '[:upper:]' '[:lower:]')
+THEME_NAME=$(basename -- "$REPO_PATH" .git | sed -E 's/^(omarchy|dolerite)-//; s/-theme$//' | tr '[:upper:]' '[:lower:]')
 THEME_PATH="$THEMES_DIR/$THEME_NAME"
 
 # The name comes from the URL, is joined into a path that is about to be

@@ -21,3 +21,9 @@ imported.
   [CREDITS.md](CREDITS.md).
 - Added the Dolerite copyright line to [LICENSE](LICENSE). The upstream
   copyright notice stays.
+
+## Earlier name
+
+Until 2026-12-14 the project was called Nomarchy: this repository was
+`nomarchs/nomarchy`, its packages lived in the `[nomarchy]` repository on
+`nomarchy.dev`. Releases up to `v0.1.0rc2` carry that name.

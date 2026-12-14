@@ -10,7 +10,8 @@ Dolerite is a fork of [Omarchy](https://omarchy.org), the project by DHH
 of Omarchy; [UPSTREAM.md](UPSTREAM.md) names the exact release and commit, and
 [CREDITS.md](CREDITS.md) lists the third-party works included here. Dolerite is
 maintained separately at [nomarchs/dolerite](https://github.com/nomarchs/dolerite)
-and is not affiliated with the Omarchy project.
+and is not affiliated with the Omarchy project. Until December 2026 it was
+called Nomarchy.
 
 ## How Dolerite differs from Omarchy
 

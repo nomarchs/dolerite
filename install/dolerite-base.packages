@@ -99,8 +99,9 @@ omacalc
 omacut
 omawrite
 dolerite-nvim
-# Stock power-profiles-daemon has no cppc_cpufreq driver, so profiles do nothing
-# on ARM laptops. Back to stock once upstream merges MR !236 and !239.
+# Stock power-profiles-daemon 0.30 ignores the kernel's balanced-performance
+# platform profile (amd-pmf, acer-wmi, alienware-wmi-wmax, surface). Back to
+# stock once upstream releases the fix (MR !238).
 dolerite-power-profiles-daemon
 omasnap
 # OWE owns desktop video backgrounds and feeds the lock screen its frames.

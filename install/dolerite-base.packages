@@ -53,7 +53,6 @@ gum
 gvfs-mtp
 gvfs-nfs
 gvfs-smb
-hype
 hyprland
 hyprland-guiutils
 hyprland-preview-share-picker
@@ -78,7 +77,6 @@ luarocks
 man-db
 mariadb-libs
 mise-bin
-monologue
 mpv
 mpv-mpris
 nautilus
@@ -89,9 +87,6 @@ noto-fonts-cjk
 noto-fonts-emoji
 nss-mdns
 nvim
-omacalc
-omacut
-omawrite
 dolerite-nvim
 # Stock power-profiles-daemon 0.30 ignores the kernel's balanced-performance
 # platform profile (amd-pmf, acer-wmi, alienware-wmi-wmax, surface). Back to
@@ -114,14 +109,12 @@ qt6-multimedia
 qt6-svg
 qt6-wayland
 ttfx
-qemu-user-static-binfmt
 qrencode
 qt6-imageformats
 quickshell
 ripgrep
 ruby
 sddm
-signed
 slurp
 socat
 starship

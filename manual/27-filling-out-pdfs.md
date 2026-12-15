@@ -2,7 +2,7 @@
 
 Dolerite ships with a nice, basic PDF viewer called Document Viewer. This is the program that'll open any PDFs you just double click on.
 
-But you can only use Document Viewer to fill out PDFs that have been setup as forms. If you need to fill out PDFs that haven't, or you need to sign a PDF, use [Signed](https://github.com/omacom/signed). Start it via the application launcher (`Super + Space`), or right-click the file, select _Open With..._, and pick Signed.
+But you can only use Document Viewer to fill out PDFs that have been setup as forms. If you need to fill out PDFs that haven't, or you need to sign a PDF, use [Signed](https://github.com/omacom/signed). Add it under _Install > Package_ (`signed`), then start it via the application launcher (`Super + Space`), or right-click the file, select _Open With..._, and pick Signed.
 
 Press `T` to type text and `D` to put down today's date. Both land where your mouse pointer is. Drag anything to move it, drag its corner to make it bigger or smaller, and double-click text to change it.
 

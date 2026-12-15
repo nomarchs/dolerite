@@ -10,8 +10,10 @@ o.bind("SUPER + SHIFT + N", "Editor", { dolerite = "editor" })
 if o.preinstalled_bindings_enabled() then
   -- Bindings for preinstalled Dolerite applications, TUIs, and web apps.
   o.bind("SUPER + ALT + RETURN", "Tmux", { dolerite = "terminal-tmux" })
-  o.bind("SUPER + SHIFT + Q", "Calculator", "omacalc")
-  o.bind("XF86Calculator", "Calculator", "omacalc")
+  if o.cmd_present("omacalc") then
+    o.bind("SUPER + SHIFT + Q", "Calculator", "omacalc")
+    o.bind("XF86Calculator", "Calculator", "omacalc")
+  end
   o.bind("SUPER + SHIFT + M", "Music", { dolerite = "spotify" })
   if o.cmd_present("cliamp") then
     o.bind("SUPER + SHIFT + ALT + M", "Music TUI", { tui = "cliamp", focus = true })
@@ -23,7 +25,9 @@ if o.preinstalled_bindings_enabled() then
   if o.cmd_present("obsidian") then
     o.bind("SUPER + SHIFT + O", "Obsidian", { launch = "obsidian", focus = "^obsidian$" })
   end
-  o.bind("SUPER + SHIFT + W", "Omawrite", { launch = "omawrite" })
+  if o.cmd_present("omawrite") then
+    o.bind("SUPER + SHIFT + W", "Omawrite", { launch = "omawrite" })
+  end
   o.bind("SUPER + SHIFT + SLASH", "Passwords", { dolerite = "1password" })
 
   o.bind("SUPER + SHIFT + A", "ChatGPT", { webapp = "https://chatgpt.com" })

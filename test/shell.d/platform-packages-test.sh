@@ -15,7 +15,7 @@ fake_platform "$work/x86" x86
 defaults=$(PATH="$work/x86/bin:$ROOT/bin:$PATH" dolerite-pkg-defaults)
 [[ $defaults == "$(dolerite-pkg-defaults x86)" ]] || fail "the detected platform selects its own list"
 printf '%s\n' "$defaults" >"$work/x86.packages"
-grep -Fxq superwhisper-bin "$work/x86.packages" || fail "Superwhisper is a default package"
+grep -Fxq hyprland "$work/x86.packages" || fail "Hyprland is a default package"
 [[ -z $(sort "$work/x86.packages" | uniq -d) ]] || fail "each package is listed once"
 [[ $defaults == "$base" ]] || fail "x86_64 installs exactly the base list"
 [[ $defaults == "$(grep -v '^#' "$ROOT/install/dolerite-base.packages" | grep -v '^$')" ]] ||

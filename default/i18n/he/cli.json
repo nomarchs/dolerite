@@ -105,7 +105,6 @@
   "default.terminalSet": "%1 הוא כעת מסוף ברירת המחדל",
   "dictation.hint": "החזק את Right Alt כדי להכתיב, או החלף מצב עם Alt + Space.",
   "dictation.installVoxtype": "להתקין את Voxtype + מודל AI (~150MB) כדי להפעיל הכתבה?",
-  "dictation.superwhisperReady": "הכתבת Superwhisper מוכנה",
   "dictation.voxtypeReady": "הכתבת Voxtype מוכנה",
   "directBoot.disable": "להשבית אתחול ישיר (להסיר את רשומת ה-EFI של Dolerite)?",
   "directBoot.setup": "להגדיר אתחול ישיר (כך שאתחול מתמונת מצב יצטרך להתבצע דרך ה-bios)?",

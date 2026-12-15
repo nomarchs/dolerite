@@ -103,7 +103,6 @@
   "default.terminalSet": "%1 kini menjadi terminal bawaan",
   "dictation.hint": "Tahan Right Alt untuk mendikte, atau alihkan dengan Alt + Space.",
   "dictation.installVoxtype": "Pasang Voxtype + model AI (~150MB) untuk mengaktifkan dikte?",
-  "dictation.superwhisperReady": "Dikte Superwhisper Siap",
   "dictation.voxtypeReady": "Dikte Voxtype Siap",
   "directBoot.disable": "Nonaktifkan boot langsung (hapus entri EFI Dolerite)?",
   "directBoot.setup": "Siapkan boot langsung (jadi boot snapshot harus lewat bios)?",

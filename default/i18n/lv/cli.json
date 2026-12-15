@@ -105,7 +105,6 @@
   "default.terminalSet": "%1 tagad ir noklusējuma terminālis",
   "dictation.hint": "Turiet nospiestu labo Alt, lai diktētu, vai pārslēdziet ar Alt + Space.",
   "dictation.installVoxtype": "Instalēt Voxtype + AI modeli (~150MB), lai iespējotu diktēšanu?",
-  "dictation.superwhisperReady": "Superwhisper diktēšana gatava",
   "dictation.voxtypeReady": "Voxtype diktēšana gatava",
   "directBoot.disable": "Atspējot tiešo sāknēšanu (noņemt Dolerite EFI ierakstu)?",
   "directBoot.setup": "Iestatīt tiešo sāknēšanu (tad momentuzņēmumu sāknēšana jāveic caur bios)?",

@@ -103,7 +103,6 @@
   "default.terminalSet": "%1 giờ là terminal mặc định",
   "dictation.hint": "Nhấn giữ Right Alt để đọc chính tả, hoặc bật/tắt bằng Alt + Space.",
   "dictation.installVoxtype": "Cài Voxtype + mô hình AI (~150MB) để bật đọc chính tả?",
-  "dictation.superwhisperReady": "Đọc chính tả Superwhisper đã sẵn sàng",
   "dictation.voxtypeReady": "Đọc chính tả Voxtype đã sẵn sàng",
   "directBoot.disable": "Tắt khởi động trực tiếp (xóa mục EFI Dolerite)?",
   "directBoot.setup": "Thiết lập khởi động trực tiếp (khởi động snapshot phải qua bios)?",

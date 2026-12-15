@@ -1,5 +1,5 @@
 #!/bin/bash
-# Bridge for programs written for Omarchy: needed by owe and superwhisper-bin, which call it to enable plugins.
+# Bridge for programs written for Omarchy: needed by owe, which calls it to enable plugins.
 if [[ -z ${DOLERITE_SHELL_IPC_TIMEOUT:-} && -n ${OMARCHY_SHELL_IPC_TIMEOUT:-} ]]; then
   export DOLERITE_SHELL_IPC_TIMEOUT=$OMARCHY_SHELL_IPC_TIMEOUT
 fi

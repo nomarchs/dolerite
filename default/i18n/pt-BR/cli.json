@@ -105,7 +105,6 @@
   "default.terminalSet": "%1 agora é o terminal padrão",
   "dictation.hint": "Segure o Alt direito para ditar ou alterne com Alt + Space.",
   "dictation.installVoxtype": "Instalar Voxtype + modelo de IA (~150MB) para ativar o ditado?",
-  "dictation.superwhisperReady": "Ditado Superwhisper pronto",
   "dictation.voxtypeReady": "Ditado Voxtype pronto",
   "directBoot.disable": "Desativar inicialização direta (remover entrada EFI do Dolerite)?",
   "directBoot.setup": "Configurar inicialização direta (boot de snapshot só pela BIOS)?",

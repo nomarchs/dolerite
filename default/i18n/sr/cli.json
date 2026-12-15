@@ -105,7 +105,6 @@
   "default.terminalSet": "%1 је сада подразумевани терминал",
   "dictation.hint": "Држите Right Alt за диктирање, или пребаците са Alt + Space.",
   "dictation.installVoxtype": "Инсталирати Voxtype + AI модел (~150MB) за диктирање?",
-  "dictation.superwhisperReady": "Superwhisper диктирање спремно",
   "dictation.voxtypeReady": "Voxtype диктирање спремно",
   "directBoot.disable": "Онемогућити директно покретање (уклонити Dolerite EFI унос)?",
   "directBoot.setup": "Подесити директно покретање (покретање снимака тада иде преко bios-а)?",

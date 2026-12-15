@@ -104,7 +104,6 @@
   "default.terminalSet": "%1 artık varsayılan terminal",
   "dictation.hint": "Dikte için Sağ Alt tuşunu basılı tutun veya Alt + Space ile açıp kapatın.",
   "dictation.installVoxtype": "Dikteyi etkinleştirmek için Voxtype + yapay zekâ modeli (~150MB) kurulsun mu?",
-  "dictation.superwhisperReady": "Superwhisper Dikte Hazır",
   "dictation.voxtypeReady": "Voxtype Dikte Hazır",
   "directBoot.disable": "Doğrudan önyükleme devre dışı bırakılsın mı (Dolerite EFI girdisi kaldırılır)?",
   "directBoot.setup": "Doğrudan önyükleme kurulsun mu (anlık görüntüden önyükleme BIOS üzerinden yapılmalıdır)?",

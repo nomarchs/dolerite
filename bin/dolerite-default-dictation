@@ -2,7 +2,7 @@
 
 # dolerite:summary=Get or set the default dictation backend
 # dolerite:args=[backend]
-# dolerite:examples=dolerite default dictation | dolerite default dictation superwhisper
+# dolerite:examples=dolerite default dictation | dolerite default dictation voxtype
 
 if (($# > 1)); then
   echo "Usage: dolerite default dictation [backend]" >&2

@@ -106,7 +106,6 @@
   "default.terminalSet": "%1 тепер типовий термінал",
   "dictation.hint": "Утримуйте правий Alt, щоб диктувати, або перемикайте за допомогою Alt + Space.",
   "dictation.installVoxtype": "Встановити Voxtype + модель ШІ (~150MB), щоб увімкнути диктування?",
-  "dictation.superwhisperReady": "Диктування Superwhisper готове",
   "dictation.voxtypeReady": "Диктування Voxtype готове",
   "directBoot.disable": "Вимкнути пряме завантаження (видалити запис Dolerite EFI)?",
   "directBoot.setup": "Налаштувати пряме завантаження (щоб завантаження зі знімків виконувалося через bios)?",

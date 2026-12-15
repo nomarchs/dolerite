@@ -106,7 +106,6 @@
   "default.terminalSet": "%1 je zdaj privzeti terminal",
   "dictation.hint": "Držite desni Alt za narekovanje ali preklopite z Alt + Space.",
   "dictation.installVoxtype": "Namestiti Voxtype + model AI (~150MB) za narekovanje?",
-  "dictation.superwhisperReady": "Narekovanje Superwhisper pripravljeno",
   "dictation.voxtypeReady": "Narekovanje Voxtype pripravljeno",
   "directBoot.disable": "Onemogočiti neposredni zagon (odstraniti vnos EFI za Dolerite)?",
   "directBoot.setup": "Nastaviti neposredni zagon (zagon posnetkov bo potem možen le prek BIOS-a)?",

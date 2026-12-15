@@ -104,7 +104,6 @@
   "default.terminalSet": "%1 اکنون ترمینال پیش‌فرض است",
   "dictation.hint": "برای دیکته Alt راست را نگه دارید، یا با Alt + Space تغییر وضعیت دهید.",
   "dictation.installVoxtype": "برای فعال‌کردن دیکته، Voxtype + مدل هوش مصنوعی (~150MB) نصب شود؟",
-  "dictation.superwhisperReady": "دیکته Superwhisper آماده است",
   "dictation.voxtypeReady": "دیکته Voxtype آماده است",
   "directBoot.disable": "بوت مستقیم غیرفعال شود (ورودی EFI‏ Dolerite حذف شود)؟",
   "directBoot.setup": "بوت مستقیم راه‌اندازی شود (پس بوت اسنپ‌شات باید از طریق bios انجام شود)؟",

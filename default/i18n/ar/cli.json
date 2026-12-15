@@ -108,7 +108,6 @@
   "default.terminalSet": "أصبح %1 الآن الطرفية الافتراضية",
   "dictation.hint": "استمر في الضغط على Right Alt للإملاء، أو بدّل باستخدام Alt + Space.",
   "dictation.installVoxtype": "ثبّت Voxtype + نموذج الذكاء الاصطناعي (~150MB) لتمكين الإملاء؟",
-  "dictation.superwhisperReady": "إملاء Superwhisper جاهز",
   "dictation.voxtypeReady": "إملاء Voxtype جاهز",
   "directBoot.disable": "تعطيل الإقلاع المباشر (إزالة إدخال Dolerite EFI)؟",
   "directBoot.setup": "إعداد الإقلاع المباشر (بحيث يتم إقلاع اللقطات عبر BIOS)؟",

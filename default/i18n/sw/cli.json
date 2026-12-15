@@ -104,7 +104,6 @@
   "default.terminalSet": "%1 sasa ni terminali chaguomsingi",
   "dictation.hint": "Shikilia Alt ya kulia kwa imla, au geuza kwa Alt + Space.",
   "dictation.installVoxtype": "Sakinisha Voxtype + modeli ya AI (~150MB) ili kuwasha imla?",
-  "dictation.superwhisperReady": "Imla ya Superwhisper iko tayari",
   "dictation.voxtypeReady": "Imla ya Voxtype iko tayari",
   "directBoot.disable": "Zima kuwasha moja kwa moja (ondoa ingizo la EFI la Dolerite)?",
   "directBoot.setup": "Weka kuwasha moja kwa moja (kuwasha kwa snapshot lazima kupitia bios)?",

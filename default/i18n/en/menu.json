@@ -438,6 +438,9 @@
   "trigger.share.receive": {
     "label": "Receive"
   },
+  "trigger.share.install": {
+    "label": "Install LocalSend"
+  },
   "trigger.tests.network-speedtest": {
     "label": "Network Speed Test"
   },
@@ -815,6 +818,9 @@
   "install.service.bitwarden": {
     "label": "Bitwarden"
   },
+  "install.service.localsend": {
+    "label": "LocalSend"
+  },
   "install.service.microsoft": {
     "label": "Microsoft"
   },
@@ -1057,6 +1063,9 @@
   },
   "remove.service.tailscale": {
     "label": "Tailscale"
+  },
+  "remove.service.localsend": {
+    "label": "LocalSend"
   },
   "remove.service.microsoft": {
     "label": "Microsoft"

@@ -38,7 +38,9 @@ Aether is not preinstalled. Add it under _Install > Package_ (`aether`) and star
 
 [LocalSend](https://localsend.org/) lets you send files to other devices on the same network running the app, like Apple's AirDrop. It's cross-platform, though, so you can send files to and from Windows, macOS, Android, iOS, and of course Linux.
 
-You can open the Share menu on `Super + Ctrl + S` or under _Trigger > Share_ in the Dolerite menu. It gives you four options:
+LocalSend is not preinstalled. Add it under _Install > Service > LocalSend_, or pick _Install LocalSend_ in the Share menu; that also opens LocalSend's port (53317) in the firewall. _Remove > Services > LocalSend_ takes it out again and closes the port.
+
+You can open the Share menu on `Super + Ctrl + S` or under _Trigger > Share_ in the Dolerite menu. Once LocalSend is installed, it gives you four options:
 
 - **Clipboard** sends whatever you've copied as a text file. Great for getting a link or a snippet onto your phone without emailing yourself.
 - **File** opens a file picker where you can select several at once.
@@ -49,7 +51,7 @@ The same thing works from the terminal with `dolerite share clipboard`, `dolerit
 
 You can also send straight from the file manager: right-click any selection in Nautilus and pick _Send via LocalSend_.
 
-Dolerite's firewall is closed by default except for LocalSend's port, so this works out of the box on a fresh install. See [security](48-security.md).
+Dolerite's firewall blocks all incoming traffic by default; installing LocalSend through Dolerite opens its port, so receiving works right away. See [security](48-security.md).
 
 ## LibreOffice
 

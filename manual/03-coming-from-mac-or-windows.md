@@ -31,7 +31,7 @@ Windows folks: your Win + V clipboard history lives on `Super + Ctrl + V`, and i
 | You reach for | In Dolerite |
 | ------------- | ---------- |
 | Spotlight / Raycast / Start menu | `Super + Space` — the Dolerite menu |
-| AirDrop | LocalSend, via `Super + Ctrl + S` — see [GUIs](22-guis.md) |
+| AirDrop | LocalSend (install it from the Share menu), via `Super + Ctrl + S` — see [GUIs](22-guis.md) |
 | Cmd + Shift + 4 / Win + Shift + S | `Super + Ctrl + Alt + C` or `Print Screen` — see [screenshots & recording](12-screenshots-recording.md) |
 | Notification Center | Notification history on `Super + Shift + Alt + ,` |
 | Time Machine (for the system) | Automatic [system snapshots](47-system-snapshots.md) on every update |

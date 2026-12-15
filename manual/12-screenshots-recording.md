@@ -80,4 +80,4 @@ It works from the terminal too, if you already know what you want: `dolerite tra
 
 ## Sending it somewhere
 
-Once you've got the file, `Super + Ctrl + S` opens the Share menu and sends it to another device on your network via LocalSend. See [GUIs](22-guis.md) for that.
+Once you've got the file, `Super + Ctrl + S` opens the Share menu and sends it to another device on your network via LocalSend, which the Share menu offers to install the first time. See [GUIs](22-guis.md) for that.

@@ -182,12 +182,18 @@ cat >"$fake_root/bin/dolerite-notification-send" <<'EOF'
 printf '%s\n' "$*" >>"$NOTIFY_ARGV_LOG"
 EOF
 
+# Omacut is optional: the stub reports it installed only when FAKE_OMACUT is set.
+cat >"$fake_root/bin/dolerite-cmd-present" <<'EOF'
+#!/bin/bash
+[[ $1 == omacut && -n ${FAKE_OMACUT:-} ]]
+EOF
+
 for stub in dolerite-osd dolerite-shell ffmpeg; do
   printf '#!/bin/bash\nexit 0\n' >"$fake_root/bin/$stub"
 done
 chmod +x "$fake_root/bin/"*
 
-YTDLP_ARGV_LOG="$ytdlp_argv" NOTIFY_ARGV_LOG="$notify_argv" YTDLP_FAKE_FILE="$fake_file" \
+FAKE_OMACUT=1 YTDLP_ARGV_LOG="$ytdlp_argv" NOTIFY_ARGV_LOG="$notify_argv" YTDLP_FAKE_FILE="$fake_file" \
   DOLERITE_PATH="$fake_root" DOLERITE_YTDLP_DIR="$fake_dir" \
   bash -c '
     source "$1"
@@ -237,3 +243,7 @@ YTDLP_ARGV_LOG="$ytdlp_argv" NOTIFY_ARGV_LOG="$notify_argv" YTDLP_FAKE_FILE="$fa
 grep -qF -- "Download complete Real_Clip [id]" "$notify_argv" ||
   fail "yt-dlp native host falls back to the filename when no title record arrives" "$(cat "$notify_argv")"
 pass "yt-dlp native host falls back to the filename when no title record arrives"
+
+grep -qF -- "--action Open mpv -- --with $fake_file" "$notify_argv" ||
+  fail "yt-dlp native host offers no Cut action without Omacut" "$(cat "$notify_argv")"
+pass "yt-dlp native host offers no Cut action without Omacut"

@@ -146,13 +146,16 @@ download_url() {
 
     # Best-effort: the download already succeeded, and under `set -e` a failed
     # toast would exit before the thumbnail cleanup below is ever scheduled.
-    # Open plays it, Cut takes it into Omacut; clicking the card plays it too.
-    # `--` keeps mpv from parsing a leading-dash filename as an option; the path
-    # is one discrete --with argument, so it never reaches a shell.
+    # Open plays it, Cut takes it into Omacut where that is installed; clicking
+    # the card plays it too. `--` keeps mpv from parsing a leading-dash filename
+    # as an option; the path is one discrete --with argument, so it never
+    # reaches a shell.
+    local cut_action=()
+    dolerite-cmd-present omacut && cut_action=(--action "$(dolerite-i18n download.cut)" omacut)
     dolerite-notification-send -g 󰄬 "$(dolerite-i18n download.complete)" "$title" \
       -t 10000 --image "${preview:-$filepath}" \
       --action "$(dolerite-i18n download.open)" mpv -- \
-      --action "$(dolerite-i18n download.cut)" omacut \
+      "${cut_action[@]}" \
       --with "$filepath" || true
 
     # The shell loads the thumbnail into memory when the toast appears and never

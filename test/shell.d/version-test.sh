@@ -17,7 +17,7 @@ shift
 for package in "$@"; do
   case ",${DOLERITE_TEST_PACKAGES:-}," in
     *",$package,"*)
-      echo "$package ${DOLERITE_TEST_VERSION:-0.1.0rc3-1}"
+      echo "$package ${DOLERITE_TEST_VERSION:-0.1.0rc4-1}"
       exit 0
       ;;
   esac
@@ -34,7 +34,7 @@ version() {
     "$ROOT/bin/dolerite-version"
 }
 
-[[ $(version dolerite) == "0.1.0rc3-1" ]] || fail "version reports the stable package"
+[[ $(version dolerite) == "0.1.0rc4-1" ]] || fail "version reports the stable package"
 pass "version reports the stable package"
 
 # A checkout reports its hash instead, so packages are irrelevant there.

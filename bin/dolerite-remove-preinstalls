@@ -40,11 +40,6 @@ if gum confirm --affirmative "$(dolerite-i18n common.yes)" --negative "$(dolerit
   fi
 
   dolerite-pkg-drop \
-    aether \
-    cliamp \
-    libreoffice-fresh \
-    obsidian \
-    moonlight-qt \
     omacut \
     monologue \
     omacalc \

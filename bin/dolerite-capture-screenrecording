@@ -448,13 +448,15 @@ stop_screenrecording() {
     fi
     echo "$filename"
 
-    local image_args=()
+    local image_args=() cut_action=()
     [[ -s $preview ]] && image_args=(--image "$preview")
+    # Omacut is optional; offer Cut only where it is installed.
+    dolerite-cmd-present omacut && cut_action=(--action "$(dolerite-i18n capture.recordingCut)" omacut)
 
     dolerite-notification-send "$(dolerite-i18n capture.recordingSaved)" "$(recording_details "$filename")" \
       -t 10000 "${image_args[@]}" \
       --action "$(dolerite-i18n capture.recordingOpen)" mpv -- \
-      --action "$(dolerite-i18n capture.recordingCut)" omacut \
+      "${cut_action[@]}" \
       --with "$filename"
 
     # The shell loads the preview into memory when the toast appears and never

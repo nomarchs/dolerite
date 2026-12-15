@@ -26,7 +26,7 @@ Obsidian is not preinstalled. Add it under _Install > Package_ (`obsidian`); fro
 
 [Omawrite](https://github.com/omacom-io/omawrite) is a dead-simple Markdown writing app from the Omarchy project. No vaults, no plugins, just you and the words.
 
-You start Omawrite with `Super + Shift + W`.
+Omawrite is not preinstalled. Add it under _Install > Package_ (`omawrite`); from the next login on, `Super + Shift + W` starts it.
 
 ## Aether
 
@@ -61,19 +61,19 @@ LibreOffice is not preinstalled. Add it under _Install > Package_ (`libreoffice-
 
 [Hype](https://github.com/omacom/hype) is a dead-simple presentation app from the Omarchy project. Your deck is a single Markdown file with its images and videos beside it: write each slide below a live preview, drag slides into order, then present fullscreen or export to PDF and PowerPoint. It even picks up your Dolerite theme.
 
-You start Hype via the application launcher (`Super + Space`). Press `?` inside it to see every shortcut.
+Hype is not preinstalled. Add it under _Install > Package_ (`hype`) and start it via the application launcher (`Super + Space`). Press `?` inside it to see every shortcut.
 
 ## Signed
 
 [Signed](https://github.com/omacom/signed) is a dead-simple app from the Omarchy project to sign PDFs and fill them in. Put your saved signature, text, and today's date anywhere on a page, then save a signed copy beside the original. See [Filling out PDFs](27-filling-out-pdfs.md) for how.
 
-You start Signed via the application launcher (`Super + Space`), or open a PDF with it from the file manager.
+Signed is not preinstalled. Add it under _Install > Package_ (`signed`), then start it via the application launcher (`Super + Space`), or open a PDF with it from the file manager.
 
 ## Omacalc
 
 [Omacalc](https://github.com/omacom-io/omacalc) is a dead-simple calculator from the Omarchy project, which opens in a floating window.
 
-You start Omacalc with `Super + Shift + Q` (or the calculator key, if your keyboard has one).
+Omacalc is not preinstalled. Add it under _Install > Package_ (`omacalc`); from the next login on, `Super + Shift + Q` (or the calculator key, if your keyboard has one) starts it.
 
 ## Signal
 
@@ -91,7 +91,7 @@ You start mpv via the application launcher (`Super + Space`) or just double-clic
 
 [Omacut](https://github.com/omacom-io/omacut) is a dead-simple video trimmer from the Omarchy project. When all you need is to cut the start and end off a clip, it beats firing up a full video editor.
 
-You start Omacut via the application launcher (`Super + Space`).
+Omacut is not preinstalled. Add it under _Install > Package_ (`omacut`) and start it via the application launcher (`Super + Space`). Once it is installed, the notifications for finished screen recordings and video downloads offer _Cut_ to open the clip in it.
 
 ## Monologue
 
@@ -99,4 +99,4 @@ You start Omacut via the application launcher (`Super + Space`).
 
 Stop the take and it opens right away in a built-in editor. Double-click a clip to split it, drag the handles to trim each piece, and remove the parts you don't want. Then save it as an MP4. Your original recording is kept until you discard it, so you can always come back and cut it differently.
 
-You start Monologue via the application launcher (`Super + Space`).
+Monologue is not preinstalled. Add it under _Install > Package_ (`monologue`) and start it via the application launcher (`Super + Space`).

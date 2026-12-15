@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# dolerite:summary=Remove preinstalled Dolerite applications (web apps, TUIs, and selected packages).
+# dolerite:summary=Remove the preinstalled Dolerite web apps, TUIs and mise tools.
 
 if gum confirm --affirmative "$(dolerite-i18n common.yes)" --negative "$(dolerite-i18n common.no)" "$(dolerite-i18n preinstalls.confirmRemove)"; then
   echo -e "Removing preinstalled Dolerite applications...\n"
@@ -38,12 +38,4 @@ if gum confirm --affirmative "$(dolerite-i18n common.yes)" --negative "$(dolerit
     grep -Eq '^mise use -g .*"(muse"|http:muse\[)' ~/.local/bin/muse; then
     rm -f ~/.local/bin/muse
   fi
-
-  dolerite-pkg-drop \
-    omacut \
-    monologue \
-    omacalc \
-    omawrite \
-    hype \
-    signed
 fi

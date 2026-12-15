@@ -11,7 +11,6 @@ mock_bin="$test_tmp/bin"
 test_home="$test_tmp/home"
 marker="$test_home/.local/state/dolerite/preinstalls-removed"
 mise_config="$test_tmp/etc/mise/config.toml"
-pkg_log="$test_tmp/packages"
 mkdir -p "$mock_bin" "$test_home/.local/state/dolerite"
 
 for command in dolerite-webapp-remove-all dolerite-tui-remove-all dolerite-refresh-applications hyprctl; do
@@ -22,17 +21,6 @@ cat >"$mock_bin/gum" <<'SH'
 #!/bin/bash
 [[ $1 == confirm ]] && exit "${DOLERITE_TEST_CONFIRM:-0}"
 exit 0
-SH
-
-cat >"$mock_bin/dolerite-pkg-add" <<'SH'
-#!/bin/bash
-printf '%s\n' "$@" >"$DOLERITE_TEST_PKG_LOG"
-exit "${DOLERITE_TEST_PKG_ADD_STATUS:-0}"
-SH
-
-cat >"$mock_bin/dolerite-pkg-drop" <<'SH'
-#!/bin/bash
-printf '%s\n' "$@" >"$DOLERITE_TEST_PKG_LOG"
 SH
 
 cat >"$mock_bin/mise" <<'SH'
@@ -64,21 +52,13 @@ miserc="$test_home/.config/mise/miserc.toml"
 ignore_line="ignored_config_paths = [\"$mise_config\"]"
 mkdir -p "$(dirname "$miserc")"
 printf 'env = ["work"]' >"$miserc"
-export DOLERITE_TEST_PKG_LOG="$pkg_log"
-
-# Both scripts restore and remove the same set, and every package in it has to be
-# one Dolerite actually ships, or Remove Preinstalls takes out an app the user
-# chose from the menu and Install Preinstalls puts back one we retired.
-mapfile -t shipped < <(sed -e 's/[[:space:]]*#.*$//' -e '/^[[:space:]]*$/d' "$ROOT/install/dolerite-base.packages")
 
 "$ROOT/bin/dolerite-install-preinstalls" >/dev/null
-mapfile -t restored <"$pkg_log"
 grep -Fx 'reshim --system' "$DOLERITE_TEST_MISE_LOG" >/dev/null || fail "Install Preinstalls rebuilds the mise shims"
 pass "Install Preinstalls rebuilds the mise shims"
 
 : >"$DOLERITE_TEST_MISE_LOG"
 "$ROOT/bin/dolerite-remove-preinstalls" >/dev/null
-mapfile -t dropped <"$pkg_log"
 [[ $(<"$miserc") == "env = [\"work\"]"$'\n'"$ignore_line" ]] ||
   fail "Remove Preinstalls has mise skip Dolerite's declarations for this user" "$(<"$miserc")"
 grep -Fx 'reshim' "$DOLERITE_TEST_MISE_LOG" >/dev/null || fail "Remove Preinstalls retires the lazy shims"
@@ -119,46 +99,18 @@ rm "$miserc"
 pass "a commented-out opt-out does not count"
 "$ROOT/bin/dolerite-remove-preinstalls" >/dev/null
 
-[[ ${restored[*]} == "${dropped[*]}" ]] ||
-  fail "Install and Remove Preinstalls cover the same packages" \
-    "restored: ${restored[*]}
-dropped:  ${dropped[*]}"
-pass "Install and Remove Preinstalls cover the same packages"
-
-for package in "${restored[@]}"; do
-  grep -qxF "$package" <<<"$(printf '%s\n' "${shipped[@]}")" ||
-    fail "every preinstall is shipped in dolerite-base.packages" "$package is not shipped"
-done
-pass "every preinstall is shipped in dolerite-base.packages"
-
-for package in omacut monologue omacalc omawrite hype signed; do
-  grep -qxF "$package" <<<"$(printf '%s\n' "${restored[@]}")" ||
-    fail "preinstalls cover the Omacom apps" "$package is missing"
-done
-pass "preinstalls cover the Omacom apps"
-
-# The bindings key off the marker, so clearing it before the packages land would
-# point them at apps that never came back.
-touch "$marker"
-DOLERITE_TEST_PKG_ADD_STATUS=1 "$ROOT/bin/dolerite-install-preinstalls" >/dev/null && status=0 || status=$?
-(( status == 1 )) || fail "restore reports a failed package transaction" "exit status was $status"
-[[ -f $marker ]] || fail "restore keeps the opt-out marker when packages fail to install"
-pass "restore keeps the opt-out marker when packages fail to install"
-
 for failure in DOLERITE_TEST_RESHIM_STATUS; do
   touch "$marker"
-  : >"$pkg_log"
   env "$failure=1" "$ROOT/bin/dolerite-install-preinstalls" >/dev/null && status=0 || status=$?
   (( status == 1 )) || fail "restore reports a failed tool setup" "$failure returned $status"
   [[ -f $marker ]] || fail "restore keeps the opt-out marker after failed tool setup" "$failure"
-  [[ ! -s $pkg_log ]] || fail "restore stops before installing packages when tool setup fails" "$failure"
 done
 pass "restore stops and preserves opt-out when shim setup fails"
 
 
 "$ROOT/bin/dolerite-install-preinstalls" >/dev/null
-[[ ! -e $marker ]] || fail "restore clears the opt-out marker once the packages are back"
-pass "restore clears the opt-out marker once the packages are back"
+[[ ! -e $marker ]] || fail "restore clears the opt-out marker"
+pass "restore clears the opt-out marker"
 
 rm -f "$marker"
 DOLERITE_TEST_CONFIRM=1 "$ROOT/bin/dolerite-remove-preinstalls" >/dev/null

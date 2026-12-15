@@ -10,9 +10,9 @@
 #
 # The running root (@) is swapped for a fresh writable clone of the @factory
 # snapshot, so user-installed packages and /etc drift are gone too. That
-# snapshot is taken by the Dolerite Quattro installer, so only machines
-# installed from that ISO can be reset; a machine upgraded to Quattro from an
-# earlier version has no baseline to return to and is turned away.
+# snapshot is taken by the Dolerite installer, so only machines installed
+# from a Dolerite ISO can be reset; a machine installed some other way has no
+# baseline to return to and is turned away.
 #
 # The heavy lifting happens on the next boot via dolerite-system-factory-reset-finish, staged
 # here. On encrypted installs the LUKS volume is re-keyed to a throwaway
@@ -699,7 +699,7 @@ stage_full_reset() {
 }
 
 # A reset is a clone of @factory, so a machine without one has nothing to
-# return to. Only the Quattro installer takes that snapshot.
+# return to. Only the Dolerite installer takes that snapshot.
 require_factory_snapshot() {
   [[ -d $TOP_MNT/@factory ]] && return 0
 

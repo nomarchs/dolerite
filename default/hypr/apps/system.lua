@@ -4,7 +4,7 @@ o.window({ tag = "floating-window" }, { center = true })
 o.window({ tag = "floating-window" }, { size = { 875, 600 } })
 
 o.window(
-  "(org.dolerite.btop|org.dolerite.terminal|org.dolerite.bash|org.codeberg.dnkl.foot|org.gnome.NautilusPreviewer|org.gnome.Evince|Dolerite|About|TUI.float|imv|mpv)",
+  "(org.dolerite.btop|org.dolerite.terminal|org.dolerite.bash|org.codeberg.dnkl.foot|org.gnome.NautilusPreviewer|org.gnome.Papers|Dolerite|About|TUI.float|imv|mpv)",
   {
     tag = "+floating-window",
   }

@@ -28,12 +28,6 @@ You start Obsidian with `Super + Shift + O`. To use theme syncing, you must sele
 
 You start Omawrite with `Super + Shift + W`.
 
-## Pinta
-
-[Pinta](https://www.pinta-project.com/) is a basic image editing tool that's great for cropping, resizing, and other basic manipulations. Just don't expect a Photoshop alternative. But it's still got a Magic Wand and layers!
-
-You start Pinta via the application launcher (`Super + Space`).
-
 ## Aether
 
 [Aether](https://github.com/bjarneo/aether) is a theming application that can extract colors from a background image and turn them into a complete, cohesive theme. It's the easiest way to [make your own theme](43-making-your-own-theme.md).

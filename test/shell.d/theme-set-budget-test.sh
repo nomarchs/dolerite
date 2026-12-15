@@ -69,7 +69,7 @@ for tool in awk base64 basename cat chmod cksum cmp cp cut date dirname env find
 done
 
 for name in hyprctl dolerite-shell pkill killall dolerite-theme-set-browser-policy \
-  dolerite-theme-set-herdr-machines dolerite-theme-bg-cache dolerite-hook; do
+  dolerite-theme-bg-cache dolerite-hook; do
   stub "$name"
 done
 # Never escalate: the browser policy hook would rewrite the system's policy.

@@ -1,0 +1,19 @@
+#!/bin/bash
+
+# dolerite:summary=Install LocalSend and open its port in the firewall.
+# dolerite:requires-sudo=true
+
+set -e
+
+echo "Installing LocalSend..."
+dolerite-pkg-add localsend
+
+# LocalSend finds and receives from other devices on 53317, which the firewall
+# blocks like every other incoming port until this opens it.
+echo "Opening the LocalSend port in the firewall..."
+sudo ufw allow 53317/udp comment "dolerite-localsend" >/dev/null
+sudo ufw allow 53317/tcp comment "dolerite-localsend" >/dev/null
+sudo ufw reload >/dev/null
+
+echo ""
+echo "LocalSend has been installed. Share files with Super + Ctrl + S."

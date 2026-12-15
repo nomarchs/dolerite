@@ -1,0 +1,16 @@
+#!/bin/bash
+
+# dolerite:summary=Remove LocalSend and close its port in the firewall.
+# dolerite:requires-sudo=true
+
+set -e
+
+dolerite-pkg-drop localsend
+
+echo "Closing the LocalSend port in the firewall..."
+sudo ufw --force delete allow 53317/udp >/dev/null
+sudo ufw --force delete allow 53317/tcp >/dev/null
+sudo ufw reload >/dev/null
+
+echo ""
+echo "LocalSend has been removed."

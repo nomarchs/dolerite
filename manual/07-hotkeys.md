@@ -137,7 +137,7 @@ Resize shortcuts use physical keys `code:20` and `code:21` (XKB `<AE11>` and `<A
 | `Super + Shift + F`           | File manager    |
 | `Super + Shift + Alt + F`           | File manager in cwd of terminal    |
 | `Super + Shift + M`           | Music (Spotify)    |
-| `Super + Shift + Alt + M`           | Music (cliamp)    |
+| `Super + Shift + Alt + M`           | Music (cliamp, if installed)    |
 | `Super + Shift + /`           | Password manager (1password)    |
 | `Super + Shift + Q`           | Calculator (Omacalc)    |
 | `Super + Shift + T`           | Activity (btop)    |
@@ -152,7 +152,7 @@ Resize shortcuts use physical keys `code:20` and `code:21` (XKB `<AE11>` and `<A
 | `Super + Shift + S`           | Google Maps  |
 | `Super + Shift + Alt + G`           | Messenger (WhatsApp)  |
 | `Super + Shift + Ctrl + G`           | Messenger (Google)  |
-| `Super + Shift + O`           | Obsidian  |
+| `Super + Shift + O`           | Obsidian (if installed)  |
 | `Super + Shift + W`           | Writing (Omawrite)  |
 | `Super + Shift + X`           | X |
 | `Super + Shift + Alt + X`           | X Compose |

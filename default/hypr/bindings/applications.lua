@@ -13,12 +13,16 @@ if o.preinstalled_bindings_enabled() then
   o.bind("SUPER + SHIFT + Q", "Calculator", "omacalc")
   o.bind("XF86Calculator", "Calculator", "omacalc")
   o.bind("SUPER + SHIFT + M", "Music", { dolerite = "spotify" })
-  o.bind("SUPER + SHIFT + ALT + M", "Music TUI", { tui = "cliamp", focus = true })
+  if o.cmd_present("cliamp") then
+    o.bind("SUPER + SHIFT + ALT + M", "Music TUI", { tui = "cliamp", focus = true })
+  end
   if o.cmd_present("lazydocker") then
     o.bind("SUPER + SHIFT + D", "Docker", { tui = "dolerite-launch-docker-tui" })
   end
   o.bind("SUPER + SHIFT + G", "Signal", { dolerite = "signal" })
-  o.bind("SUPER + SHIFT + O", "Obsidian", { launch = "obsidian", focus = "^obsidian$" })
+  if o.cmd_present("obsidian") then
+    o.bind("SUPER + SHIFT + O", "Obsidian", { launch = "obsidian", focus = "^obsidian$" })
+  end
   o.bind("SUPER + SHIFT + W", "Omawrite", { launch = "omawrite" })
   o.bind("SUPER + SHIFT + SLASH", "Passwords", { dolerite = "1password" })
 

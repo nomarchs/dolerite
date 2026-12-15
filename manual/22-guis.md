@@ -20,7 +20,7 @@ Obsidian is free for all purposes, including personal, commercial, and non-profi
 
 Obsidian also offers a [commercial add-on for syncing](https://obsidian.md/sync) with mobile apps on iOS and Android. (https://obsidian.md/pricing).
 
-You start Obsidian with `Super + Shift + O`. To use theme syncing, you must select the `Dolerite` theme under settings.
+Obsidian is not preinstalled. Add it under _Install > Package_ (`obsidian`); from the next login on, `Super + Shift + O` starts it. To use theme syncing, you must select the `Dolerite` theme under settings.
 
 ## Omawrite
 
@@ -28,17 +28,11 @@ You start Obsidian with `Super + Shift + O`. To use theme syncing, you must sele
 
 You start Omawrite with `Super + Shift + W`.
 
-## Pinta
-
-[Pinta](https://www.pinta-project.com/) is a basic image editing tool that's great for cropping, resizing, and other basic manipulations. Just don't expect a Photoshop alternative. But it's still got a Magic Wand and layers!
-
-You start Pinta via the application launcher (`Super + Space`).
-
 ## Aether
 
 [Aether](https://github.com/bjarneo/aether) is a theming application that can extract colors from a background image and turn them into a complete, cohesive theme. It's the easiest way to [make your own theme](43-making-your-own-theme.md).
 
-You start Aether via the application launcher (`Super + Space`).
+Aether is not preinstalled. Add it under _Install > Package_ (`aether`) and start it via the application launcher (`Super + Space`).
 
 ## LocalSend
 
@@ -61,7 +55,7 @@ Dolerite's firewall is closed by default except for LocalSend's port, so this wo
 
 [LibreOffice](https://www.libreoffice.org/) is a complete office package with word processor, spreadsheet, presentations, drawing application, and more. It's compatible with files from Microsoft Office, so this is a great way to be able to open those Word documents.
 
-You start LibreOffice via the application launcher (`Super + Space`).
+LibreOffice is not preinstalled. Add it under _Install > Package_ (`libreoffice-fresh`) and start it via the application launcher (`Super + Space`).
 
 ## Hype
 

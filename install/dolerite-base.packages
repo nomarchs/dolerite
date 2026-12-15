@@ -1,7 +1,6 @@
 # Dolerite core package list pacstrapped by the ISO.
 # The ISO builder also reads this file when constructing the offline mirror.
 
-aether
 alsa-utils
 asdcontrol
 avahi
@@ -15,7 +14,6 @@ bolt
 brightnessctl
 btop
 chromium
-cliamp
 cups
 cups-filters
 cups-pk-helper
@@ -74,7 +72,6 @@ less
 libsecret
 libvips
 libyaml
-libreoffice-fresh
 localsend
 lua51
 luarocks
@@ -82,7 +79,6 @@ man-db
 mariadb-libs
 mise-bin
 monologue
-moonlight-qt
 mpv
 mpv-mpris
 nautilus
@@ -93,7 +89,6 @@ noto-fonts-cjk
 noto-fonts-emoji
 nss-mdns
 nvim
-obsidian
 omacalc
 omacut
 omawrite

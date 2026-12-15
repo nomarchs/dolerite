@@ -17,11 +17,6 @@ if gum confirm --affirmative "$(dolerite-i18n common.yes)" --negative "$(dolerit
 
   # Mirrors the list in dolerite-remove-preinstalls; both track dolerite-base.packages
   if ! dolerite-pkg-add \
-    aether \
-    cliamp \
-    libreoffice-fresh \
-    obsidian \
-    moonlight-qt \
     omacut \
     monologue \
     omacalc \

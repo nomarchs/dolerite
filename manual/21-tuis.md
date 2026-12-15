@@ -22,7 +22,7 @@ Dolerite has packaged this as _About_ in the Dolerite menu (`Super + Space`).
 
 ## Cliamp
 
-[Cliamp](https://www.cliamp.stream/) is a retro terminal music player inspired by Winamp 2.x, complete with built-in radio stations for lo-fi beats. Launch it with `Super + Shift + Alt + M`, or from the Dolerite menu under _Apps_. Press `?` for the full keybinding list.
+[Cliamp](https://www.cliamp.stream/) is a retro terminal music player inspired by Winamp 2.x, complete with built-in radio stations for lo-fi beats. It is not preinstalled; add it under _Install > Package_ (`cliamp`). From the next login on, launch it with `Super + Shift + Alt + M`, or from the Dolerite menu under _Apps_. Press `?` for the full keybinding list.
 
 ## What about Wi-Fi and Bluetooth?
 

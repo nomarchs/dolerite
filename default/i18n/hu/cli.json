@@ -104,7 +104,6 @@
   "default.terminalSet": "%1 most az alapértelmezett terminál",
   "dictation.hint": "Tartsd nyomva a Right Alt billentyűt a diktáláshoz, vagy kapcsold az Alt + Space billentyűkkel.",
   "dictation.installVoxtype": "Telepíted a Voxtype + AI-modellt (~150MB) a diktáláshoz?",
-  "dictation.superwhisperReady": "Superwhisper diktálás kész",
   "dictation.voxtypeReady": "Voxtype diktálás kész",
   "directBoot.disable": "Letiltod a közvetlen indítást (Dolerite EFI-bejegyzés eltávolítása)?",
   "directBoot.setup": "Beállítod a közvetlen indítást (a pillanatfelvételről indítás ezután bios-ból megy)?",

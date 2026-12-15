@@ -104,7 +104,6 @@
   "default.terminalSet": "%1 is nu de standaardterminal",
   "dictation.hint": "Houd Right Alt ingedrukt om te dicteren, of zet dicteren aan/uit met Alt + Space.",
   "dictation.installVoxtype": "Voxtype + AI-model (~150MB) installeren om dicteren in te schakelen?",
-  "dictation.superwhisperReady": "Superwhisper-dicteren klaar",
   "dictation.voxtypeReady": "Voxtype-dicteren klaar",
   "directBoot.disable": "Direct opstarten uitschakelen (Dolerite EFI-vermelding verwijderen)?",
   "directBoot.setup": "Direct opstarten instellen (snapshot opstarten kan dan alleen via bios)?",

@@ -104,7 +104,6 @@
   "default.terminalSet": "Το %1 είναι πλέον το προεπιλεγμένο τερματικό",
   "dictation.hint": "Κρατήστε πατημένο το Right Alt για υπαγόρευση ή πατήστε Alt + Space για εναλλαγή.",
   "dictation.installVoxtype": "Εγκατάσταση του Voxtype + μοντέλου AI (~150MB) για ενεργοποίηση της υπαγόρευσης;",
-  "dictation.superwhisperReady": "Η υπαγόρευση Superwhisper είναι έτοιμη",
   "dictation.voxtypeReady": "Η υπαγόρευση Voxtype είναι έτοιμη",
   "directBoot.disable": "Απενεργοποίηση απευθείας εκκίνησης (αφαίρεση καταχώρισης EFI του Dolerite);",
   "directBoot.setup": "Ρύθμιση απευθείας εκκίνησης (η εκκίνηση από στιγμιότυπα θα γίνεται μέσω BIOS);",

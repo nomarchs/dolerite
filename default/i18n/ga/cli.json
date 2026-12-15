@@ -107,7 +107,6 @@
   "default.terminalSet": "Is é %1 an críochfort réamhshocraithe anois",
   "dictation.hint": "Coinnigh Alt ar dheis síos chun deachtú, nó scoránaigh le Alt + Space.",
   "dictation.installVoxtype": "Suiteáil Voxtype + samhail AI (~150MB) chun deachtú a chumasú?",
-  "dictation.superwhisperReady": "Deachtú Superwhisper réidh",
   "dictation.voxtypeReady": "Deachtú Voxtype réidh",
   "directBoot.disable": "Tosú díreach a dhíchumasú (iontráil EFI Dolerite a bhaint)?",
   "directBoot.setup": "Tosú díreach a shocrú (caithfear tosú seatanna a dhéanamh tríd an bios)?",

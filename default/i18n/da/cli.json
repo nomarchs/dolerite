@@ -104,7 +104,6 @@
   "default.terminalSet": "%1 er nu standardterminalen",
   "dictation.hint": "Hold højre Alt nede for at diktere, eller skift med Alt + Mellemrum.",
   "dictation.installVoxtype": "Installer Voxtype + AI-model (~150MB) for at aktivere diktering?",
-  "dictation.superwhisperReady": "Superwhisper-diktering klar",
   "dictation.voxtypeReady": "Voxtype-diktering klar",
   "directBoot.disable": "Deaktiver direkte opstart (fjern Dolerite EFI-posten)?",
   "directBoot.setup": "Opsæt direkte opstart (så snapshot-opstart skal ske via bios)?",

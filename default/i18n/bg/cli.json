@@ -104,7 +104,6 @@
   "default.terminalSet": "%1 е терминалът по подразбиране",
   "dictation.hint": "Задръжте Right Alt за диктовка или превключете с Alt + Space.",
   "dictation.installVoxtype": "Да се инсталира Voxtype + AI модел (~150MB) за диктовка?",
-  "dictation.superwhisperReady": "Superwhisper диктовката е готова",
   "dictation.voxtypeReady": "Voxtype диктовката е готова",
   "directBoot.disable": "Да се изключи директното стартиране (премахване на Dolerite EFI записа)?",
   "directBoot.setup": "Да се настрои директно стартиране (стартирането от моментна снимка ще е през bios)?",

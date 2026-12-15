@@ -104,7 +104,6 @@
   "default.terminalSet": "%1 endi standart terminal",
   "dictation.hint": "Ovozli kiritish uchun Oʻng Alt ni bosib turing yoki Alt + Space bilan almashtiring.",
   "dictation.installVoxtype": "Ovozli kiritishni yoqish uchun Voxtype + AI modeli (~150MB) oʻrnatilsinmi?",
-  "dictation.superwhisperReady": "Superwhisper ovozli kiritish tayyor",
   "dictation.voxtypeReady": "Voxtype ovozli kiritish tayyor",
   "directBoot.disable": "Toʻgʻridan-toʻgʻri yuklanish oʻchirilsinmi (Dolerite EFI yozuvi olib tashlanadi)?",
   "directBoot.setup": "Toʻgʻridan-toʻgʻri yuklanish sozlansinmi (snapshot yuklanishi bios orqali qilinishi kerak)?",

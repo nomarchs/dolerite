@@ -105,7 +105,6 @@
   "default.terminalSet": "%1 je teraz predvolený terminál",
   "dictation.hint": "Na diktovanie podržte pravý Alt, alebo prepnite Alt + Space.",
   "dictation.installVoxtype": "Nainštalovať Voxtype + AI model (~150MB) a zapnúť diktovanie?",
-  "dictation.superwhisperReady": "Diktovanie Superwhisper pripravené",
   "dictation.voxtypeReady": "Diktovanie Voxtype pripravené",
   "directBoot.disable": "Vypnúť priamy boot (odstrániť záznam EFI pre Dolerite)?",
   "directBoot.setup": "Nastaviť priamy boot (spúšťanie zo snímok potom len cez bios)?",

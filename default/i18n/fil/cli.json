@@ -104,7 +104,6 @@
   "default.terminalSet": "Si %1 na ngayon ang default na terminal",
   "dictation.hint": "Pindutin nang matagal ang Right Alt para magdikta, o i-toggle gamit ang Alt + Space.",
   "dictation.installVoxtype": "I-install ang Voxtype + AI model (~150MB) para paganahin ang diktasyon?",
-  "dictation.superwhisperReady": "Handa na ang Diktasyon ng Superwhisper",
   "dictation.voxtypeReady": "Handa na ang Diktasyon ng Voxtype",
   "directBoot.disable": "I-disable ang direct boot (alisin ang Dolerite EFI entry)?",
   "directBoot.setup": "I-setup ang direct boot (kaya ang snapshot booting ay sa bios dapat gawin)?",

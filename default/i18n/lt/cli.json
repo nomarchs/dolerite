@@ -105,7 +105,6 @@
   "default.terminalSet": "%1 dabar yra numatytasis terminalas",
   "dictation.hint": "Laikykite dešinįjį Alt diktavimui arba perjunkite su Alt + Space.",
   "dictation.installVoxtype": "Įdiegti Voxtype + AI modelį (~150MB) diktavimui įjungti?",
-  "dictation.superwhisperReady": "Superwhisper diktavimas paruoštas",
   "dictation.voxtypeReady": "Voxtype diktavimas paruoštas",
   "directBoot.disable": "Išjungti tiesioginį paleidimą (pašalinti Dolerite EFI įrašą)?",
   "directBoot.setup": "Nustatyti tiesioginį paleidimą (momentines kopijas paleisti reikės per BIOS)?",

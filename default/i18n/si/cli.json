@@ -104,7 +104,6 @@
   "default.terminalSet": "%1 දැන් පෙරනිමි ටර්මිනලයයි",
   "dictation.hint": "ඩික්ටේට් කිරීමට දකුණු Alt ඔබාගෙන සිටින්න, නැතිනම් Alt + Space යොදා ටොගල් කරන්න.",
   "dictation.installVoxtype": "ඩික්ටේෂනය සක්‍රිය කිරීමට Voxtype + AI ආකෘතිය (~150MB) ස්ථාපනය කරන්නද?",
-  "dictation.superwhisperReady": "Superwhisper ඩික්ටේෂනය සූදානම්",
   "dictation.voxtypeReady": "Voxtype ඩික්ටේෂනය සූදානම්",
   "directBoot.disable": "සෘජු ඇරඹුම අක්‍රිය කරන්නද (Dolerite EFI ඇතුළත් කිරීම ඉවත් කරන්න)?",
   "directBoot.setup": "සෘජු ඇරඹුම සකසන්නද (එවිට snapshot ඇරඹුම bios හරහා කළ යුතුය)?",

@@ -597,9 +597,6 @@
     "label": "Dictation",
     "title": "Default Dictation"
   },
-  "setup.default.dictation.superwhisper": {
-    "label": "Superwhisper"
-  },
   "setup.default.dictation.voxtype": {
     "label": "Voxtype"
   },
@@ -1075,9 +1072,6 @@
   },
   "remove.ai.claude": {
     "label": "Claude Desktop"
-  },
-  "remove.dictation.superwhisper": {
-    "label": "Superwhisper"
   },
   "remove.dictation.voxtype": {
     "label": "Voxtype"

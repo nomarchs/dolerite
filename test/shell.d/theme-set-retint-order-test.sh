@@ -70,7 +70,7 @@ chmod +x "$commands/retint" "$commands/noop"
 for command in "$ROOT"/bin/dolerite-restart-* "$ROOT"/bin/dolerite-theme-set-* dolerite-hook dolerite-theme-bg-cache; do
   ln -sf retint "$commands/${command##*/}"
 done
-for command in dolerite-theme-set-templates dolerite-theme-set-herdr-machines; do
+for command in dolerite-theme-set-templates; do
   ln -sf noop "$commands/$command"
 done
 cat >"$commands/dolerite-notification-send" <<'STUB'

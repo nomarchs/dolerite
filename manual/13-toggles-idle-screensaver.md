@@ -15,7 +15,6 @@ From the terminal, the same switches are `dolerite toggle <thing>`. Run `dolerit
 | Stay awake (no idle lock) | `Super + Ctrl + I` | `dolerite toggle idle` |
 | Crash capture | — | `dolerite toggle crash-capture` |
 | Screensaver | — | `dolerite toggle screensaver` |
-| [Herdr](https://herdr.dev) theme sync | — | `dolerite toggle theme sync` |
 | Menu bar | `Super + Shift + Space` | `dolerite toggle bar` |
 | Touchpad | `XF86TouchpadToggle` | `dolerite toggle touchpad` |
 | Touchscreen | — | `dolerite toggle touchscreen` |

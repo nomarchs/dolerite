@@ -49,7 +49,6 @@
   "learn.neovim": {"icon":"","label":"Neovim","action":"dolerite-launch-webapp 'https://www.lazyvim.org/keymaps'"},
   "learn.bash": {"icon":"󱆃","label":"Bash","action":"dolerite-launch-webapp 'https://devhints.io/bash'"},
   "learn.tmux-keybindings": {"icon":"","label":"Tmux","action":"dolerite-menu-tmux-keybindings"},
-  "learn.herdr-keybindings": {"icon":"","label":"Herdr","action":"dolerite-menu-herdr-keybindings"},
   "learn.community": {"icon":"󰊤","label":"Community","action":"dolerite-launch-webapp 'https://github.com/nomarchs/dolerite/discussions'"},
 
   // Appearance

@@ -12,13 +12,7 @@ All the keyboard hotkeys for these web apps can be changed in `~/.config/hypr/bi
 
 When you're in a web app, you can copy the current URL to the clipboard using `Shift + Alt + L`.
 
-Dolerite ships with web apps for YouTube and a few Google services. Anything else, such as WhatsApp (`https://web.whatsapp.com`), Discord (`https://discord.com/channels/@me`), or Zoom (`https://app.zoom.us/wc/home`), takes a minute to add yourself.
-
-## Google apps
-
-Google Messages, Google Photos, Google Maps, and Google Contacts are all included as web apps too.
-
-You can start Google Messages using `Super + Shift + Ctrl + G`, Google Photos using `Super + Shift + P`, and Google Maps using `Super + Shift + S`. Google Contacts is available through the app launcher (`Super + Space`).
+Dolerite ships with one web app, YouTube. Anything else, such as Google Photos (`https://photos.google.com`), WhatsApp (`https://web.whatsapp.com`), Discord (`https://discord.com/channels/@me`), or Zoom (`https://app.zoom.us/wc/home`), takes a minute to add yourself.
 
 ## YouTube
 

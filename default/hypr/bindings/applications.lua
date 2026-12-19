@@ -31,7 +31,4 @@ if o.preinstalled_bindings_enabled() then
   o.bind("SUPER + SHIFT + SLASH", "Passwords", { dolerite = "1password" })
 
   o.bind("SUPER + SHIFT + Y", "YouTube", { webapp = "https://youtube.com/" })
-  o.bind( "SUPER + SHIFT + CTRL + G", "Google Messages", { webapp = "https://messages.google.com/web/conversations", focus = true })
-  o.bind("SUPER + SHIFT + P", "Google Photos", { webapp = "https://photos.google.com/", focus = true })
-  o.bind("SUPER + SHIFT + S", "Google Maps", { webapp = "https://maps.google.com/", focus = true })
 end

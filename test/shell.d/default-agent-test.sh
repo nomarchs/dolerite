@@ -200,7 +200,7 @@ for tool in "$agy_package" "$grok_package" "$omp_package" "$crush_package" "$cur
   grep -Eq "^$tool = \\{ version = \"latest\", lazy = true, auto_update = \"4h\", minimum_release_age = \"0s\" \\}$" "$lazy_config" ||
     fail "user setup declares $tool as a self-updating native lazy tool"
 done
-for tool in "$ori_package" basecamp; do
+for tool in "$ori_package" gh; do
   grep -Eq "^$tool = \\{ version = \"latest\", lazy = true, minimum_release_age = \"0s\" \\}$" "$lazy_config" ||
     fail "user setup declares $tool as a native lazy tool"
 done

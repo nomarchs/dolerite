@@ -11,7 +11,7 @@ Usage: dolerite finalize user [--force] [--first-install]
 
 Runs the per-user setup steps that /etc/skel can't seed:
 dev-aware skill symlinks, xdg-user-dirs + gtk bookmarks (need \$HOME),
-default browser/mailto, and install/user/all.sh.
+default browser, and install/user/all.sh.
 
 For shipped configs see /etc/skel (new users) and dolerite-reinstall-configs
 (existing users explicitly resyncing).
@@ -136,7 +136,6 @@ source "$DOLERITE_INSTALL/user/all.sh"
 
 dolerite-refresh-applications
 env -u BROWSER XDG_CURRENT_DESKTOP= xdg-settings set default-web-browser chromium.desktop
-xdg-mime default HEY.desktop x-scheme-handler/mailto
 
 if (( first_install )); then
   mkdir -p "$state_dir/migrations"

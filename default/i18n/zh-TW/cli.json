@@ -123,8 +123,6 @@
   "drive.passwordThatOpens": "現在可解鎖 %1 的加密密碼（若變更已生效，則為新密碼）",
   "drive.select": "選擇磁碟機",
   "files.selectFile": "選擇檔案",
-  "firstRun.agentBody": "讓你喜愛的 agent 協助你使用 Dolerite。",
-  "firstRun.agentTitle": "設定預設 agent",
   "firstRun.fingerprintBody": "啟用以指紋使用 sudo 與解鎖。",
   "firstRun.fingerprintTitle": "設定指紋讀取器",
   "firstRun.gitBody": "程式碼提交的身分資訊。",

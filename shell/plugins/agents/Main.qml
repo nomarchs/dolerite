@@ -16,6 +16,22 @@ Item {
   readonly property string home: Quickshell.env("HOME") || ""
   readonly property string usageDir: (Quickshell.env("XDG_STATE_HOME") || home + "/.local/state") + "/dolerite/agents/usage"
 
+  // Dolerite ships no agent, so nothing runs and nothing shows until one is
+  // picked, or until usage is synced here from another machine.
+  // dolerite-provision-user makes the directory, so the file is seen as soon as
+  // it appears.
+  property bool agentChosen: false
+  readonly property bool active: agentChosen || syncConfigured()
+
+  FileView {
+    path: root.home + "/.config/dolerite/defaults/agent"
+    watchChanges: true
+    printErrors: false
+    onLoaded: root.agentChosen = String(text() || "").trim() !== ""
+    onFileChanged: reload()
+    onLoadFailed: root.agentChosen = false
+  }
+
   // ------------------------------------------------------------- discovery
 
   property var agentIds: []
@@ -147,7 +163,7 @@ Item {
 
   Timer {
     interval: root.nearLimit ? Math.min(180, root.refreshIntervalSec) * 1000 : root.refreshIntervalSec * 1000
-    running: true
+    running: root.active
     repeat: true
     triggeredOnStart: true
     onTriggered: root.runUpdate(root.nearLimit ? "limits" : "normal")

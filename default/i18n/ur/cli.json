@@ -124,8 +124,6 @@
   "drive.passwordThatOpens": "خفیہ کاری پاس ورڈ جو اب %1 کو کھولتا ہے (اگر تبدیلی ہو گئی ہو تو نیا والا)",
   "drive.select": "ڈرائیو منتخب کریں",
   "files.selectFile": "فائل منتخب کریں",
-  "firstRun.agentBody": "اپنے پسندیدہ ایجنٹ کو Dolerite میں مدد کرنے دیں۔",
-  "firstRun.agentTitle": "اپنا ڈیفالٹ ایجنٹ سیٹ کریں",
   "firstRun.fingerprintBody": "اپنے فنگر پرنٹ سے sudo اور ان لاک فعال کریں۔",
   "firstRun.fingerprintTitle": "فنگر پرنٹ ریڈر سیٹ کریں",
   "firstRun.gitBody": "کوڈ کمٹس کے لیے شناخت۔",

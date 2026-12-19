@@ -125,8 +125,6 @@
   "drive.passwordThatOpens": "Lozinka za šifriranje koja sada otvara %1 (nova ako je promjena uspjela)",
   "drive.select": "Odaberite disk",
   "files.selectFile": "Odaberite datoteku",
-  "firstRun.agentBody": "Neka ti omiljeni agent pomogne s Dolerite.",
-  "firstRun.agentTitle": "Postavi zadanog agenta",
   "firstRun.fingerprintBody": "Omogući sudo i otključavanje otiskom prsta.",
   "firstRun.fingerprintTitle": "Postavi čitač otiska prsta",
   "firstRun.gitBody": "Identifikacija za commitove koda.",

@@ -124,8 +124,6 @@
   "drive.passwordThatOpens": "Encryption password na nagbubukas ng %1 ngayon (ang bago kung nagtagumpay ang pagbabago)",
   "drive.select": "Piliin ang drive",
   "files.selectFile": "Piliin ang file",
-  "firstRun.agentBody": "Hayaang tumulong sa Dolerite ang paborito mong agent.",
-  "firstRun.agentTitle": "Itakda ang default mong agent",
   "firstRun.fingerprintBody": "Paganahin ang sudo at pag-unlock gamit ang fingerprint mo.",
   "firstRun.fingerprintTitle": "I-setup ang Fingerprint Reader",
   "firstRun.gitBody": "Pagkakakilanlan para sa mga code commit.",

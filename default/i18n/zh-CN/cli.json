@@ -123,8 +123,6 @@
   "drive.passwordThatOpens": "现在可打开 %1 的加密密码（如更改已生效，则为新密码）",
   "drive.select": "选择驱动器",
   "files.selectFile": "选择文件",
-  "firstRun.agentBody": "让你喜欢的智能体协助使用 Dolerite。",
-  "firstRun.agentTitle": "设置默认智能体",
   "firstRun.fingerprintBody": "启用指纹 sudo 和解锁。",
   "firstRun.fingerprintTitle": "设置指纹识别器",
   "firstRun.gitBody": "用于代码提交的身份信息。",

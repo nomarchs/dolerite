@@ -125,8 +125,6 @@
   "drive.passwordThatOpens": "סיסמת ההצפנה שפותחת את %1 כעת (החדשה אם השינוי הצליח)",
   "drive.select": "בחרו כונן",
   "files.selectFile": "בחרו קובץ",
-  "firstRun.agentBody": "תנו לסוכן המועדף עליכם לעזור עם Dolerite.",
-  "firstRun.agentTitle": "הגדירו סוכן ברירת מחדל",
   "firstRun.fingerprintBody": "הפעילו sudo וביטול נעילה באמצעות טביעת האצבע שלכם.",
   "firstRun.fingerprintTitle": "הגדרת קורא טביעות אצבע",
   "firstRun.gitBody": "פרטי זיהוי עבור קומיטים בקוד.",

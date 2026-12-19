@@ -124,8 +124,6 @@
   "drive.passwordThatOpens": "Şu anda %1 için geçerli şifreleme parolası (değişiklik yapıldıysa yeni parola)",
   "drive.select": "Sürücü seçin",
   "files.selectFile": "Dosya seçin",
-  "firstRun.agentBody": "Favori ajanınız Dolerite'de size yardımcı olsun.",
-  "firstRun.agentTitle": "Varsayılan ajanınızı ayarlayın",
   "firstRun.fingerprintBody": "Parmak izinizle sudo ve kilit açmayı etkinleştirin.",
   "firstRun.fingerprintTitle": "Parmak İzi Okuyucuyu Ayarla",
   "firstRun.gitBody": "Kod commit'leri için kimlik bilgileri.",

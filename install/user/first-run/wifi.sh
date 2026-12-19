@@ -48,7 +48,6 @@ announce_network() {
   # first update. Each invites only once, and only when there is something to
   # set up.
   bash "$DOLERITE_PATH/install/user/first-run/setup-input-method.hook"
-  bash "$DOLERITE_PATH/install/user/first-run/setup-agent.hook"
   bash "$DOLERITE_PATH/install/user/first-run/setup-fingerprint.hook"
 
   # A fresh install from current media has nothing to update, and a toast

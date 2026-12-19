@@ -119,20 +119,12 @@ if offers_update "$checkout" 1 2; then
 fi
 pass "first run offers an update only when there is one"
 
-# Choosing an agent installs it, so the invitation waits for a connection, not
-# for the first update.
-cat >"$mock_bin/dolerite-default-agent" <<'SH'
-#!/bin/bash
-SH
+# The invitations below go out once each.
 cat >"$mock_bin/dolerite-done" <<'SH'
 #!/bin/bash
 [[ $1 == "ensure" ]]
 SH
-chmod +x "$mock_bin/dolerite-default-agent" "$mock_bin/dolerite-done"
-offers_update "$checkout" 1 2 || true
-grep -Fq -- '--exec dolerite menu summon setup.default.agent' "$test_tmp/calls" ||
-  fail "first run invites a default agent once there is a connection"
-pass "first run invites a default agent once there is a connection"
+chmod +x "$mock_bin/dolerite-done"
 
 # The installer's keyboard choice can ask for an input method the default
 # install does not carry. Arguments: the method, then its missing packages.

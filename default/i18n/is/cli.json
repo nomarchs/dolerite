@@ -124,8 +124,6 @@
   "drive.passwordThatOpens": "Dulritunarlykilorð sem opnar %1 núna (það nýja ef breytingin tókst)",
   "drive.select": "Veldu drif",
   "files.selectFile": "Veldu skrá",
-  "firstRun.agentBody": "Láttu uppáhaldsagentinn þinn hjálpa til með Dolerite.",
-  "firstRun.agentTitle": "Veldu sjálfgefinn agent",
   "firstRun.fingerprintBody": "Virkjaðu sudo og aflæsingu með fingrafarinu þínu.",
   "firstRun.fingerprintTitle": "Setja upp fingrafaralesara",
   "firstRun.gitBody": "Auðkenni fyrir kóðaframlög.",

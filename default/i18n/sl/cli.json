@@ -126,8 +126,6 @@
   "drive.passwordThatOpens": "Geslo za šifriranje, ki zdaj odpre %1 (novo, če je sprememba uspela)",
   "drive.select": "Izberite pogon",
   "files.selectFile": "Izberite datoteko",
-  "firstRun.agentBody": "Naj vam priljubljeni agent pomaga z Dolerite.",
-  "firstRun.agentTitle": "Nastavite privzetega agenta",
   "firstRun.fingerprintBody": "Omogočite sudo in odklepanje s prstnim odtisom.",
   "firstRun.fingerprintTitle": "Nastavite bralnik prstnih odtisov",
   "firstRun.gitBody": "Identiteta za potrditve kode.",

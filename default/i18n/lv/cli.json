@@ -125,8 +125,6 @@
   "drive.passwordThatOpens": "Šifrēšanas parole, kas pašlaik atver %1 (jaunā, ja maiņa izdevās)",
   "drive.select": "Izvēlies disku",
   "files.selectFile": "Izvēlies failu",
-  "firstRun.agentBody": "Ļaujiet savam iecienītākajam aģentam palīdzēt ar Dolerite.",
-  "firstRun.agentTitle": "Iestatiet noklusējuma aģentu",
   "firstRun.fingerprintBody": "Iespējojiet sudo un atbloķēšanu ar pirksta nospiedumu.",
   "firstRun.fingerprintTitle": "Iestatiet pirksta nospiedumu lasītāju",
   "firstRun.gitBody": "Identifikācija koda iesniegumiem.",

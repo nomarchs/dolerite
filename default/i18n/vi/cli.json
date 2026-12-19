@@ -123,8 +123,6 @@
   "drive.passwordThatOpens": "Mật khẩu mã hóa mở %1 hiện tại (mật khẩu mới nếu đã đổi thành công)",
   "drive.select": "Chọn ổ đĩa",
   "files.selectFile": "Chọn tệp",
-  "firstRun.agentBody": "Hãy để agent yêu thích hỗ trợ bạn với Dolerite.",
-  "firstRun.agentTitle": "Đặt agent mặc định",
   "firstRun.fingerprintBody": "Bật sudo và mở khóa bằng vân tay.",
   "firstRun.fingerprintTitle": "Thiết lập đầu đọc vân tay",
   "firstRun.gitBody": "Danh tính dùng cho các commit mã.",

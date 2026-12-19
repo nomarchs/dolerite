@@ -125,8 +125,6 @@
   "drive.passwordThatOpens": "Contraseña de cifrado que abre %1 ahora (la nueva si el cambio se aplicó)",
   "drive.select": "Selecciona una unidad",
   "files.selectFile": "Selecciona un archivo",
-  "firstRun.agentBody": "Deja que tu agente favorito te ayude con Dolerite.",
-  "firstRun.agentTitle": "Configura tu agente predeterminado",
   "firstRun.fingerprintBody": "Activa sudo y el desbloqueo con tu huella digital.",
   "firstRun.fingerprintTitle": "Configura el lector de huellas",
   "firstRun.gitBody": "Identificación para los commits de código.",

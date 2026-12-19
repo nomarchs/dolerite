@@ -123,8 +123,6 @@
   "drive.passwordThatOpens": "รหัสผ่านการเข้ารหัสที่เปิด %1 ได้ตอนนี้ (รหัสใหม่หากเปลี่ยนสำเร็จ)",
   "drive.select": "เลือกไดรฟ์",
   "files.selectFile": "เลือกไฟล์",
-  "firstRun.agentBody": "ให้เอเจนต์ตัวโปรดช่วยคุณใช้ Dolerite",
-  "firstRun.agentTitle": "ตั้งเอเจนต์เริ่มต้น",
   "firstRun.fingerprintBody": "เปิดใช้ sudo และปลดล็อกด้วยลายนิ้วมือ",
   "firstRun.fingerprintTitle": "ตั้งค่าเครื่องอ่านลายนิ้วมือ",
   "firstRun.gitBody": "ข้อมูลระบุตัวตนสำหรับคอมมิตโค้ด",

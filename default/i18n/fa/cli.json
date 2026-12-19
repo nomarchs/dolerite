@@ -124,8 +124,6 @@
   "drive.passwordThatOpens": "گذرواژه رمزگذاری که اکنون %1 را باز می‌کند (اگر تغییر اعمال شده باشد، گذرواژه جدید)",
   "drive.select": "درایو را انتخاب کنید",
   "files.selectFile": "فایل را انتخاب کنید",
-  "firstRun.agentBody": "بگذارید عامل موردعلاقه‌تان در Dolerite کمکتان کند.",
-  "firstRun.agentTitle": "تنظیم عامل پیش‌فرض",
   "firstRun.fingerprintBody": "sudo و باز کردن قفل با اثر انگشت را فعال کنید.",
   "firstRun.fingerprintTitle": "راه‌اندازی حسگر اثر انگشت",
   "firstRun.gitBody": "هویت شما برای کامیت‌های کد.",

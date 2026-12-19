@@ -124,8 +124,6 @@
   "drive.passwordThatOpens": "Ο κωδικός κρυπτογράφησης που ανοίγει τώρα το %1 (ο νέος, αν η αλλαγή ολοκληρώθηκε)",
   "drive.select": "Επιλογή δίσκου",
   "files.selectFile": "Επιλογή αρχείου",
-  "firstRun.agentBody": "Αφήστε τον αγαπημένο σας agent να βοηθήσει με το Dolerite.",
-  "firstRun.agentTitle": "Ορισμός προεπιλεγμένου agent",
   "firstRun.fingerprintBody": "Ενεργοποιήστε το sudo και το ξεκλείδωμα με το δακτυλικό σας αποτύπωμα.",
   "firstRun.fingerprintTitle": "Ρύθμιση αναγνώστη δακτυλικών αποτυπωμάτων",
   "firstRun.gitBody": "Στοιχεία ταυτοποίησης για commits κώδικα.",

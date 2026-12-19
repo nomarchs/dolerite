@@ -124,8 +124,6 @@
   "drive.passwordThatOpens": "Salaussalasana, jolla %1 avautuu nyt (uusi, jos muutos meni läpi)",
   "drive.select": "Valitse asema",
   "files.selectFile": "Valitse tiedosto",
-  "firstRun.agentBody": "Anna suosikkiagenttisi auttaa Doleritessä.",
-  "firstRun.agentTitle": "Aseta oletusagentti",
   "firstRun.fingerprintBody": "Ota käyttöön sudo ja lukituksen avaus sormenjäljellä.",
   "firstRun.fingerprintTitle": "Määritä sormenjälkilukija",
   "firstRun.gitBody": "Tunnistetiedot koodin committeja varten.",

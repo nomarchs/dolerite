@@ -125,8 +125,6 @@
   "drive.passwordThatOpens": "Mot de passe de chiffrement ouvrant %1 actuellement (le nouveau si le changement a réussi)",
   "drive.select": "Sélectionner un disque",
   "files.selectFile": "Sélectionner un fichier",
-  "firstRun.agentBody": "Laissez votre agent préféré vous aider avec Dolerite.",
-  "firstRun.agentTitle": "Définissez l'agent par défaut",
   "firstRun.fingerprintBody": "Activez sudo et le déverrouillage par empreinte.",
   "firstRun.fingerprintTitle": "Configurer le lecteur d'empreintes",
   "firstRun.gitBody": "Identité pour vos commits.",

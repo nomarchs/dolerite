@@ -130,6 +130,8 @@
   "firstRun.fingerprintTitle": "Setup Fingerprint Reader",
   "firstRun.gitBody": "Identification for code commits.",
   "firstRun.gitTitle": "Setup Git",
+  "firstRun.inputMethodBody": "Install the input method for your keyboard.",
+  "firstRun.inputMethodTitle": "Setup Input Method",
   "firstRun.keybindingsBody": "Super + K for cheatsheet.\nSuper + Space for Dolerite Menu.",
   "firstRun.keybindingsTitle": "Learn Keybindings",
   "firstRun.updateBody": "Click to update the system.",

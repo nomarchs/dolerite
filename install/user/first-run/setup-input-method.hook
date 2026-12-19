@@ -1,0 +1,13 @@
+#!/bin/bash
+
+set -e
+
+# The installer records the input method its keyboard choice asks for, but the
+# engines are not part of the default install, so offer the one that is missing.
+status=$(dolerite-input-method status)
+if jq -e '.missing_packages | length > 0' <<<"$status" >/dev/null &&
+  dolerite-done ensure input-method-setup-invitation; then
+  dolerite-notification-send -u critical -g 󰌌 "$(dolerite-i18n firstRun.inputMethodTitle)" \
+    "$(dolerite-i18n firstRun.inputMethodBody)" \
+    --exec dolerite-launch-floating-terminal-with-presentation dolerite-setup-input "$(jq -r .installed_method <<<"$status")"
+fi

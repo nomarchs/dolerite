@@ -16,7 +16,7 @@ Every hotkey sits on a plane, set by its modifiers, and each plane has one job. 
 Adding `Alt` to a hotkey gives you a variant of the same thing, never something unrelated:
 
 - `Super + Shift + B` opens the browser; `Super + Shift + Alt + B` opens a private window
-- `Super + Shift + X` opens X; `Super + Shift + Alt + X` starts a new post
+- `Super + Shift + F` opens the file manager; `Super + Shift + Alt + F` opens it where your terminal is
 - `Super + F` goes full screen; `Super + Alt + F` goes full width
 - `Super + Ctrl + C` opens the capture menu; `Super + Ctrl + Alt + C` skips the menu and takes a screenshot
 
@@ -145,12 +145,9 @@ Resize shortcuts use physical keys `code:20` and `code:21` (XKB `<AE11>` and `<A
 | `Super + Shift + G`           | Messenger (Signal)  |
 | `Super + Shift + P`           | Google Photos  |
 | `Super + Shift + S`           | Google Maps  |
-| `Super + Shift + Alt + G`           | Messenger (WhatsApp)  |
 | `Super + Shift + Ctrl + G`           | Messenger (Google)  |
 | `Super + Shift + O`           | Obsidian (if installed)  |
 | `Super + Shift + W`           | Writing (Omawrite, if installed)  |
-| `Super + Shift + X`           | X |
-| `Super + Shift + Alt + X`           | X Compose |
 | `Super + Shift + Y`           | YouTube |
 
 Change/add bindings in `~/.config/hypr/bindings.lua`.

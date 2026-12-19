@@ -9,14 +9,14 @@ Every hotkey sits on a plane, set by its modifiers, and each plane has one job. 
 | Plane | What lives there | Examples |
 | --- | --- | --- |
 | `Super + key` | The system: windows, workspaces, layouts, and core menus | `Super + Space` Dolerite menu, `Super + W` close window, `Super + F` full screen |
-| `Super + Shift + key` | Apps | `Super + Shift + B` browser, `Super + Shift + E` email, `Super + Shift + N` editor |
+| `Super + Shift + key` | Apps | `Super + Shift + B` browser, `Super + Shift + F` file manager, `Super + Shift + N` editor |
 | `Super + Ctrl + key` | Panels and system menus | `Super + Ctrl + A` audio, `Super + Ctrl + N` network, `Super + Ctrl + C` capture menu |
 | `Super + Ctrl + Alt + key` | Quick actions and notices | `Super + Ctrl + Alt + T` show time, `Super + Ctrl + Alt + B` battery, `Super + Ctrl + Alt + C` screenshot |
 
 Adding `Alt` to a hotkey gives you a variant of the same thing, never something unrelated:
 
 - `Super + Shift + B` opens the browser; `Super + Shift + Alt + B` opens a private window
-- `Super + Shift + E` opens email; `Super + Shift + Alt + E` starts a new one
+- `Super + Shift + X` opens X; `Super + Shift + Alt + X` starts a new post
 - `Super + F` goes full screen; `Super + Alt + F` goes full width
 - `Super + Ctrl + C` opens the capture menu; `Super + Ctrl + Alt + C` skips the menu and takes a screenshot
 
@@ -142,9 +142,6 @@ Resize shortcuts use physical keys `code:20` and `code:21` (XKB `<AE11>` and `<A
 | `Super + Shift + Q`           | Calculator (Omacalc, if installed)    |
 | `Super + Shift + T`           | Activity (btop)    |
 | `Super + Shift + N`           | Editor (Neovim)  |
-| `Super + Shift + C`           | Calendar ([HEY](https://hey.com/))  |
-| `Super + Shift + E`           | Email ([HEY](https://hey.com/))  |
-| `Super + Shift + Alt + E`           | New email ([HEY](https://hey.com/))  |
 | `Super + Shift + A`           | AI (ChatGPT)  |
 | `Super + Shift + Alt + A`           | AI (Grok)  |
 | `Super + Shift + G`           | Messenger (Signal)  |

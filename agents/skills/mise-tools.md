@@ -28,7 +28,7 @@ Do not add handwritten wrappers for ordinary tools. Hermes keeps its custom inst
 
 ## Choose the registry name
 
-Before adding a GitHub- or Aqua-backed tool, run `mise registry <name>` and inspect the result. The tool name and command may differ: `hey-cli` provides `hey`, for example.
+Before adding a GitHub- or Aqua-backed tool, run `mise registry <name>` and inspect the result. The tool name and command may differ: `oh-my-pi` provides `omp`, for example.
 
 Use the registry shorthand instead of an explicit `github:` or `aqua:` backend. Shorthands let mise use <https://mise-versions.jdx.dev> for cached version and public GitHub release metadata, reducing GitHub API requests during installation and updates.
 
@@ -36,13 +36,13 @@ If a GitHub- or Aqua-backed tool has no registry entry, request one upstream wit
 
 ## Handle backend exceptions
 
-Other explicit backends, such as `pipx:`, may be used when their behavior or options are required. Check that a shorthand refers to the intended tool: `cf` names Cloud Foundry in mise's registry, so Dolerite uses `npm:cf` for the Cloudflare CLI.
+Other explicit backends, such as `pipx:`, may be used when their behavior or options are required. Check that a shorthand refers to the intended tool: `cf` names Cloud Foundry in mise's registry, so the Cloudflare CLI would need `npm:cf`.
 
 When an explicit backend has no registry binary metadata, declare the commands mise should create lazy shims for:
 
 ```toml
 [tools]
-"npm:cf" = { version = "latest", lazy = true, lazy_bins = ["cf"], minimum_release_age = "0s" }
+"npm:freebuff" = { version = "latest", lazy = true, auto_update = "4h", lazy_bins = ["freebuff"], minimum_release_age = "0s" }
 ```
 
 After changing declarations, verify that `mise reshim --system` creates the expected commands in an isolated test environment. Test first-use installation as well as an already-installed tool; a declaration alone does not prove its shim works.

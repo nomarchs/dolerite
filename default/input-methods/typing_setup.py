@@ -10,6 +10,15 @@ import sys
 import configure as setup
 
 
+class MissingEngines(RuntimeError):
+  """Dolerite's own engines whose packages are not installed yet."""
+
+  def __init__(self, names, catalog, packages):
+    labels = ", ".join(catalog.get(name, name) for name in names)
+    super().__init__(f"Install {' '.join(packages)} to use {labels}")
+    self.names = names
+
+
 def keyboard_catalog():
   # Read the same choices as the ISO and first-boot form, then convert console
   # keymaps through systemd's mapping, just as localectl does during install.
@@ -108,17 +117,27 @@ def configure_inputs():
 
 
 def load_engines(names, catalog):
-  packages = sorted({package for name in names for package in setup.PRESETS.get(name, {}).get("packages", [])})
-  absent = [package for package in packages
-            if subprocess.run(["dolerite-pkg-present", package], capture_output=True).returncode]
-  if absent or any(name not in setup.PRESETS for name in names):
-    labels = ", ".join(catalog.get(name, name) for name in names)
-    raise RuntimeError(f"Install {' '.join(absent) or 'its engine'} to use {labels}")
+  unknown = [name for name in names if name not in setup.PRESETS]
+  if unknown:
+    raise RuntimeError(f"Install its engine to use {', '.join(catalog.get(name, name) for name in unknown)}")
+  absent = {name: packages for name in names if (packages := setup.missing_packages(name))}
+  if absent:
+    raise MissingEngines(list(absent), catalog, sorted({package for packages in absent.values() for package in packages}))
   # Fcitx discovers engines only at startup, so one installed while it was
   # running (by an update, say) needs a restart before it can be selected.
   setup.run(["dolerite-restart-xcompose"])
   for name in names:
     setup.wait_ready(name)
+
+
+def install_engines(names):
+  # Installing asks for a password and takes a while, so it runs in a terminal,
+  # where dolerite-setup-input also adds the engine to the group. The menu would
+  # cover that terminal and keep the keyboard.
+  subprocess.run(["dolerite-shell", "shell", "hide", "dolerite.menu"], capture_output=True)
+  subprocess.Popen(["dolerite-launch-floating-terminal-with-presentation",
+                    " && ".join(f"dolerite-setup-input {name}" for name in names)],
+                   stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
 
 
 def save_inputs(selected, overrides=None):
@@ -155,6 +174,8 @@ def seed_language(method):
     group, layout, items = setup.live_group()
     if all(name.startswith("keyboard-") for name, override in items):
       save_inputs([method])
+  except MissingEngines as error:
+    install_engines(error.names)
   except (OSError, ValueError, KeyError, IndexError, RuntimeError, subprocess.CalledProcessError) as error:
     print(f"Add {setup.PRESETS[method]['label']} under Setup > Typing > Input Methods: {error}", file=sys.stderr)
   config_home = Path(os.environ.get("XDG_CONFIG_HOME") or str(Path.home() / ".config"))
@@ -234,7 +255,12 @@ def apply_selection(kind, context, values):
     raise ValueError("The menu returned an invalid selection")
   selected = list(dict.fromkeys(valid[value] for value in values))
   if kind == "input":
-    save_inputs(selected, context.get("overrides"))
+    try:
+      save_inputs(selected, context.get("overrides"))
+    except MissingEngines as error:
+      selected = [name for name in selected if name not in error.names]
+      save_inputs(selected, context.get("overrides"))
+      install_engines(error.names)
   else:
     save_keyboard(selected)
     selected = keyboard_selection()

@@ -134,6 +134,28 @@ grep -Fq -- '--exec dolerite menu summon setup.default.agent' "$test_tmp/calls" 
   fail "first run invites a default agent once there is a connection"
 pass "first run invites a default agent once there is a connection"
 
+# The installer's keyboard choice can ask for an input method the default
+# install does not carry. Arguments: the method, then its missing packages.
+offers_input_method() {
+  cat >"$mock_bin/dolerite-input-method" <<SH
+#!/bin/bash
+echo '{"installed_method": "$1", "layout": "us", "missing_packages": $2}'
+SH
+  chmod +x "$mock_bin/dolerite-input-method"
+  offers_update "$checkout" 1 2 || true
+  grep -Fq -- '--exec dolerite-launch-floating-terminal-with-presentation dolerite-setup-input' "$test_tmp/calls"
+}
+
+offers_input_method mozc '["fcitx5-mozc"]' || fail "first run offers the input method the installer recorded"
+grep -Fq -- 'dolerite-setup-input mozc' "$test_tmp/calls" || fail "first run names the recorded input method"
+if offers_input_method mozc '[]'; then
+  fail "first run offers no input method that is already installed"
+fi
+if offers_input_method none '[]'; then
+  fail "first run offers no input method to a plain keyboard"
+fi
+pass "first run offers the installer's input method only while it is missing"
+
 # Arguments: the git name and email already configured, empty for unset.
 offers_git_setup() {
   : >"$test_tmp/calls"

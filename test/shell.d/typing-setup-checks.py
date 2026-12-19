@@ -89,10 +89,30 @@ class TypingSetupTest(unittest.TestCase):
   def test_an_uninstalled_engine_names_its_package_without_restarting(self):
     absent = subprocess.CompletedProcess([], 1)
     with patch.object(typing.setup, "live_group", return_value=("Default", "us", [["keyboard-us", ""]])), patch.object(typing.setup, "available_methods", return_value=[]), patch.object(typing.subprocess, "run", return_value=absent), patch.object(typing.setup, "run") as run, patch.object(typing, "set_inputs") as save:
-      with self.assertRaisesRegex(RuntimeError, "Install fcitx5-mozc to use Japanese"):
+      with self.assertRaisesRegex(typing.MissingEngines, "Install fcitx5-mozc to use Japanese"):
         typing.save_inputs(["mozc"])
     run.assert_not_called()
     save.assert_not_called()
+
+  def test_picking_an_uninstalled_engine_installs_it_in_a_terminal(self):
+    def save(selected, overrides=None):
+      if "mozc" in selected:
+        raise typing.MissingEngines(["mozc"], {"mozc": "Japanese"}, ["fcitx5-mozc"])
+    with patch.object(typing, "save_inputs", side_effect=save) as saver, patch.object(typing.subprocess, "run") as run, patch.object(typing.subprocess, "Popen") as popen, patch("builtins.print") as output:
+      typing.apply_selection("input", {"catalog": {"mozc": "Japanese", "hangul": "Korean"}}, ["Korean", "Japanese"])
+    # What is installed applies at once, and only that is reported as active.
+    self.assertEqual(saver.call_args.args[0], ["hangul"])
+    self.assertEqual(json.loads(output.call_args.args[0]), ["Korean"])
+    run.assert_called_once_with(["dolerite-shell", "shell", "hide", "dolerite.menu"], capture_output=True)
+    self.assertEqual(popen.call_args.args[0], ["dolerite-launch-floating-terminal-with-presentation", "dolerite-setup-input mozc"])
+
+  def test_a_cjk_language_installs_its_missing_engine_in_a_terminal(self):
+    missing = typing.MissingEngines(["mozc"], {"mozc": "Japanese"}, ["fcitx5-mozc"])
+    with tempfile.TemporaryDirectory() as temporary, patch.dict(os.environ, {"XDG_CONFIG_HOME": temporary}):
+      with patch.object(typing.setup, "live_group", return_value=("Default", "us", [["keyboard-us", ""]])), patch.object(typing, "save_inputs", side_effect=missing), patch.object(typing, "install_engines") as install:
+        typing.seed_language("mozc")
+      install.assert_called_once_with(["mozc"])
+      self.assertIn("Noto Sans CJK JP", (Path(temporary) / "fontconfig/conf.d/50-dolerite-input-method.conf").read_text())
 
   def test_command_line_addition_appends_once(self):
     group = ("Default", "us", [["keyboard-us", ""], ["hangul", ""]])

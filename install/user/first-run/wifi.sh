@@ -44,9 +44,10 @@ announce_network() {
     until nm-online -q -t 86400; do :; done
   fi
 
-  # Both setups install packages, so they wait for the link rather than for the
+  # These setups install packages, so they wait for the link rather than for the
   # first update. Each invites only once, and only when there is something to
   # set up.
+  bash "$DOLERITE_PATH/install/user/first-run/setup-input-method.hook"
   bash "$DOLERITE_PATH/install/user/first-run/setup-agent.hook"
   bash "$DOLERITE_PATH/install/user/first-run/setup-fingerprint.hook"
 

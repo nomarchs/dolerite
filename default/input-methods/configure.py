@@ -163,6 +163,12 @@ def transaction(config_home):
     raise
 
 
+def missing_packages(method):
+  # The composition engines are not part of the default install.
+  return [package for package in PRESETS.get(method, {}).get("packages", [])
+          if subprocess.run(["dolerite-pkg-present", package], capture_output=True).returncode]
+
+
 def selection():
   vconsole = values(read(Path(os.environ.get("DOLERITE_VCONSOLE", "/etc/vconsole.conf"))))
   preference = values(read(Path(os.environ.get("DOLERITE_INPUT_SELECTION", "/etc/dolerite/input-method"))))
@@ -297,7 +303,9 @@ def configure_inner(args, config_home, running):
   if args.seed:
     if not stock_profile(original):
       return
-    atomic_write(profile, profile_text(layout, method))
+    # Fcitx drops an engine it cannot load from the group, so until the package
+    # is there the profile holds the keyboard alone. First run offers the engine.
+    atomic_write(profile, profile_text(layout, "none" if missing_packages(method) else method))
     defaults(config_home, fresh=True)
     activation_default()
     font_default(config_home, method)
@@ -327,7 +335,7 @@ def configure_inner(args, config_home, running):
       except (OSError, ValueError, KeyError, IndexError, RuntimeError, subprocess.CalledProcessError) as error:
         print(f"Input profile alignment deferred until login: {error}", file=sys.stderr)
     else:
-      atomic_write(profile, profile_text(layout, method))
+      atomic_write(profile, profile_text(layout, "none" if missing_packages(method) else method))
   if running and changed:
     try:
       run(CONTROLLER + ["ReloadConfig"])
@@ -350,7 +358,7 @@ def main():
   config_home = Path(os.environ.get("XDG_CONFIG_HOME") or str(Path.home() / ".config"))
   if args.command == "status":
     method, layout = selection()
-    print(json.dumps({"installed_method": method, "layout": layout}))
+    print(json.dumps({"installed_method": method, "layout": layout, "missing_packages": missing_packages(method)}))
   elif args.command == "font" and args.variant == "default":
     font_set(config_home, None)
   elif args.command == "font" and args.seed:

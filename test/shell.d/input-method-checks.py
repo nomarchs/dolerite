@@ -46,6 +46,9 @@ class InputMethodTest(unittest.TestCase):
     self.process = patch.object(setup.subprocess, "run", return_value=subprocess.CompletedProcess([], 1, stdout="", stderr=""))
     self.process.start()
     self.addCleanup(self.process.stop)
+    self.missing = patch.object(setup, "missing_packages", return_value=[])
+    self.missing.start()
+    self.addCleanup(self.missing.stop)
 
   def seed(self, method=None):
     if method:
@@ -68,6 +71,29 @@ class InputMethodTest(unittest.TestCase):
         self.assertNotIn("Control+space", keys["Hotkey/TriggerKeys"].values())
         self.assertEqual(set(keys["Hotkey/TriggerKeys"].values()), {"Zenkaku_Hankaku", "Hangul"})
         self.assertEqual(keys["Hotkey/AltTriggerKeys"], {"0": "Shift_L"})
+
+  def test_an_engine_that_is_not_installed_leaves_the_keyboard_alone(self):
+    self.vconsole.write_text("XKBLAYOUT=jp\n")
+    with patch.object(setup, "missing_packages", return_value=["fcitx5-mozc"]):
+      self.seed("mozc")
+    data = setup.sections((self.config / "fcitx5/profile").read_text())
+    self.assertEqual(data["Groups/0"]["DefaultIM"], "keyboard-jp")
+    self.assertEqual(data["Groups/0/Items/0"]["Name"], "keyboard-jp")
+    self.assertNotIn("Groups/0/Items/1", data)
+    # The glyph forms need no engine, and the choice stays on record.
+    self.assertIn("Noto Sans CJK JP", setup.font_path(self.config).read_text())
+    self.assertEqual(setup.selection(), ("mozc", "jp"))
+
+  def test_missing_packages_come_from_the_engine_catalog(self):
+    self.missing.stop()
+    try:
+      self.assertEqual(setup.missing_packages("none"), [])
+      self.assertEqual(setup.missing_packages("pinyin"), ["fcitx5-chinese-addons"])
+      with patch.object(setup.subprocess, "run", return_value=subprocess.CompletedProcess([], 0)) as present:
+        self.assertEqual(setup.missing_packages("mozc"), [])
+      present.assert_called_once_with(["dolerite-pkg-present", "fcitx5-mozc"], capture_output=True)
+    finally:
+      self.missing.start()
 
   def test_positional_engines_stay_on_qwerty_under_other_latin_layouts(self):
     self.assertEqual(setup.engine_layout("hangul", "us-dvorak"), "us")

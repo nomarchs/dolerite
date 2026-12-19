@@ -88,7 +88,7 @@ run_first_run_step "show welcome notification" \
   bash "$DOLERITE_PATH/install/user/first-run/welcome.sh"
 run_first_run_step "show git setup notification" \
   bash "$DOLERITE_PATH/install/user/first-run/git.sh"
-run_first_run_step "schedule Wi-Fi, agent, fingerprint and update notifications" \
+run_first_run_step "schedule Wi-Fi, input method, agent, fingerprint and update notifications" \
   bash "$DOLERITE_PATH/install/user/first-run/wifi.sh"
 
 if (( first_run_failed == 0 )); then

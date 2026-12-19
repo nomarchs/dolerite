@@ -12,7 +12,7 @@ group=$(fcitx5-remote -q)
 initial_info=$(busctl --user --json=short call org.fcitx.Fcitx5 /controller org.fcitx.Fcitx.Controller1 InputMethodGroupInfo s "$group")
 jq -e --arg layout "$initial_layout" '.data[0] == $layout' <<< "$initial_info" >/dev/null ||
   fail "installed keyboard layout reaches Fcitx"
-if [[ $initial_method != "none" ]]; then
+if jq -e '.installed_method != "none" and (.missing_packages | length == 0)' <<< "$selection" >/dev/null; then
   jq -e --arg method "$initial_method" '.data[1] | any(.[0] == $method)' <<< "$initial_info" >/dev/null ||
     fail "installer-selected engine is ready before live setup"
 fi

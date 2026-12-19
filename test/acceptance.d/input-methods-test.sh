@@ -1,7 +1,10 @@
 #!/bin/bash
 
 # VM-only: exercises the shared setup command and real composition for every
-# shipped engine. Restore the profile, shortcut settings, and font preference.
+# engine in the catalog. The engines are not in the default install, so the setup
+# command downloads them, which takes a network and, through
+# DOLERITE_ACCEPTANCE_SUDO_PASSWORD, root. Restore the profile, shortcut
+# settings, and font preference; the packages stay.
 set -euo pipefail
 source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/base-test.sh"
 
@@ -17,6 +20,12 @@ if jq -e '.installed_method != "none" and (.missing_packages | length == 0)' <<<
     fail "installer-selected engine is ready before live setup"
 fi
 pass "installer input selection reaches the first desktop session"
+
+mapfile -t engine_packages < <(jq -r '.[].packages[]' "$DOLERITE_PATH/default/input-methods/presets.json")
+if [[ -z ${DOLERITE_ACCEPTANCE_SUDO_PASSWORD:-} ]] && ! dolerite-pkg-present "${engine_packages[@]}"; then
+  pass "input engine checks skipped: installing the engines needs DOLERITE_ACCEPTANCE_SUDO_PASSWORD"
+  exit 0
+fi
 
 work=$(mktemp -d)
 config_home=${XDG_CONFIG_HOME:-$HOME/.config}
@@ -140,9 +149,20 @@ verify_text() {
   pass "$1 commits composed text"
 }
 
+# sudo keys its cached credential on the terminal, and the suite may run without
+# one, so validate the password on a pseudo-terminal the setup command shares.
+setup_input() {
+  if [[ -n ${DOLERITE_ACCEPTANCE_SUDO_PASSWORD:-} ]]; then
+    SHELL=/bin/bash script -qec "printf '%s\n' \"\$DOLERITE_ACCEPTANCE_SUDO_PASSWORD\" | sudo -S -v 2>/dev/null &&
+      dolerite-setup-input $1" /dev/null </dev/null
+  else
+    dolerite-setup-input "$1"
+  fi
+}
+
 installed=()
 for method in mozc hangul pinyin chewing cangjie5; do
-  dolerite-setup-input "$method" > "$ARTIFACTS/setup-input-$method.log" 2>&1 ||
+  setup_input "$method" > "$ARTIFACTS/setup-input-$method.log" 2>&1 ||
     fail "$method setup completes" "$(cat "$ARTIFACTS/setup-input-$method.log")"
   group=$(fcitx5-remote -q)
   info=$(busctl --user --json=short call org.fcitx.Fcitx5 /controller org.fcitx.Fcitx.Controller1 InputMethodGroupInfo s "$group")

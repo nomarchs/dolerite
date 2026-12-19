@@ -107,7 +107,6 @@ qrencode
 qt6-imageformats
 quickshell
 ripgrep
-ruby
 sddm
 slurp
 socat
@@ -119,7 +118,6 @@ tesseract-data-eng
 tldr
 tree-sitter-cli
 tmux
-tobi-try
 ttf-jetbrains-mono-nerd-basic
 tzupdate
 udiskie

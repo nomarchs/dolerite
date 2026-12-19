@@ -223,6 +223,9 @@ for name, target in (('dolerite-install-ai-hermes', scratch / 'installer'),
     target.chmod(0o755)
 PY
 
+# The skills reach Hermes through the real command.
+ln -s "$ROOT/bin/dolerite-agent-enable" "$test_tmp/bin/dolerite-agent-enable"
+
 new_home() {
   test_home="$test_tmp/$1"
   hermes_home="$test_home/.hermes"
@@ -254,6 +257,7 @@ assert_stopped() {
 
 new_home fresh
 run_installer || fail "fresh setup succeeds" "$(cat "$test_tmp/output")"
+[[ -L $test_home/.hermes/skills/dolerite ]] || fail "fresh setup gives Hermes Dolerite's skills"
 expected=$(printf '%s\n' --skip-setup --branch main --commit "$release_commit" --force-commit --dir "$runtime" --hermes-home "$hermes_home")
 [[ $(cat "$test_tmp/install-args") == "$expected" ]] || fail "upstream installer receives the pinned main arguments"
 # npx asks before fetching a package it does not have, Playwright's included,

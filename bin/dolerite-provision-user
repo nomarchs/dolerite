@@ -10,7 +10,7 @@ usage() {
 Usage: dolerite finalize user [--force] [--first-install]
 
 Runs the per-user setup steps that /etc/skel can't seed:
-dev-aware skill symlinks, xdg-user-dirs + gtk bookmarks (need \$HOME),
+dev-aware links for the agents in use, xdg-user-dirs + gtk bookmarks (need \$HOME),
 default browser, and install/user/all.sh.
 
 For shipped configs see /etc/skel (new users) and dolerite-reinstall-configs
@@ -91,27 +91,14 @@ else
   }
 fi
 
-# Dev-aware skill symlinks. Cannot live in /etc/skel because DOLERITE_PATH may
-# point at a dev checkout (dolerite dev link) where the target differs.
-# Loops every skill directory, so shipping a new one needs no edit here.
-mkdir -p ~/.agents/skills ~/.claude/skills ~/.codex/skills ~/.pi/agent/skills ~/.gemini/config/skills ~/.hermes/skills
-for skill in "$DOLERITE_PATH"/default/agents/skills/*/; do
-  skill=${skill%/}
-  name=${skill##*/}
-  ln -sfn "$skill" ~/.agents/skills/"$name"
-  ln -sfn "$skill" ~/.claude/skills/"$name"
-  ln -sfn "$skill" ~/.codex/skills/"$name"
-  ln -sfn "$skill" ~/.pi/agent/skills/"$name"
-  ln -sfn "$skill" ~/.gemini/config/skills/"$name"
-  ln -sfn "$skill" ~/.hermes/skills/"$name"
-  if [[ -d ~/.hermes/profiles ]]; then
-    for profile in ~/.hermes/profiles/*/; do
-      [[ -d $profile ]] || continue
-      mkdir -p "$profile/skills"
-      ln -sfn "$skill" "$profile/skills/$name"
-    done
-  fi
-done
+# Nothing to do for a new user: an agent's command and skills come with picking
+# it. Cannot live in /etc/skel because DOLERITE_PATH may point at a dev checkout
+# (dolerite dev link) where the targets differ.
+dolerite-agent-enable --refresh
+
+# The shell watches this directory for a default agent, which it can only do once
+# the directory exists.
+mkdir -p ~/.config/dolerite/defaults
 
 mkdir -p ~/Downloads ~/Pictures ~/Videos ~/.config/gtk-3.0
 xdg-user-dirs-update --set TEMPLATES "$HOME"

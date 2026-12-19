@@ -34,15 +34,11 @@ fi
 # Resolve before restoring dispatch on PATH: mise removes the wrapper paths to
 # avoid recursion, but the agent's subprocesses need them for other providers.
 if ! agent_binary=$(type -P "$provider"); then
-  # A mise dispatcher can exist before its CLI or first-run installer does.
-  # Dolerite declares these agents, so installing one leaves the user's config
-  # alone. A user who removed the preinstalls selects it in their own config.
+  # The wrapper can outlive the CLI behind it, such as a user's own install they
+  # have since removed.
   export MISE_MINIMUM_RELEASE_AGE=0
-  if dolerite-mise-default-tools declares "$provider"; then
-    mise install --quiet "$provider"
-  else
-    mise use -g --quiet "$provider"
-  fi
+  dolerite-agent-enable "$provider"
+  mise install --quiet "$provider"
   agent_binary=$(mise which "$provider")
 fi
 # mise also drops its shims, leaving only the tools installed at launch. A

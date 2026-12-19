@@ -9,7 +9,13 @@ trap 'rm -rf "$test_tmp"' EXIT
 # mise drops "tool[...]" bracket options from a key whose value is a table, so
 # such a declaration installs without its options: Kiro and Devin found no
 # versions at all. Backend options belong inside the table.
-tools_config="$ROOT/etc/mise/conf.d/dolerite-tools.toml"
+# The coding agents each have a file of their own; check them as one config.
+tools_config="$test_tmp/declarations.toml"
+{
+  echo "[tools]"
+  awk '/^\[/ { in_tools = ($0 == "[tools]"); next } in_tools && / = \{/' \
+    "$ROOT/etc/mise/conf.d/dolerite-tools.toml" "$ROOT"/default/mise/agents/*.toml
+} >"$tools_config"
 bracketed=$(awk '/^\[/ { in_tools = ($0 == "[tools]"); next } in_tools && /^"[^"]*\[[^"]*" = \{/' "$tools_config")
 [[ -z $bracketed ]] || fail "no table-valued mise declaration carries bracket options" "$bracketed"
 pass "mise declarations keep their backend options inside the table"

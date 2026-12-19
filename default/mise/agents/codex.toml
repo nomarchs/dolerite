@@ -1,0 +1,2 @@
+[tools]
+codex = { version = "latest", lazy = true, auto_update = "4h", minimum_release_age = "0s" }

@@ -1,0 +1,119 @@
+#!/bin/bash
+
+# dolerite:summary=Give a coding agent its command, account switching and Dolerite's skills
+# dolerite:args=[--user-install] <agent>|--refresh
+# dolerite:hidden=true
+
+# Dolerite ships no agent: the command, the subscription wrapper and the skill
+# folders appear for the agents a user picks. dolerite-default-agent, the
+# account commands and the AI installers call this; it installs nothing itself.
+# --user-install leaves out mise's copy of the CLI, for a user who has their own.
+# --refresh repoints what is already enabled at the current DOLERITE_PATH.
+
+set -euo pipefail
+
+mise_dir="${XDG_CONFIG_HOME:-$HOME/.config}/mise/conf.d"
+skills_source="$DOLERITE_PATH/default/agents/skills"
+
+# Prints nothing for an agent that reads only the shared ~/.agents/skills.
+skills_dir() {
+  case "$1" in
+  claude) echo "$HOME/.claude/skills" ;;
+  codex) echo "$HOME/.codex/skills" ;;
+  pi) echo "$HOME/.pi/agent/skills" ;;
+  agy) echo "$HOME/.gemini/config/skills" ;;
+  hermes) echo "$HOME/.hermes/skills" ;;
+  esac
+}
+
+# Loops every skill directory, so shipping a new one needs no edit here.
+link_skills() {
+  local dir=$1 skill
+  mkdir -p "$dir"
+  for skill in "$skills_source"/*/; do
+    skill=${skill%/}
+    ln -sfn "$skill" "$dir/${skill##*/}"
+  done
+}
+
+link_hermes_profiles() {
+  local profile
+  for profile in "$HOME"/.hermes/profiles/*/; do
+    if [[ -d $profile ]]; then
+      link_skills "${profile%/}/skills"
+    fi
+  done
+}
+
+changed=false
+link_config() {
+  local source="$DOLERITE_PATH/default/mise/$1/$2.toml" link="$mise_dir/$3$2.toml"
+  if [[ -f $source && $(readlink "$link") != "$source" ]]; then
+    mkdir -p "$mise_dir"
+    ln -sfn "$source" "$link"
+    changed=true
+  fi
+}
+
+user_install=false
+if [[ ${1:-} == "--user-install" ]]; then
+  user_install=true
+  shift
+fi
+
+if (( $# != 1 )) || [[ $1 == -* && $1 != "--refresh" ]]; then
+  echo "Usage: dolerite-agent-enable [--user-install] <agent>|--refresh" >&2
+  exit 1
+fi
+
+if [[ $1 == "--refresh" ]]; then
+  for link in "$mise_dir"/dolerite-agent-*.toml; do
+    [[ -L $link ]] || continue
+    name=$(basename "$link" .toml)
+    if [[ $name == dolerite-agent-account-* ]]; then
+      link_config agent-accounts "${name#dolerite-agent-account-}" dolerite-agent-account-
+    else
+      link_config agents "${name#dolerite-agent-}" dolerite-agent-
+    fi
+  done
+  for dir in "$HOME/.agents/skills" "$(skills_dir claude)" "$(skills_dir codex)" "$(skills_dir pi)" "$(skills_dir agy)" "$(skills_dir hermes)"; do
+    if [[ -L $dir/dolerite ]]; then
+      link_skills "$dir"
+      if [[ $dir == "$(skills_dir hermes)" ]]; then
+        link_hermes_profiles
+      fi
+    fi
+  done
+else
+  agent=$1
+  # Hermes and OpenClaw have their own installers and need no declaration.
+  if [[ $agent != "hermes" && $agent != "openclaw" ]] &&
+    [[ $agent == */* || ! -f $DOLERITE_PATH/default/mise/agents/$agent.toml ]]; then
+    echo "Unknown agent: $agent" >&2
+    exit 1
+  fi
+
+  if [[ $user_install == "false" ]]; then
+    link_config agents "$agent" dolerite-agent-
+  fi
+  link_config agent-accounts "$agent" dolerite-agent-account-
+
+  link_skills "$HOME/.agents/skills"
+  dir=$(skills_dir "$agent")
+  if [[ -n $dir ]]; then
+    link_skills "$dir"
+  fi
+  if [[ $agent == "hermes" ]]; then
+    link_hermes_profiles
+  fi
+  # Pi starts in the Dolerite theme, unless it has settings to keep.
+  if [[ $agent == "pi" && ! -f $HOME/.pi/agent/settings.json ]]; then
+    dolerite-theme-set-pi --activate || true
+  fi
+fi
+
+# Builds the commands for what was linked without resolving versions online. mise
+# warns about every lazy tool it then has no version of, which is expected here.
+if [[ $changed == "true" ]]; then
+  MISE_OFFLINE=true MISE_LOG_LEVEL=error mise reshim
+fi

@@ -388,6 +388,15 @@ def main(args: list[str]) -> int:
       finally:
         # Earlier providers remain committed if a later provider fails.
         if providers:
+          # An older receiver has no such command, and wraps every CLI already.
+          if shutil.which("dolerite-agent-enable"):
+            for provider in providers:
+              subprocess.run(["dolerite-agent-enable", "--user-install", provider], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            # As with a first sign-in: the agents panel needs an agent to appear.
+            default_agent = Path.home() / ".config/dolerite/defaults/agent"
+            if not default_agent.exists():
+              default_agent.parent.mkdir(parents=True, exist_ok=True)
+              default_agent.write_text(providers[0] + "\n")
           try:
             subprocess.Popen(["dolerite-agent-usage-update", "--force", "--limits-only", *providers], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
           except OSError as error:

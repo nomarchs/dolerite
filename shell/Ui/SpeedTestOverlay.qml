@@ -7,7 +7,7 @@ import qs.Commons
 import qs.Commons as Commons
 import qs.Ui
 
-// Centered speed test overlay shared by the network and disk speed tests. No
+// Centered speed test overlay, used by the disk speed test. No
 // card: like the Tucson's floating cluster, the two dials sit directly on a
 // darkened scrim -- open 270° arcs, faint tick rings, hubless gradient
 // needles, and a digital readout in the middle. Esc, the scrim, or the corner

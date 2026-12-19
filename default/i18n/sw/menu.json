@@ -348,9 +348,6 @@
   "trigger.share.receive": {
     "label": "Pokea"
   },
-  "trigger.tests.network-speedtest": {
-    "label": "Jaribio la kasi ya mtandao"
-  },
   "trigger.tests.disk-speedtest": {
     "label": "Jaribio la kasi ya diski"
   },

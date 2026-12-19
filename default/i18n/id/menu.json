@@ -348,9 +348,6 @@
   "trigger.share.receive": {
     "label": "Terima"
   },
-  "trigger.tests.network-speedtest": {
-    "label": "Uji Kecepatan Jaringan"
-  },
   "trigger.tests.disk-speedtest": {
     "label": "Uji Kecepatan Disk"
   },

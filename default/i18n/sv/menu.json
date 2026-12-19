@@ -348,9 +348,6 @@
   "trigger.share.receive": {
     "label": "Ta emot"
   },
-  "trigger.tests.network-speedtest": {
-    "label": "Nätverkshastighetstest"
-  },
   "trigger.tests.disk-speedtest": {
     "label": "Diskhastighetstest"
   },

@@ -348,9 +348,6 @@
   "trigger.share.receive": {
     "label": "Primi"
   },
-  "trigger.tests.network-speedtest": {
-    "label": "Test brzine mreže"
-  },
   "trigger.tests.disk-speedtest": {
     "label": "Test brzine diska"
   },

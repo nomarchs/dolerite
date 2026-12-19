@@ -348,9 +348,6 @@
   "trigger.share.receive": {
     "label": "Al"
   },
-  "trigger.tests.network-speedtest": {
-    "label": "Ağ Hız Testi"
-  },
   "trigger.tests.disk-speedtest": {
     "label": "Disk Hız Testi"
   },

@@ -348,9 +348,6 @@
   "trigger.share.receive": {
     "label": "وصول کریں"
   },
-  "trigger.tests.network-speedtest": {
-    "label": "نیٹ ورک رفتار ٹیسٹ"
-  },
   "trigger.tests.disk-speedtest": {
     "label": "ڈسک رفتار ٹیسٹ"
   },

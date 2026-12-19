@@ -10,8 +10,8 @@ const menu = requireFromRoot('shell/plugins/menu/MenuModel.js')
 const defaultMenuJsonc = fs.readFileSync(path.join(root, 'default/dolerite/dolerite-menu.jsonc'), 'utf8')
 
 assertDeepEqual(
-  menu.summonAction("dolerite-shell shell summon dolerite.speedtest"),
-  { id: 'dolerite.speedtest', payload: '{}' },
+  menu.summonAction("dolerite-shell shell summon dolerite.disk-speedtest"),
+  { id: 'dolerite.disk-speedtest', payload: '{}' },
   'menu runs a bare summon action in-process'
 )
 assertDeepEqual(
@@ -19,7 +19,7 @@ assertDeepEqual(
   { id: 'dolerite.image-picker', payload: '{"source":"themes"}' },
   'menu keeps a single-quoted summon payload'
 )
-assertEqual(menu.summonAction("dolerite-shell shell summon dolerite.speedtest && echo done"), null, 'menu leaves compound summon commands to bash')
+assertEqual(menu.summonAction("dolerite-shell shell summon dolerite.disk-speedtest && echo done"), null, 'menu leaves compound summon commands to bash')
 assertEqual(menu.summonAction(`dolerite-shell shell summon dolerite.x "$(id)"`), null, 'menu leaves shell-expanded payloads to bash')
 assertEqual(menu.summonAction("dolerite-theme-set nord"), null, 'menu leaves ordinary actions to bash')
 

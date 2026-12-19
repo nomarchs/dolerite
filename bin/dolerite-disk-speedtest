@@ -86,8 +86,7 @@ format_rate() {
 }
 
 # Resolve the block device backing the target directory, so throughput can be
-# sampled from its kernel I/O counters the same way the network speed test
-# samples the interface counters.
+# sampled from its kernel I/O counters.
 source_dev=$(findmnt -no SOURCE --target "$target_dir" 2>/dev/null)
 source_dev=${source_dev%%\[*} # Strip btrfs subvolume suffix: /dev/sda2[/@home]
 

@@ -22,10 +22,6 @@ If your router puts 2.4GHz, 5GHz, and 6GHz on the same network name, your laptop
 
 This pins the band rather than a specific access point, so you keep roaming between APs normally.
 
-## How fast is it?
-
-_Trigger > Speed Test > Network Speed Test_ measures your actual up and down speed with a pair of dials. From the terminal it's `dolerite network speedtest down` or `up`. It measures against Omarchy's speed test service and counts only its test transfers. Other downloads can compete for bandwidth, but they aren't added to the speed-test result. (There's a disk speed test sitting next to it in that menu, if you're benchmarking the other bottleneck.)
-
 ## The firewall
 
 The firewall is on by default and blocks all incoming traffic. Installing [LocalSend](22-guis.md) through Dolerite opens its port, 53317.

@@ -127,8 +127,8 @@ qml_matches "$shell_qml" 'shell\.pluginCloneMaySummon\( *currentManifest\( *\), 
   fail "built-in clones cannot summon their existing auxiliary UI"
 qml_matches "$shell_qml" '"dolerite\.media": *\["dolerite\.osd"\]' ||
   fail "media clones cannot summon their existing OSD target"
-qml_matches "$shell_qml" '"dolerite\.network": *\["dolerite\.speedtest", *"dolerite\.wifiqr"\]' ||
-  fail "network clones cannot summon their existing auxiliary panels"
+qml_matches "$shell_qml" '"dolerite\.network": *\["dolerite\.wifiqr"\]' ||
+  fail "network clones cannot summon their existing auxiliary panel"
 pass "built-in service and widget clones retain narrow configuration and UI integration"
 
 qml_matches "$shell_qml" 'shell\.serviceFor\( *shell\.pluginRegistry\.resolveEnabledId\( *id *\) *\)' ||

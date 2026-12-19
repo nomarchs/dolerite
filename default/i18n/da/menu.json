@@ -348,9 +348,6 @@
   "trigger.share.receive": {
     "label": "Modtag"
   },
-  "trigger.tests.network-speedtest": {
-    "label": "Netværkshastighedstest"
-  },
   "trigger.tests.disk-speedtest": {
     "label": "Diskhastighedstest"
   },

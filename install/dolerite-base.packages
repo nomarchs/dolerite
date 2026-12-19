@@ -65,7 +65,6 @@ inxi
 networkmanager
 jq
 kernel-modules-hook
-lazygit
 less
 libsecret
 libvips
@@ -73,8 +72,7 @@ libyaml
 lua51
 luarocks
 man-db
-mariadb-libs
-mise-bin
+mise
 mpv
 mpv-mpris
 nautilus
@@ -94,13 +92,10 @@ omasnap
 # OWE owns desktop video backgrounds and feeds the lock screen its frames.
 owe
 pacman-contrib
-pamixer
 papers
 plocate
 plymouth
-postgresql-libs
 python-gobject
-python-poetry-core
 qt6-base
 qt6-declarative
 qt6-multimedia
@@ -111,7 +106,6 @@ qrencode
 qt6-imageformats
 quickshell
 ripgrep
-ruby
 sddm
 slurp
 socat
@@ -123,8 +117,6 @@ tesseract-data-eng
 tldr
 tree-sitter-cli
 tmux
-tobi-try
-ttf-ia-writer
 ttf-jetbrains-mono-nerd-basic
 tzupdate
 udiskie
@@ -138,7 +130,6 @@ wireless-regdb
 wireplumber
 wl-clipboard
 wtype
-woff2-font-awesome
 xdg-desktop-portal-gtk
 xdg-desktop-portal-hyprland
 xdg-terminal-exec

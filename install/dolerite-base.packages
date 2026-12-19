@@ -65,7 +65,6 @@ inxi
 networkmanager
 jq
 kernel-modules-hook
-lazygit
 less
 libsecret
 libvips

@@ -61,4 +61,4 @@ You can setup the common databases for local development in Docker using _Instal
 
 [GitHub CLI](https://cli.github.com/) is available as `gh` for working with repositories, issues, and pull requests from the terminal. Run `gh auth login` to install it on first use and authenticate, then `gh repo clone org/repo` to clone a repository. Run `gh --help` to explore its commands.
 
-For a terminal interface to pull requests, run `ghui`; mise installs it on first use too. [Lazygit](https://github.com/jesseduffield/lazygit) is preinstalled for working with Git itself.
+For a terminal interface to pull requests, run `ghui`; mise installs it on first use too. For working with Git itself, install [Lazygit](21-tuis.md) through _Install > Package_.

@@ -24,7 +24,7 @@ Here are some basic commands you'll use all the time:
 - `Shift + L` - Move right between the open tabs.
 - `Space B D` - Close a tab.
 - `Space B O` - Close all other tabs but the current.
-- `Space G G` - Launch LazyGit in a floating pane from the current directory.
+- `Space G G` - Launch [Lazygit](21-tuis.md) in a floating pane from the current directory, once it's installed.
 - `Space U W` - Toggle soft wrap.
 
 While you're in the file tree (`Space E` to reveal, `Ctrl + W W` to hop over there), you can add a new file with `a` or a new directory with `A`. Press `?` while in the tree to see all commands.

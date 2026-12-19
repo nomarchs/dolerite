@@ -51,10 +51,11 @@ Every subscription on one page, limits first.
   reopen the sign-in page. Esc or the X stops the login. The browser taking focus may close the panel; the sign-in
   carries on and its result arrives as a notification.
 
-The icon is always in the bar. On a machine with no agent yet, the panel is
-the blank slate for setting one up: it opens on the same choice of Claude,
-Codex, or Grok, and the first agent signed in becomes the default agent if
-none was picked. An agent appears once it is enabled in settings and has
+The icon is in the bar, and the collectors run, only once there is a default
+agent (`~/.config/dolerite/defaults/agent`) or a sync folder. Opened by name
+before that (`dolerite-shell shell toggle dolerite.agents`), the panel is the
+blank slate for setting one up: it opens on the same choice of Claude, Codex,
+or Grok, and the first agent signed in becomes the default agent. An agent appears once it is enabled in settings and has
 recorded usage, on this machine or a synced one; a CLI installed
 mid-session shows up at the next refresh. Drop the widget with
 `dolerite plugin disable dolerite.agents`.

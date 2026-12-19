@@ -58,9 +58,9 @@ if [[ ${1:-} != "claude" && ${1:-} != "codex" && ${1:-} != "grok" ]]; then
 fi
 
 case "${1:-}" in
-claude) provider="claude"; name="Claude"; site="claude.ai"; package="claude"; home_env="CLAUDE_CONFIG_DIR" ;;
-codex) provider="codex"; name="Codex"; site="chatgpt.com"; package="codex"; home_env="CODEX_HOME" ;;
-grok) provider="grok"; name="Grok"; site="x.ai"; package="grok"; home_env="GROK_HOME" ;;
+claude) provider="claude"; name="Claude"; site="claude.ai"; home_env="CLAUDE_CONFIG_DIR" ;;
+codex) provider="codex"; name="Codex"; site="chatgpt.com"; home_env="CODEX_HOME" ;;
+grok) provider="grok"; name="Grok"; site="x.ai"; home_env="GROK_HOME" ;;
 *)
   echo "Usage: dolerite-agent-account-add [--check] [--events] [--reauth <account>] [claude|codex|grok] [label]" >&2
   exit 1
@@ -116,13 +116,21 @@ interruptible() {
   wait $!
 }
 
+install_cli() {
+  dolerite-agent-enable "$provider" && mise install "$provider"
+}
+
+# A CLI that is already here may be the user's own, which only needs the wrapper
+# that picks the account.
 if dolerite-cmd-missing "$provider"; then
   say "$(dolerite-i18n agents.installingCli "$name")"
   if [[ $events == "true" ]]; then
-    mise use -g "$package" >/dev/null 2>&1 || fail "$(dolerite-i18n agents.installCliFailed "$name")"
+    install_cli >/dev/null 2>&1 || fail "$(dolerite-i18n agents.installCliFailed "$name")"
   else
-    mise use -g "$package" || exit 1
+    install_cli || exit 1
   fi
+else
+  dolerite-agent-enable --user-install "$provider" >/dev/null 2>&1 || true
 fi
 
 # Your main browser is almost certainly signed in to the account you already

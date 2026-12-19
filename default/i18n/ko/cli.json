@@ -123,8 +123,6 @@
   "drive.passwordThatOpens": "지금 %1을(를) 여는 암호화 비밀번호 (변경이 적용되었다면 새 비밀번호)",
   "drive.select": "드라이브 선택",
   "files.selectFile": "파일 선택",
-  "firstRun.agentBody": "선호하는 에이전트에게 Dolerite 작업을 맡겨 보세요.",
-  "firstRun.agentTitle": "기본 에이전트 설정",
   "firstRun.fingerprintBody": "지문으로 sudo와 잠금 해제를 사용하세요.",
   "firstRun.fingerprintTitle": "지문 인식 설정",
   "firstRun.gitBody": "코드 커밋용 식별 정보.",

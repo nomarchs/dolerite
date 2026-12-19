@@ -49,11 +49,11 @@ SH
 done
 
 # Only Dolerite's wrapper declarations: mise installs a declared lazy tool
-# before it runs that tool's wrapper, so with dolerite-tools.toml in place it
-# would try to fetch the real CLI instead of reaching the fake one.
+# before it runs that tool's wrapper, so with the agent's own declaration in
+# place it would try to fetch the real CLI instead of reaching the fake one.
 mise_system_config="$test_tmp/etc/mise"
 mkdir -p "$mise_system_config/conf.d"
-cp "$ROOT/etc/mise/conf.d/dolerite-agent-accounts.toml" "$mise_system_config/conf.d/"
+cp "$ROOT"/default/mise/agent-accounts/*.toml "$mise_system_config/conf.d/"
 
 run_isolated() {
   env -i HOME="$account_test_home" \
@@ -174,13 +174,13 @@ pass "account dispatch preserves the agent exit status"
 # A dispatcher alone must not prevent the CLI from being installed on first use.
 # mise itself refuses a wrapper whose tool has no binary yet, so call account
 # dispatch the way mise hands off to it: with its wrapper directory off PATH.
-# Dolerite declares the agent, so installing it must leave the user's config
-# alone; without that declaration, the user's config selects it.
+# Installing it declares the agent for this user and leaves their own config alone.
 mv "$real_bin/grok" "$test_tmp/grok-fixture"
 cat >"$real_bin/mise" <<'SH'
 #!/bin/bash
 case "$1" in
-  install | use)
+  reshim) ;;
+  install)
     [[ ${DOLERITE_TEST_INSTALL_FAIL:-} != "yes" ]] || exit 42
     [[ $* == "$DOLERITE_TEST_EXPECTED_INSTALL" ]] || exit 99
     cp "$HOME/../grok-fixture" "$HOME/../real/bin/grok"
@@ -194,19 +194,15 @@ esac
 SH
 chmod +x "$real_bin/mise"
 select_account grok side
-declarations="$ROOT/etc/mise/conf.d/dolerite-tools.toml"
-output=$(run_isolated env DOLERITE_MISE_CONFIG_PATH="$declarations" DOLERITE_TEST_EXPECTED_INSTALL="install --quiet grok" PATH="$ROOT/bin:$real_bin:/usr/bin" dolerite-agent-account-exec grok)
-[[ $output == "$test_tmp/accounts/grok side" ]] || fail "a dispatcher without a CLI installs Dolerite's declared agent and uses the selected account" "$output"
-pass "a dispatcher without a CLI installs Dolerite's declared agent and uses the selected account"
-
-rm "$real_bin/grok"
-output=$(run_isolated env DOLERITE_MISE_CONFIG_PATH="$test_tmp/no-declarations.toml" DOLERITE_TEST_EXPECTED_INSTALL="use -g --quiet grok" PATH="$ROOT/bin:$real_bin:/usr/bin" dolerite-agent-account-exec grok)
-[[ $output == "$test_tmp/accounts/grok side" ]] || fail "a dispatcher without Dolerite's declaration selects the agent in the user config" "$output"
-pass "a dispatcher without Dolerite's declaration selects the agent in the user config"
+output=$(run_isolated env DOLERITE_TEST_EXPECTED_INSTALL="install --quiet grok" PATH="$ROOT/bin:$real_bin:/usr/bin" dolerite-agent-account-exec grok)
+[[ $output == "$test_tmp/accounts/grok side" ]] || fail "a dispatcher without a CLI installs the agent and uses the selected account" "$output"
+[[ $(readlink "$test_tmp/config/mise/conf.d/dolerite-agent-grok.toml") == "$ROOT/default/mise/agents/grok.toml" ]] ||
+  fail "a dispatcher without a CLI declares the agent it installs"
+pass "a dispatcher without a CLI installs the agent and uses the selected account"
 
 rm "$real_bin/grok"
 status=0
-run_isolated env DOLERITE_MISE_CONFIG_PATH="$declarations" DOLERITE_TEST_EXPECTED_INSTALL="install --quiet grok" DOLERITE_TEST_INSTALL_FAIL=yes PATH="$ROOT/bin:$real_bin:/usr/bin" dolerite-agent-account-exec grok >/dev/null || status=$?
+run_isolated env DOLERITE_TEST_EXPECTED_INSTALL="install --quiet grok" DOLERITE_TEST_INSTALL_FAIL=yes PATH="$ROOT/bin:$real_bin:/usr/bin" dolerite-agent-account-exec grok >/dev/null || status=$?
 (( status == 42 )) || fail "a failed first-run install stops dispatch" "$status"
 pass "a failed first-run install stops dispatch"
 rm "$real_bin/mise"

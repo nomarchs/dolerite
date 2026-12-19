@@ -1,0 +1,2 @@
+[tools]
+ori = { version = "latest", lazy = true, minimum_release_age = "0s" }

@@ -127,8 +127,6 @@
   "drive.passwordThatOpens": "Pasfhocal criptiúcháin a osclaíonn %1 anois (an ceann nua má d'éirigh leis an athrú)",
   "drive.select": "Roghnaigh tiomántán",
   "files.selectFile": "Roghnaigh comhad",
-  "firstRun.agentBody": "Lig do d'agent is fearr leat cabhrú leat le Dolerite.",
-  "firstRun.agentTitle": "Socraigh do agent réamhshocraithe",
   "firstRun.fingerprintBody": "Cumasaigh sudo agus díghlasáil le do mhéarlorg.",
   "firstRun.fingerprintTitle": "Socraigh Léitheoir Méarloirg",
   "firstRun.gitBody": "Aitheantas le haghaidh commitanna cóid.",

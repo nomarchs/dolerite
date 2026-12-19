@@ -154,16 +154,11 @@ ori_package="ori"
 kimi_package="npm:@moonshot-ai/kimi-code"
 qwen_package="qwen"
 dsh_package="npm:@deepseek-ai/dsh"
-# Dolerite declares a tool with backend options under its bare name; the
-# bracketed package is what a user without the declarations gets.
-mcode_tool="npm:@minimax-ai/code"
-mcode_package="$mcode_tool[allow_builds=better-sqlite3]"
-kiro_cli_tool="http:kiro-cli"
-kiro_cli_package="$kiro_cli_tool[platforms_linux_x64_url=https://prod.download.cli.kiro.dev/stable/{{version}}/kirocli-x86_64-linux.tar.gz,platforms_linux_arm64_url=https://prod.download.cli.kiro.dev/stable/{{version}}/kirocli-aarch64-linux.tar.gz,version_list_url=https://prod.download.cli.kiro.dev/stable/latest/manifest.json,version_json_path=.version]"
+mcode_package="npm:@minimax-ai/code"
+kiro_cli_package="http:kiro-cli"
 freebuff_package="npm:freebuff"
 kilo_package="npm:@kilocode/cli"
-devin_tool="http:devin"
-devin_package="$devin_tool[platforms_linux_x64_url=https://static.devin.ai/cli/{{ version }}/devin-{{ version }}-x86_64-unknown-linux.tar.gz,platforms_linux_arm64_url=https://static.devin.ai/cli/{{ version }}/devin-{{ version }}-aarch64-unknown-linux.tar.gz,bin_path=bin,version_list_url=https://static.devin.ai/cli/current/manifest.json,version_json_path=.version]"
+devin_package="http:devin"
 amp_package="amp"
 commandcode_package="npm:command-code"
 cursor_agent_package="cursor-agent"
@@ -196,58 +191,12 @@ lazy_config="$ROOT/etc/mise/conf.d/dolerite-tools.toml"
 [[ -f $lazy_config ]] || fail "Dolerite ships the system mise config"
 grep -Fx 'locked_scopes = ["project", "global"]' "$lazy_config" >/dev/null ||
   fail "system tools remain installable when the user enables locked mode"
-for tool in "$agy_package" "$grok_package" "$omp_package" "$crush_package" "$cursor_agent_package" "$muse_package"; do
-  grep -Eq "^$tool = \\{ version = \"latest\", lazy = true, auto_update = \"4h\", minimum_release_age = \"0s\" \\}$" "$lazy_config" ||
-    fail "user setup declares $tool as a self-updating native lazy tool"
-done
-for tool in "$ori_package" gh; do
+for tool in gh ghui hunk node playwright uv; do
   grep -Eq "^$tool = \\{ version = \"latest\", lazy = true, minimum_release_age = \"0s\" \\}$" "$lazy_config" ||
     fail "user setup declares $tool as a native lazy tool"
 done
-for tool in codex claude copilot opencode pi "\"$kimi_package\""; do
-  grep -Eq "^$tool = \\{ version = \"latest\", lazy = true, auto_update = \"4h\", " "$lazy_config" ||
-    fail "user setup declares $tool as a self-updating native lazy tool"
-done
-grep -Eq "^$qwen_package = \\{ version = \"latest\", lazy = true, auto_update = \"4h\", minimum_release_age = \"0s\" \\}$" "$lazy_config" ||
-  fail "user setup declares Qwen Code as a self-updating native lazy tool"
-# A tool without registry bin metadata names the commands mise shims for it.
-declare -A declared_bins=(
-  [$amp_package]='"amp"'
-  ["\"$dsh_package\""]='"dsh"'
-  ["\"$freebuff_package\""]='"freebuff"'
-  ["\"$kilo_package\""]='"kilo"'
-  ["\"$commandcode_package\""]='"commandcode"'
-)
-for tool in "${!declared_bins[@]}"; do
-  grep -Fx "$tool = { version = \"latest\", lazy = true, auto_update = \"4h\", lazy_bins = [${declared_bins[$tool]}], minimum_release_age = \"0s\" }" "$lazy_config" >/dev/null ||
-    fail "user setup declares $tool as a self-updating native lazy tool with its commands"
-done
-# mise drops bracket options from a table-valued key, so a tool with backend
-# options is declared by its bare name with the options inside the table: the
-# same options the launcher hands a user without the declarations.
-declare -A declared_option_bins=(
-  [mcode]='"mcode"'
-  [kiro_cli]='"kiro-cli"'
-  [devin]='"devin"'
-)
-for agent in "${!declared_option_bins[@]}"; do
-  tool_var="${agent}_tool"
-  package_var="${agent}_package"
-  declaration=$(grep -F "\"${!tool_var}\" = { version = \"latest\", lazy = true, auto_update = \"4h\", lazy_bins = [${declared_option_bins[$agent]}], minimum_release_age = \"0s\", " "$lazy_config") ||
-    fail "user setup declares ${!tool_var} as a self-updating native lazy tool with its commands"
-  options=${!package_var#*[}
-  IFS=, read -ra options <<<"${options%]}"
-  for option in "${options[@]}"; do
-    [[ $declaration == *" ${option%%=*} = \"${option#*=}\""* ]] ||
-      fail "user setup declares ${!tool_var} with ${option%%=*} inside its table"
-  done
-done
-[[ $(grep -c 'auto_update = "4h"' "$lazy_config") == 21 ]] || fail "only the agent CLIs update themselves"
-for tool in node uv; do
-  grep -Eq "^$tool = \\{ version = \"latest\", lazy = true, minimum_release_age = \"0s\" \\}$" "$lazy_config" ||
-    fail "user setup declares $tool as a native lazy tool"
-done
-[[ $(grep -c 'lazy = true' "$lazy_config") == 31 ]] || fail "user setup declares every default mise tool as lazy"
+[[ $(grep -c 'lazy = true' "$lazy_config") == 6 ]] || fail "user setup declares only the default tools, and no coding agent"
+! grep -q 'auto_update' "$lazy_config" || fail "only the agent CLIs update themselves"
 grep -Fx "reshim --system" "$mise_history" >/dev/null || fail "user setup builds the system lazy bootstrap shims"
 pass "user setup configures system lazy tools from registry shorthands"
 : >"$stub_log"
@@ -324,6 +273,26 @@ SH
 chmod +x "$mock_bin/dolerite-agent"
 hash -r
 
+# Every agent is declared on its own, under the name mise installs it by, and
+# keeps itself updated. Ori has no auto_update: it runs the other harnesses.
+agents_dir="$ROOT/default/mise/agents"
+python3 - "$agents_dir" <<'PY' || fail "every agent has one self-updating lazy declaration"
+import pathlib, sys, tomllib
+files = sorted(pathlib.Path(sys.argv[1]).glob("*.toml"))
+assert len(files) == 22, len(files)
+for file in files:
+  data = tomllib.loads(file.read_text())
+  assert list(data) == ["tools"] and len(data["tools"]) == 1, file
+  (tool, spec), = data["tools"].items()
+  assert "[" not in tool, file
+  assert spec["version"] == "latest" and spec["lazy"] is True and spec["minimum_release_age"] == "0s", file
+  assert spec.get("auto_update") == (None if file.stem == "ori" else "4h"), file
+  # A tool without registry bin metadata names the commands mise shims for it.
+  if tool.startswith(("npm:", "http:")) and file.stem != "kimi" or file.stem == "amp":
+    assert spec["lazy_bins"] == [file.stem], file
+PY
+pass "every agent has one self-updating lazy declaration"
+
 declare -A expected_agents=(
   [pi]="pi"
   [omp]="omp"
@@ -399,6 +368,7 @@ declare -A expected_packages=(
   [muse]="$muse_package"
 )
 
+: >"$mise_history"
 for selection in "${!expected_agents[@]}"; do
   expected=${expected_agents[$selection]}
   : >"$agent_open_log"
@@ -413,18 +383,19 @@ for selection in "${!expected_agents[@]}"; do
   fi
 
   mapfile -d '' -t mise_args <"$mise_log"
-  [[ ${mise_args[0]} == "use" && ${mise_args[1]} == "-g" ]] ||
-    fail "default agent installs $selection globally through mise"
-  case ${mise_args[2]} in
-    "${expected_packages[$expected]}") ;;
-    *) fail "default agent preserves $selection backend options" ;;
-  esac
+  [[ ${mise_args[*]} == "install ${expected_packages[$expected]}" ]] ||
+    fail "default agent installs $selection through mise" "${mise_args[*]}"
+  declaration="$test_home/.config/mise/conf.d/dolerite-agent-$expected.toml"
+  [[ $(readlink "$declaration") == "$agents_dir/$expected.toml" ]] || fail "choosing $selection declares it for this user"
+  grep -Fq "${expected_packages[$expected]}" "$declaration" || fail "$selection is declared by the name it installs under"
 
   mapfile -d '' -t agent_open_args <"$agent_open_log"
   [[ ${#agent_open_args[@]} == 1 && ${agent_open_args[0]} == "dolerite-agent" ]] ||
     fail "default agent opens $selection after selecting it"
 done
 pass "default agent selects and opens every supported provider and alias"
+! grep -q '^use ' "$mise_history" || fail "choosing an agent leaves the user's own mise config alone"
+pass "choosing an agent leaves the user's own mise config alone"
 [[ -f $agent_file && ! -e $test_home/.local/state/dolerite/defaults/agent ]] ||
   fail "default agent stores its selection in Dolerite user config"
 pass "default agent stores its selection in Dolerite user config"
@@ -451,8 +422,8 @@ mapfile -d '' -t terminal_args <"$terminal_log"
 
 dolerite-default-agent --install github-copilot >"$test_tmp/install-output"
 mapfile -d '' -t mise_args <"$mise_log"
-[[ ${mise_args[0]} == "use" && ${mise_args[1]} == "-g" && ${mise_args[2]} == "copilot" ]] ||
-  fail "visible agent installation activates the provider globally through mise"
+[[ ${mise_args[*]} == "install copilot" ]] ||
+  fail "visible agent installation installs the provider through mise"
 [[ $(dolerite-default-agent) == "copilot" ]] || fail "visible agent installation changes the selection after mise succeeds"
 [[ ! -s $notification_history ]] || fail "visible agent installation leaves progress to the terminal"
 [[ $(<"$test_tmp/install-output") == $'\033[2J\033[3J\033[H' ]] ||
@@ -469,8 +440,8 @@ DOLERITE_TEST_AGENT_INSTALLED=true dolerite-default-agent github-copilot
 [[ ! -s $terminal_log ]] || fail "installed agent selection skips the terminal"
 [[ ! -s $notification_history ]] || fail "installed agent selection skips notifications"
 mapfile -d '' -t mise_args <"$mise_log"
-[[ ${mise_args[0]} == "use" && ${mise_args[1]} == "-g" && ${mise_args[2]} == "copilot" ]] ||
-  fail "default agent still activates an installed provider globally through mise"
+[[ ${mise_args[*]} == "install copilot" ]] ||
+  fail "default agent still installs an installed provider's declared version"
 mapfile -d '' -t agent_open_args <"$agent_open_log"
 [[ ${#agent_open_args[@]} == 1 && ${agent_open_args[0]} == "dolerite-agent" ]] ||
   fail "installed agent opens in a new terminal after selection"
@@ -560,48 +531,24 @@ grep -F "Could not install Muse Code with mise" "$test_tmp/muse-install-failure-
   fail "failed Muse installation identifies mise"
 pass "failed Muse mise installation preserves the selection and skips login"
 
-# Without Dolerite's declarations nothing declares Muse, so selecting it adds it
-# to the user's config.
-: >"$mise_history"
-dolerite-default-agent --install muse >/dev/null
-grep -Fx "use -g $muse_package" "$mise_history" >/dev/null ||
-  fail "Muse selection adds Muse to the user config when no system config declares it"
-rm -f "$agent_file"
-
-# mise skips the declarations for a user who removed the preinstalls, so the
-# same applies.
-mkdir -p "$(dirname "$DOLERITE_MISE_CONFIG_PATH")" "$test_home/.config/mise"
-cp "$ROOT/etc/mise/conf.d/dolerite-tools.toml" "$DOLERITE_MISE_CONFIG_PATH"
-printf 'ignored_config_paths = ["%s"]\n' "$DOLERITE_MISE_CONFIG_PATH" >"$test_home/.config/mise/miserc.toml"
-: >"$mise_history"
-dolerite-default-agent --install muse >/dev/null
-grep -Fx "use -g $muse_package" "$mise_history" >/dev/null ||
-  fail "Muse selection adds Muse to the user config after Remove Preinstalls"
-# Every DSH release is a prerelease, which `mise use` skips unless told otherwise.
-: >"$mise_history"
-dolerite-default-agent --install dsh >/dev/null
-grep -Fx "prereleases=true use -g $dsh_package" "$mise_history" >/dev/null ||
-  fail "DSH selection lets mise pick a prerelease after Remove Preinstalls"
+# An npm-backed agent brings node along, since node may be declared without being
+# installed; Muse isn't npm-backed and doesn't.
 : >"$mise_history"
 dolerite-default-agent --install kilo >/dev/null
-grep -q '^prereleases=' "$mise_history" && fail "other agents install only stable releases after Remove Preinstalls"
-# An npm-backed agent brings node along here too, since node may still be
-# declared without being installed; Muse isn't npm-backed and doesn't.
 node_line=$(grep -nx "install node" "$mise_history" | cut -d: -f1)
-kilo_line=$(grep -nFx "use -g $kilo_package" "$mise_history" | cut -d: -f1)
+kilo_line=$(grep -nFx "install $kilo_package" "$mise_history" | cut -d: -f1)
 [[ -n $node_line && -n $kilo_line ]] && (( node_line < kilo_line )) ||
-  fail "an npm-backed agent installs node before it after Remove Preinstalls"
+  fail "an npm-backed agent installs node before it"
 : >"$mise_history"
 dolerite-default-agent --install muse >/dev/null
-grep -qx "install node" "$mise_history" && fail "an agent that isn't npm-backed installs no node after Remove Preinstalls"
-rm -f "$agent_file" "$test_home/.config/mise/miserc.toml"
+! grep -qx "install node" "$mise_history" || fail "an agent that isn't npm-backed installs no node"
+rm -f "$agent_file"
 
-# With Dolerite's system config, installing is enough; the user config stays alone.
 : >"$mise_history"
 : >"$stub_log"
 dolerite-default-agent --install muse >"$test_tmp/muse-install-output"
 grep -Fx "install $muse_package" "$mise_history" >/dev/null || fail "visible Muse installation uses the registry shorthand"
-grep -q '^use ' "$mise_history" && fail "Muse selection leaves the user config alone when the system config declares it"
+! grep -q '^use ' "$mise_history" || fail "Muse selection leaves the user config alone"
 [[ ! -s $stub_log ]] || fail "Muse selection recreates its preinstalled wrapper"
 [[ ! -s $muse_login_log ]] || fail "Muse selection runs a separate login flow"
 [[ $(dolerite-default-agent) == "muse" ]] || fail "visible Muse installation changes the selection"
@@ -612,21 +559,15 @@ pass "Muse installs visibly through mise and opens directly"
 
 saved_agent=$(<"$agent_file")
 for agent in qwen dsh mcode kiro-cli freebuff kilo devin amp commandcode; do
-  tool_var="${agent//-/_}_tool"
   package_var="${agent//-/_}_package"
-  declared_tool=${!tool_var:-${!package_var}}
+  declared_tool=${!package_var}
   : >"$mise_history"
   dolerite-default-agent --install "$agent" >/dev/null
-  # npm-backed agents bring node along, which a fresh machine doesn't have yet.
-  case "$agent" in
-  kiro-cli | devin) expected_install="install $declared_tool" ;;
-  *) expected_install="install node $declared_tool" ;;
-  esac
-  grep -Fx "$expected_install" "$mise_history" >/dev/null || fail "visible $agent installation installs Dolerite's declaration (expected: $expected_install)"
+  grep -Fx "install $declared_tool" "$mise_history" >/dev/null || fail "visible $agent installation installs Dolerite's declaration"
   : >"$mise_history"
   DOLERITE_TEST_AGENT_INSTALLED=true dolerite-default-agent "$agent" >/dev/null
   grep -Fx "where $declared_tool" "$mise_history" >/dev/null || fail "$agent selection looks for Dolerite's declaration"
-  grep -q '^use ' "$mise_history" && fail "$agent selection leaves the user config alone when the system config declares it"
+  ! grep -q '^use ' "$mise_history" || fail "$agent selection leaves the user config alone"
   [[ $(dolerite-default-agent) == "$agent" ]] || fail "visible $agent installation changes the selection"
 done
 printf '%s\n' "$saved_agent" >"$agent_file"

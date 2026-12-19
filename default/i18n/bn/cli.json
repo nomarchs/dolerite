@@ -124,8 +124,6 @@
   "drive.passwordThatOpens": "এনক্রিপশন পাসওয়ার্ড যা এখন %1 খোলে (পরিবর্তন হয়ে থাকলে নতুনটি)",
   "drive.select": "ড্রাইভ বেছে নিন",
   "files.selectFile": "ফাইল বেছে নিন",
-  "firstRun.agentBody": "আপনার পছন্দের এজেন্টকে Dolerite-তে সাহায্য করতে দিন।",
-  "firstRun.agentTitle": "ডিফল্ট এজেন্ট সেট করুন",
   "firstRun.fingerprintBody": "আঙুলের ছাপ দিয়ে sudo ও আনলক চালু করুন।",
   "firstRun.fingerprintTitle": "ফিঙ্গারপ্রিন্ট রিডার সেটআপ করুন",
   "firstRun.gitBody": "কোড কমিটের জন্য পরিচয়।",

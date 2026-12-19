@@ -123,8 +123,6 @@
   "drive.passwordThatOpens": "Kata laluan penyulitan yang membuka %1 sekarang (yang baharu jika perubahan berjaya)",
   "drive.select": "Pilih pemacu",
   "files.selectFile": "Pilih fail",
-  "firstRun.agentBody": "Biar ejen kegemaran anda membantu anda dengan Dolerite.",
-  "firstRun.agentTitle": "Tetapkan ejen lalai anda",
   "firstRun.fingerprintBody": "Dayakan sudo dan membuka kunci dengan cap jari anda.",
   "firstRun.fingerprintTitle": "Sediakan Pembaca Cap Jari",
   "firstRun.gitBody": "Pengenalan untuk komit kod.",

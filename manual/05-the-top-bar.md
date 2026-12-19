@@ -8,7 +8,7 @@ It's also the one piece of the desktop that's always on screen, so it's worth kn
 
 The bar has three sections. On the left sits the Dolerite logo (the menu launcher) and the workspace indicators. In the center you get the status indicators, the clock, Elsewhen (a world clock), the weather, and a Dolerite update badge. On the right: the system tray, the keyboard layout (when more than one is configured), agents, bluetooth, network, audio, display, and power.
 
-A few of those only show up when they have something to say. The keyboard layout appears only if you've configured more than one layout. The update badge appears only when there's a Dolerite update waiting. And the agents icon appears the first time Dolerite finds AI coding usage on the machine (see [AI](17-ai.md)).
+A few of those only show up when they have something to say. The keyboard layout appears only if you've configured more than one layout. The update badge appears only when there's a Dolerite update waiting. And the agents icon appears once you've picked a default agent (see [AI](17-ai.md)).
 
 ## Clicking around
 

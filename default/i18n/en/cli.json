@@ -124,8 +124,6 @@
   "drive.passwordThatOpens": "Encryption password that opens %1 now (the new one if the change went through)",
   "drive.select": "Select drive",
   "files.selectFile": "Select file",
-  "firstRun.agentBody": "Let your favorite agent help with Dolerite.",
-  "firstRun.agentTitle": "Set your default agent",
   "firstRun.fingerprintBody": "Enable sudo and unlocking with your fingerprint.",
   "firstRun.fingerprintTitle": "Setup Fingerprint Reader",
   "firstRun.gitBody": "Identification for code commits.",

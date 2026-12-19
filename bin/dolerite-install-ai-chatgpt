@@ -8,6 +8,9 @@ set -e
 echo "Installing ChatGPT..."
 dolerite-pkg-aur-add chatgpt-desktop
 
+# Codex in the app reads the same skills as the CLI.
+dolerite-agent-enable --user-install codex
+
 echo "Opening ChatGPT..."
 setsid uwsm-app -- /usr/bin/chatgpt >/dev/null 2>&1 &
 

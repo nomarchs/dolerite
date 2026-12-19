@@ -124,8 +124,6 @@
   "drive.passwordThatOpens": "දැන් %1 අරින සංකේතන මුරපදය (වෙනස සිදු වී නම් නව එක)",
   "drive.select": "ඩ්‍රයිව් එක තෝරන්න",
   "files.selectFile": "ගොනුව තෝරන්න",
-  "firstRun.agentBody": "ඔබේ ප්‍රියතම agent ට Dolerite සමඟ උදව් කිරීමට ඉඩ දෙන්න.",
-  "firstRun.agentTitle": "පෙරනිමි agent එක සකසන්න",
   "firstRun.fingerprintBody": "ඔබේ ඇඟිලි සලකුණින් sudo සහ අගුළු ඇරීම සක්‍රීය කරන්න.",
   "firstRun.fingerprintTitle": "ඇඟිලි සලකුණු කියවනය සකසන්න",
   "firstRun.gitBody": "කේත commits සඳහා අනන්‍යතාව.",

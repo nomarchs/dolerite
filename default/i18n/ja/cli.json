@@ -123,8 +123,6 @@
   "drive.passwordThatOpens": "現在 %1 を開く暗号化パスワード（変更が反映された場合は新しいもの）",
   "drive.select": "ドライブを選択",
   "files.selectFile": "ファイルを選択",
-  "firstRun.agentBody": "お気に入りのエージェントにDoleriteを手伝ってもらいましょう。",
-  "firstRun.agentTitle": "デフォルトのエージェントを設定",
   "firstRun.fingerprintBody": "指紋でsudoとロック解除を有効にします。",
   "firstRun.fingerprintTitle": "指紋リーダーを設定",
   "firstRun.gitBody": "コードのコミットに使う識別情報です。",

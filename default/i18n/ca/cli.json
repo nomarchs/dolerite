@@ -125,8 +125,6 @@
   "drive.passwordThatOpens": "Contrasenya de xifratge que obre %1 ara (la nova si el canvi s'ha aplicat)",
   "drive.select": "Selecciona la unitat",
   "files.selectFile": "Selecciona el fitxer",
-  "firstRun.agentBody": "Deixa que el teu agent preferit t'ajudi amb Dolerite.",
-  "firstRun.agentTitle": "Defineix l'agent per defecte",
   "firstRun.fingerprintBody": "Activa sudo i el desbloqueig amb l'empremta digital.",
   "firstRun.fingerprintTitle": "Configura el lector d'empremtes digitals",
   "firstRun.gitBody": "Identitat per als commits de codi.",

@@ -125,8 +125,6 @@
   "drive.passwordThatOpens": "Parola de criptare care deschide %1 acum (cea nouă, dacă modificarea a reușit)",
   "drive.select": "Selectează unitatea",
   "files.selectFile": "Selectează fișierul",
-  "firstRun.agentBody": "Lasă agentul tău preferat să te ajute cu Dolerite.",
-  "firstRun.agentTitle": "Setează agentul implicit",
   "firstRun.fingerprintBody": "Activează sudo și deblocarea cu amprenta.",
   "firstRun.fingerprintTitle": "Configurează cititorul de amprente",
   "firstRun.gitBody": "Identificare pentru commituri de cod.",

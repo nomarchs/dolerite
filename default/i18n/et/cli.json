@@ -124,8 +124,6 @@
   "drive.passwordThatOpens": "Krüptimisparool, mis avab nüüd %1 (uus, kui muudatus õnnestus)",
   "drive.select": "Vali ketas",
   "files.selectFile": "Vali fail",
-  "firstRun.agentBody": "Lase lemmikagendil Dolerite kasutamisel aidata.",
-  "firstRun.agentTitle": "Määra vaikeagent",
   "firstRun.fingerprintBody": "Luba sudo ja avamine sõrmejäljega.",
   "firstRun.fingerprintTitle": "Seadista sõrmejäljelugeja",
   "firstRun.gitBody": "Identiteet koodikinnistuste jaoks.",

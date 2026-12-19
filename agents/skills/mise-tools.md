@@ -1,6 +1,6 @@
 # mise-managed tools
 
-Read this before adding or changing a mise-managed tool. Default tools belong in `etc/mise/conf.d/dolerite-tools.toml`, which the settings package installs; `install/user/mise.sh` creates their native mise shims during user setup.
+Read this before adding or changing a mise-managed tool. Default tools belong in `etc/mise/conf.d/dolerite-tools.toml`, which the settings package installs; `install/user/mise.sh` creates their native mise shims during user setup. Coding agents are not default tools: each has a declaration in `default/mise/agents/`, which `dolerite-agent-enable` links into `~/.config/mise/conf.d/` for a user who picks that agent.
 
 ## Leave the user's config alone
 
@@ -12,12 +12,12 @@ Use a registry shorthand and set `lazy = true` so the first command invocation i
 
 ```toml
 [tools]
-codex = { version = "latest", lazy = true, minimum_release_age = "0s" }
+gh = { version = "latest", lazy = true, minimum_release_age = "0s" }
 ```
 
 Lazy defaults need mise 2026.10.11 or newer. Older releases install every lazy tool nobody has run yet. Before 2026.10.11, a bare `mise upgrade`, which `dolerite update` and `mup` run, does it. In 2026.10.7 and 2026.10.8, the `auto_update` check a shell prompt starts did it too.
 
-Agent CLIs also set `auto_update = "4h"`, so mise upgrades them before they run (at most once every four hours) instead of leaving them on whatever version was installed first. Leave it off for tools that mise itself calls, such as `gh`, which is mise's GitHub credential helper.
+Agent declarations use the same form in their own file, and also set `auto_update = "4h"`, so mise upgrades them before they run (at most once every four hours) instead of leaving them on whatever version was installed first. Leave it off for tools that mise itself calls, such as `gh`, which is mise's GitHub credential helper.
 
 ```toml
 [tools]

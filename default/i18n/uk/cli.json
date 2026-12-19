@@ -126,8 +126,6 @@
   "drive.passwordThatOpens": "Пароль шифрування, що зараз відкриває %1 (новий, якщо зміну застосовано)",
   "drive.select": "Виберіть диск",
   "files.selectFile": "Виберіть файл",
-  "firstRun.agentBody": "Нехай ваш улюблений агент допомагає з Dolerite.",
-  "firstRun.agentTitle": "Встановіть агента за замовчуванням",
   "firstRun.fingerprintBody": "Увімкніть sudo та розблокування за відбитком пальця.",
   "firstRun.fingerprintTitle": "Налаштуйте сканер відбитків пальців",
   "firstRun.gitBody": "Ідентифікаційні дані для комітів коду.",

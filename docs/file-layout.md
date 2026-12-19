@@ -227,7 +227,7 @@ Single source of truth for `DOLERITE_PATH` and dev-link-aware `PATH`. It:
 - Prepends `$DOLERITE_PATH/bin` to `PATH` **only when** `DOLERITE_PATH` is
   not `/usr/share/dolerite`. On a production install the binaries are
   already on `PATH` as `/usr/bin/dolerite-*` via the `dolerite` package.
-- Prepends mise's `command-wrappers/bin` so subscription account dispatch runs before inherited tool binaries, then appends `~/.local/share/mise/shims` and `~/.local/bin` so login shells and the uwsm session find mise-managed tools. The existing mise tool shims also dispatch these wrappers for SSH commands that run no shell setup; the PAM path needs no additional entry. `etc/mise/conf.d/dolerite-agent-accounts.toml` declares the Claude, Codex, and Grok wrappers; `mise reshim` builds them during user setup and migration. Each invocation resolves the selected account through `dolerite-agent-account-exec`, while an explicit provider home takes precedence. Credentials and running sessions remain in their original account homes.
+- Prepends mise's `command-wrappers/bin` so subscription account dispatch runs before inherited tool binaries, then appends `~/.local/share/mise/shims` and `~/.local/bin` so login shells and the uwsm session find mise-managed tools. The existing mise tool shims also dispatch these wrappers for SSH commands that run no shell setup; the PAM path needs no additional entry. `default/mise/agent-accounts/` declares the Claude, Codex, and Grok wrappers; `dolerite-agent-enable` links one and has `mise reshim` build it when that agent is picked. Each invocation resolves the selected account through `dolerite-agent-account-exec`, while an explicit provider home takes precedence. Credentials and running sessions remain in their original account homes.
 
 Sourced by every entry point that needs the env set:
 
@@ -261,7 +261,8 @@ Runs once per user. It does **not** copy `~/.config/**`, `~/.bashrc`,
 `flags.lua`, or the nautilus extensions — `/etc/skel` already seeded those.
 It only does the things `/etc/skel` can't:
 
-- Skill symlinks into `~/.agents/skills/<name>`, `~/.claude/skills/<name>`, `~/.codex/skills/<name>`, `~/.pi/agent/skills/<name>`, `~/.gemini/config/skills/<name>` (Antigravity), `~/.hermes/skills/<name>`, and each existing `~/.hermes/profiles/*/skills/<name>` → `$DOLERITE_PATH/default/agents/skills/<name>`, looping over every skill directory there (currently `dolerite` and `diagnose-crash`) so new skills need no edit. Symlinks (not copies) so `dolerite dev link` against a dev checkout repoints them correctly. Hermes profile dirs are only linked when they already exist — provision does not create Hermes profiles.
+- `dolerite-agent-enable --refresh`, which repoints the links of agents already in use at the current `$DOLERITE_PATH`, so `dolerite dev link` against a dev checkout works. A new user has none: `dolerite-agent-enable <agent>` runs when an agent is picked or an account added. It links the agent's mise declaration from `default/mise/agents/` (and, for Claude, Codex and Grok, the account wrapper from `default/mise/agent-accounts/`) into `~/.config/mise/conf.d/`, and every skill in `default/agents/skills/` into `~/.agents/skills` and the agent's own directory: `~/.claude/skills`, `~/.codex/skills`, `~/.pi/agent/skills`, `~/.gemini/config/skills` (Antigravity), or `~/.hermes/skills` and each existing `~/.hermes/profiles/*/skills`.
+- Creates `~/.config/dolerite/defaults`, which the shell watches for a default agent.
 - `xdg-user-dirs-update` (Templates/Public/Desktop folded back into `$HOME`)
   and `~/.config/gtk-3.0/bookmarks` (needs `$HOME` expansion).
 - Hyprland's package-owned default input reads `XKBLAYOUT` / `XKBVARIANT`
@@ -343,7 +344,7 @@ and/or a working user systemd instance:
   first login and opens the cheatsheet when clicked. The caller runs
   `dolerite-notification-wait` once before this and the Wi-Fi step, so both
   toasts land on a live notification server.
-- `install/user/first-run/wifi.sh` — Wi-Fi toast, then (waiting detached on `nm-online` for the first connection, however long that takes) the default-agent and fingerprint invitations (`setup-agent.hook`, `setup-fingerprint.hook`) and the update toast. Each invitation is sent only once.
+- `install/user/first-run/wifi.sh` — Wi-Fi toast, then (waiting detached on `nm-online` for the first connection, however long that takes) the input method and fingerprint invitations (`setup-input-method.hook`, `setup-fingerprint.hook`) and the update toast. Each invitation is sent only once.
 
 The entire sequence has one idempotency marker:
 `~/.local/state/dolerite/done/first-run-user`, managed by `dolerite-done`.

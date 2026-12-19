@@ -125,8 +125,6 @@
   "drive.passwordThatOpens": "Šifravimo slaptažodis, kuris dabar atrakina %1 (naujasis, jei keitimas pavyko)",
   "drive.select": "Pasirinkite diską",
   "files.selectFile": "Pasirinkite failą",
-  "firstRun.agentBody": "Leiskite mėgstamam agentui padėti su Dolerite.",
-  "firstRun.agentTitle": "Nustatyti numatytąjį agentą",
   "firstRun.fingerprintBody": "Įjunkite sudo ir atrakinimą piršto atspaudu.",
   "firstRun.fingerprintTitle": "Nustatyti pirštų atspaudų skaitytuvą",
   "firstRun.gitBody": "Tapatybė kodo įrašams.",

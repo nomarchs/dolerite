@@ -125,8 +125,6 @@
   "drive.passwordThatOpens": "Password di crittografia che ora sblocca %1 (quella nuova se la modifica è riuscita)",
   "drive.select": "Seleziona unità",
   "files.selectFile": "Seleziona file",
-  "firstRun.agentBody": "Lascia che il tuo agente preferito ti aiuti con Dolerite.",
-  "firstRun.agentTitle": "Imposta l'agente predefinito",
   "firstRun.fingerprintBody": "Abilita sudo e lo sblocco con l'impronta digitale.",
   "firstRun.fingerprintTitle": "Configura il lettore di impronte",
   "firstRun.gitBody": "Identificazione per i commit del codice.",

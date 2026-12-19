@@ -124,8 +124,6 @@
   "drive.passwordThatOpens": "Versleutelingswachtwoord dat %1 nu opent (het nieuwe als de wijziging is doorgevoerd)",
   "drive.select": "Selecteer schijf",
   "files.selectFile": "Selecteer bestand",
-  "firstRun.agentBody": "Laat je favoriete agent helpen met Dolerite.",
-  "firstRun.agentTitle": "Stel je standaardagent in",
   "firstRun.fingerprintBody": "Schakel sudo en ontgrendeling met je vingerafdruk in.",
   "firstRun.fingerprintTitle": "Vingerafdruklezer instellen",
   "firstRun.gitBody": "Identificatie voor codecommits.",

@@ -870,6 +870,8 @@ Panel {
     keyColumn = 0
     Qt.callLater(function() { if (picking) pointAt("choice", 0) })
   }
+  // Summoned by name, the panel still opens to pick a first agent.
+  visible: usage.active || opened
   implicitWidth: button.implicitWidth
   implicitHeight: button.implicitHeight
 

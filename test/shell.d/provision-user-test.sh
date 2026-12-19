@@ -8,7 +8,7 @@ test_tmp=$(mktemp -d)
 trap 'rm -rf "$test_tmp"' EXIT
 
 mock_bin="$test_tmp/bin"
-mkdir -p "$mock_bin" "$test_tmp/home" "$test_tmp/home/.hermes/profiles/james"
+mkdir -p "$mock_bin" "$test_tmp/home"
 
 for command in xdg-user-dirs-update xdg-settings xdg-mime; do
   printf '#!/bin/bash\nprintf "%%s %%s\\n" "${0##*/}" "$*" >>"$TEST_COMMAND_LOG"\n' >"$mock_bin/$command"
@@ -27,21 +27,11 @@ HOME="$test_tmp/home" PATH="$mock_bin:$ROOT/bin:$PATH" DOLERITE_PATH="$ROOT" \
   DOLERITE_INSTALL="$test_tmp/install" bash "$ROOT/bin/dolerite-provision-user" >/dev/null ||
   fail "dolerite-provision-user finishes"
 
-for skill in dolerite diagnose-crash; do
-  link="$test_tmp/home/.gemini/config/skills/$skill"
-  [[ -L $link && $(readlink "$link") == "$ROOT/default/agents/skills/$skill" ]] ||
-    fail "dolerite-provision-user provisions the $skill skill for Antigravity"
-
-  link="$test_tmp/home/.hermes/skills/$skill"
-  [[ -L $link && $(readlink "$link") == "$ROOT/default/agents/skills/$skill" ]] ||
-    fail "dolerite-provision-user provisions the $skill skill for Hermes"
-
-  link="$test_tmp/home/.hermes/profiles/james/skills/$skill"
-  [[ -L $link && $(readlink "$link") == "$ROOT/default/agents/skills/$skill" ]] ||
-    fail "dolerite-provision-user provisions the $skill skill for a Hermes profile"
+for dir in .agents .claude .codex .pi .gemini .hermes .config/mise; do
+  [[ ! -e $test_tmp/home/$dir ]] || fail "provisioning creates no folder for an agent nobody picked" "$dir"
 done
-
-pass "dolerite-provision-user provisions Antigravity and Hermes skills"
+[[ -d $test_tmp/home/.config/dolerite/defaults ]] || fail "provisioning creates the folder the shell watches for a default agent"
+pass "provisioning sets up no coding agent"
 
 for dir in DOWNLOAD:Downloads PICTURES:Pictures VIDEOS:Videos DOCUMENTS:Documents MUSIC:Music; do
   grep -qxF "xdg-user-dirs-update --set ${dir%%:*} $test_tmp/home/${dir#*:}" "$TEST_COMMAND_LOG" ||

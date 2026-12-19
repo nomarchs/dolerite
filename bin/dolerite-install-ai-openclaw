@@ -7,6 +7,7 @@ set -e
 
 # The same self-updating install the default agent gets.
 dolerite-install-openclaw-cli --now
+dolerite-agent-enable openclaw
 
 # The desktop app is OpenClaw's Control UI: a web app served by its own
 # gateway. The launcher entry goes through dolerite-launch-openclaw, which

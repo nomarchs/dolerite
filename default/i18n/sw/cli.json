@@ -124,8 +124,6 @@
   "drive.passwordThatOpens": "Nenosiri la usimbaji fiche linalofungua %1 sasa (jipya kama mabadiliko yalifanikiwa)",
   "drive.select": "Chagua kiendeshi",
   "files.selectFile": "Chagua faili",
-  "firstRun.agentBody": "Acha wakala wako unayempenda akusaidie na Dolerite.",
-  "firstRun.agentTitle": "Weka wakala wako chaguo-msingi",
   "firstRun.fingerprintBody": "Washa sudo na kufungua kwa alama ya kidole chako.",
   "firstRun.fingerprintTitle": "Sanidi Kisoma Alama ya Kidole",
   "firstRun.gitBody": "Utambulisho wa commit za msimbo.",

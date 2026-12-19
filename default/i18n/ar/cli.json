@@ -128,8 +128,6 @@
   "drive.passwordThatOpens": "كلمة مرور التشفير التي تفتح %1 الآن (الجديدة إذا نجح التغيير)",
   "drive.select": "اختر القرص",
   "files.selectFile": "اختر ملفًا",
-  "firstRun.agentBody": "دع وكيلك المفضل يساعدك في Dolerite.",
-  "firstRun.agentTitle": "تعيين الوكيل الافتراضي",
   "firstRun.fingerprintBody": "فعّل sudo وإلغاء القفل ببصمتك.",
   "firstRun.fingerprintTitle": "إعداد قارئ البصمة",
   "firstRun.gitBody": "بيانات التعريف الخاصة بإيداعات الكود.",

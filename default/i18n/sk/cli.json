@@ -125,8 +125,6 @@
   "drive.passwordThatOpens": "Šifrovacie heslo, ktoré teraz odomyká %1 (nové, ak zmena prebehla)",
   "drive.select": "Vyberte disk",
   "files.selectFile": "Vyberte súbor",
-  "firstRun.agentBody": "Váš obľúbený agent vám pomôže s Dolerite.",
-  "firstRun.agentTitle": "Nastavte si predvoleného agenta",
   "firstRun.fingerprintBody": "Povoľte sudo a odomykanie odtlačkom prsta.",
   "firstRun.fingerprintTitle": "Nastavenie čítačky odtlačkov prstov",
   "firstRun.gitBody": "Identifikácia pre commity kódu.",

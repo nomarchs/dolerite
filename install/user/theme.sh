@@ -10,7 +10,6 @@ if [[ ! -s $HOME/.local/state/dolerite/current/theme.name ]]; then
     dolerite-theme-set "Tokyo Night"
   fi
 fi
-dolerite-theme-set-pi --activate
 dolerite-theme-set-fcitx5 --activate
 
 mkdir -p ~/.config/btop/themes

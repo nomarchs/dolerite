@@ -124,8 +124,6 @@
   "drive.passwordThatOpens": "தற்போது %1 ஐத் திறக்கும் குறியாக்க கடவுச்சொல் (மாற்றம் நடந்திருந்தால் புதியது)",
   "drive.select": "இயக்ககத்தைத் தேர்ந்தெடுக்கவும்",
   "files.selectFile": "கோப்பைத் தேர்ந்தெடுக்கவும்",
-  "firstRun.agentBody": "உங்களுக்குப் பிடித்த ஏஜென்ட் Dolerite இல் உதவட்டும்.",
-  "firstRun.agentTitle": "இயல்புநிலை ஏஜென்ட்டை அமைக்கவும்",
   "firstRun.fingerprintBody": "உங்கள் கைரேகை மூலம் sudo மற்றும் திறப்பை இயக்கவும்.",
   "firstRun.fingerprintTitle": "கைரேகை ரீடர் அமைப்பு",
   "firstRun.gitBody": "குறியீடு கமிட்களுக்கான அடையாளத் தகவல்.",

@@ -124,8 +124,6 @@
   "drive.passwordThatOpens": "वह एन्क्रिप्शन पासवर्ड जो अब %1 को खोलता है (बदलाव सफल रहा हो तो नया वाला)",
   "drive.select": "ड्राइव चुनें",
   "files.selectFile": "फ़ाइल चुनें",
-  "firstRun.agentBody": "अपने पसंदीदा एजेंट से Dolerite में मदद लें।",
-  "firstRun.agentTitle": "अपना डिफ़ॉल्ट एजेंट सेट करें",
   "firstRun.fingerprintBody": "अपने फ़िंगरप्रिंट से sudo और अनलॉक सक्षम करें।",
   "firstRun.fingerprintTitle": "फ़िंगरप्रिंट रीडर सेटअप करें",
   "firstRun.gitBody": "कोड कमिट के लिए पहचान।",

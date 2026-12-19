@@ -124,8 +124,6 @@
   "drive.passwordThatOpens": "Krypteringsadgangskoden, der åbner %1 nu (den nye, hvis ændringen gik igennem)",
   "drive.select": "Vælg drev",
   "files.selectFile": "Vælg fil",
-  "firstRun.agentBody": "Lad din foretrukne agent hjælpe med Dolerite.",
-  "firstRun.agentTitle": "Angiv din standardagent",
   "firstRun.fingerprintBody": "Aktivér sudo og oplåsning med dit fingeraftryk.",
   "firstRun.fingerprintTitle": "Opsæt fingeraftrykslæser",
   "firstRun.gitBody": "Identifikation til kodecommits.",

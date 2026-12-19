@@ -123,8 +123,6 @@
   "drive.passwordThatOpens": "Kata sandi enkripsi yang membuka %1 sekarang (yang baru jika perubahan berhasil)",
   "drive.select": "Pilih drive",
   "files.selectFile": "Pilih file",
-  "firstRun.agentBody": "Biarkan agen favorit Anda membantu dengan Dolerite.",
-  "firstRun.agentTitle": "Atur agen default",
   "firstRun.fingerprintBody": "Aktifkan sudo dan buka kunci dengan sidik jari Anda.",
   "firstRun.fingerprintTitle": "Atur Pembaca Sidik Jari",
   "firstRun.gitBody": "Identitas untuk commit kode.",

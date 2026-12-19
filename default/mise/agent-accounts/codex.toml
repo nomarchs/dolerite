@@ -1,0 +1,5 @@
+# Resolve the active subscription at execution time, including in subprocesses.
+# User and project mise config can override this.
+[wrappers.codex]
+command = "dolerite-agent-account-exec"
+args = ["codex"]

@@ -348,9 +348,6 @@
   "trigger.share.receive": {
     "label": "Gauti"
   },
-  "trigger.tests.network-speedtest": {
-    "label": "Tinklo greičio testas"
-  },
   "trigger.tests.disk-speedtest": {
     "label": "Disko greičio testas"
   },

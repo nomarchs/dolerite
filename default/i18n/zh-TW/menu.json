@@ -348,9 +348,6 @@
   "trigger.share.receive": {
     "label": "接收"
   },
-  "trigger.tests.network-speedtest": {
-    "label": "網路測速"
-  },
   "trigger.tests.disk-speedtest": {
     "label": "磁碟測速"
   },

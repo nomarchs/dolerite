@@ -348,9 +348,6 @@
   "trigger.share.receive": {
     "label": "Prejmi"
   },
-  "trigger.tests.network-speedtest": {
-    "label": "Hitrost omrežja"
-  },
   "trigger.tests.disk-speedtest": {
     "label": "Hitrost diska"
   },

@@ -348,9 +348,6 @@
   "trigger.share.receive": {
     "label": "Taka á móti"
   },
-  "trigger.tests.network-speedtest": {
-    "label": "Nethraðapróf"
-  },
   "trigger.tests.disk-speedtest": {
     "label": "Diskahraðapróf"
   },

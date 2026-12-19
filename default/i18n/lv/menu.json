@@ -348,9 +348,6 @@
   "trigger.share.receive": {
     "label": "Saņemt"
   },
-  "trigger.tests.network-speedtest": {
-    "label": "Tīkla ātruma tests"
-  },
   "trigger.tests.disk-speedtest": {
     "label": "Diska ātruma tests"
   },

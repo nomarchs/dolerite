@@ -348,9 +348,6 @@
   "trigger.share.receive": {
     "label": "Vastaanota"
   },
-  "trigger.tests.network-speedtest": {
-    "label": "Verkon nopeustesti"
-  },
   "trigger.tests.disk-speedtest": {
     "label": "Levyn nopeustesti"
   },

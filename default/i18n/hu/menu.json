@@ -348,9 +348,6 @@
   "trigger.share.receive": {
     "label": "Fogadás"
   },
-  "trigger.tests.network-speedtest": {
-    "label": "Hálózati sebességteszt"
-  },
   "trigger.tests.disk-speedtest": {
     "label": "Lemez sebességteszt"
   },

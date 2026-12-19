@@ -30,9 +30,9 @@ This will display Sunday 10:55 AM.
 
 Run _Update > Timezone_ in the Dolerite menu and pick from the list. If the timezone is right but the clock itself has drifted, _Update > Time_ restarts the time synchronization for you.
 
-### How do I change my DNS, share my Wi-Fi, or check my connection speed?
+### How do I change my DNS or share my Wi-Fi?
 
-Those all live in [networking](35-networking.md).
+Both live in [networking](35-networking.md).
 
 ### How do I check how fast my disk is?
 

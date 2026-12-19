@@ -383,7 +383,7 @@ ShellRoot {
       "dolerite.audio": ["dolerite.osd"],
       "dolerite.media": ["dolerite.osd"],
       "dolerite.monitor": ["dolerite.osd"],
-      "dolerite.network": ["dolerite.speedtest", "dolerite.wifiqr"]
+      "dolerite.network": ["dolerite.wifiqr"]
     }
     var targets = allowed[sourceId] || []
     return targets.indexOf(String(requestedId || "")) !== -1

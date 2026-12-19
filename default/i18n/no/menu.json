@@ -348,9 +348,6 @@
   "trigger.share.receive": {
     "label": "Motta"
   },
-  "trigger.tests.network-speedtest": {
-    "label": "Nettverkshastighetstest"
-  },
   "trigger.tests.disk-speedtest": {
     "label": "Diskhastighetstest"
   },

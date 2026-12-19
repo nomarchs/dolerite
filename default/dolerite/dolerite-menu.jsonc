@@ -175,7 +175,6 @@
   "trigger.share.folder": {"icon":"","label":"Folder","when":"dolerite-pkg-present localsend","action":"dolerite-menu-share folder"},
   "trigger.share.receive": {"icon":"󰥦","label":"Receive","when":"dolerite-pkg-present localsend","action":"uwsm-app -- localsend"},
   "trigger.share.install": {"icon":"󰥦","label":"Install LocalSend","when":"! dolerite-pkg-present localsend","action":"dolerite-launch-floating-terminal-with-presentation dolerite-install-service-localsend"},
-  "trigger.tests.network-speedtest": {"icon":"󰓅","label":"Network Speed Test","action":"dolerite-shell shell summon dolerite.speedtest"},
   "trigger.tests.disk-speedtest": {"icon":"󰋊","label":"Disk Speed Test","action":"dolerite-shell shell summon dolerite.disk-speedtest"},
 
   // Setup

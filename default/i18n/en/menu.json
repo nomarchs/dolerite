@@ -441,9 +441,6 @@
   "trigger.share.install": {
     "label": "Install LocalSend"
   },
-  "trigger.tests.network-speedtest": {
-    "label": "Network Speed Test"
-  },
   "trigger.tests.disk-speedtest": {
     "label": "Disk Speed Test"
   },

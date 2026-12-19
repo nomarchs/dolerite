@@ -348,9 +348,6 @@
   "trigger.share.receive": {
     "label": "Tumanggap"
   },
-  "trigger.tests.network-speedtest": {
-    "label": "Test ng Bilis ng Network"
-  },
   "trigger.tests.disk-speedtest": {
     "label": "Test ng Bilis ng Disk"
   },

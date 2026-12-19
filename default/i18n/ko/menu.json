@@ -348,9 +348,6 @@
   "trigger.share.receive": {
     "label": "받기"
   },
-  "trigger.tests.network-speedtest": {
-    "label": "네트워크 속도 테스트"
-  },
   "trigger.tests.disk-speedtest": {
     "label": "디스크 속도 테스트"
   },

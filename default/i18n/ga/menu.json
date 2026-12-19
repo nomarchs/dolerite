@@ -348,9 +348,6 @@
   "trigger.share.receive": {
     "label": "Glac"
   },
-  "trigger.tests.network-speedtest": {
-    "label": "Tástáil luais líonra"
-  },
   "trigger.tests.disk-speedtest": {
     "label": "Tástáil luais diosca"
   },

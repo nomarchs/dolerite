@@ -348,9 +348,6 @@
   "trigger.share.receive": {
     "label": "Primește"
   },
-  "trigger.tests.network-speedtest": {
-    "label": "Test viteză rețea"
-  },
   "trigger.tests.disk-speedtest": {
     "label": "Test viteză disc"
   },

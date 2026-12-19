@@ -348,9 +348,6 @@
   "trigger.share.receive": {
     "label": "Võta vastu"
   },
-  "trigger.tests.network-speedtest": {
-    "label": "Võrgukiiruse test"
-  },
   "trigger.tests.disk-speedtest": {
     "label": "Kettakiiruse test"
   },

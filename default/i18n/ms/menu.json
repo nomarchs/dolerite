@@ -348,9 +348,6 @@
   "trigger.share.receive": {
     "label": "Terima"
   },
-  "trigger.tests.network-speedtest": {
-    "label": "Ujian Kelajuan Rangkaian"
-  },
   "trigger.tests.disk-speedtest": {
     "label": "Ujian Kelajuan Cakera"
   },

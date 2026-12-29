@@ -9,7 +9,7 @@
 #
 # Sourcing this file only defines functions and state; it never draws.
 #
-#   progress_icon_layout <tty> <text-width>  measure the console, build the icon
+#   progress_icon_layout <tty> <text-width> [rock-mask-directory]
 #   progress_icon_static                     clear and draw the trace so far
 #   progress_icon_frame <pm> [status] [tip]  ease toward pm and draw one frame
 #   progress_icon_finish                     ease to the end and draw it solid
@@ -43,6 +43,8 @@ ICON_TEXT_LIMIT=78
 ICON_DISPLAY_PM=0
 ICON_TARGET_PM=0
 declare -a ICON_ORDER=() ICON_TRACE=() ICON_FILL=()
+ICON_MASK_DIR=""
+declare -a ICON_MASK=()
 
 # Read the actual character dimensions instead of assuming an 8 x 16 font.
 # Desktop terminals expose pixels in their window size. A Linux VT leaves those
@@ -194,6 +196,11 @@ progress_icon_cell() {
     (( step > 0 )) && lower=90
     (( step > 0 && step <= drawn )) && lower=32
   fi
+  progress_icon_append_cell "$upper" "$lower"
+}
+
+progress_icon_append_cell() {
+  local upper=$1 lower=$2
   if (( upper == 0 && lower == 0 )); then
     ICON_FRAME+="${PROGRESS_ICON_RESET} "
   elif (( upper == lower )); then
@@ -212,8 +219,46 @@ progress_icon_cell() {
   fi
 }
 
+# The ISO supplies masks from its branding exports: R = stationary rock,
+# V = vein, . = background. Render just the terminal rows the fill crossed.
+progress_icon_render_rock() {
+  local pm=$1 full=$2 height=${#ICON_MASK[@]}
+  local cut=$((height - (pm * height + 500) / 1000))
+  local first last row col y upper lower
+  local -A colors=([R]=37 [V]=34 [.]=0)
+  local -A below=([R]=37 [V]=34 [.]=0)
+  if (( full )); then
+    first=0 last=$((ICON_HEIGHT - 1))
+  elif (( cut < ICON_DRAWN )); then
+    first=$((cut / 2)) last=$(((ICON_DRAWN - 1) / 2))
+  else
+    return 0
+  fi
+  ICON_FRAME=""
+  for ((row=first; row<=last; row++)); do
+    y=$((row * 2))
+    (( y >= cut )) && colors[V]=32
+    (( y + 1 >= cut )) && below[V]=32
+    ICON_FRAME+="${PROGRESS_ICON_CSI}$((ICON_TOP + row));${ICON_LEFT}H"
+    for ((col=0; col<ICON_WIDTH; col++)); do
+      upper=${ICON_MASK[y]:col:1}
+      lower=.
+      if (( y + 1 < height )); then
+        lower=${ICON_MASK[y+1]:col:1}
+      fi
+      progress_icon_append_cell "${colors[$upper]}" "${below[$lower]}"
+    done
+  done
+  printf '%s%s' "$ICON_FRAME" "$PROGRESS_ICON_RESET"
+  ICON_DRAWN=$cut
+}
+
 progress_icon_render() {
   local pm="$1" full="${2:-0}" drawn i pixel row col
+  if [[ -n $ICON_MASK_DIR ]]; then
+    progress_icon_render_rock "$pm" "$full"
+    return
+  fi
   drawn=$((pm * ICON_STEPS / 1000))
   ICON_FRAME=""
   if (( full || pm == 1000 )); then
@@ -265,14 +310,45 @@ progress_icon_truncate() {
 # kept apart from the width the current console leaves, so a console that
 # shrinks and grows back shows the full text again.
 progress_icon_layout() {
-  local rows cols scale=1 top
+  local rows cols top
   ICON_TTY="${1:-/dev/tty}"
   [[ -n ${2:-} ]] && ICON_TEXT_LIMIT=$2
+  if (( $# >= 3 )); then
+    ICON_MASK_DIR=$3
+  fi
   ICON_SIZE="$(progress_icon_term_size)"
   read -r rows cols <<<"$ICON_SIZE"
   [[ $rows =~ ^[0-9]+$ ]] || rows=24
   [[ $cols =~ ^[0-9]+$ ]] || cols=80
   ICON_COLS=$cols
+  if [[ -n $ICON_MASK_DIR ]]; then
+    # Reserve room for the tip and for its trailing newline on the last row.
+    ICON_WIDTH=0 ICON_HEIGHT=0 ICON_MASK=()
+    if (( rows >= 27 && cols >= 60 )); then
+      ICON_WIDTH=60
+    elif (( rows >= 22 && cols >= 45 )); then
+      ICON_WIDTH=45
+    fi
+    if (( ICON_WIDTH )); then
+      mapfile -t ICON_MASK <"$ICON_MASK_DIR/rock-$ICON_WIDTH.mask" || return 1
+      ICON_HEIGHT=$(( (${#ICON_MASK[@]} + 1) / 2 ))
+    fi
+    ICON_DRAWN=${#ICON_MASK[@]}
+  else
+    progress_icon_trace_layout "$rows" "$cols"
+  fi
+  top=$(( (rows - ICON_HEIGHT - 5) / 2 ))
+  (( top < 0 )) && top=0
+  ICON_TOP=$((top + 1))
+  ICON_LEFT=$(( (cols - ICON_WIDTH) / 2 + 1 ))
+  (( ICON_LEFT < 1 )) && ICON_LEFT=1
+  ICON_TEXT_WIDTH=$((cols > 2 ? cols - 2 : 1))
+  (( ICON_TEXT_WIDTH > ICON_TEXT_LIMIT )) && ICON_TEXT_WIDTH=$ICON_TEXT_LIMIT
+  return 0
+}
+
+progress_icon_trace_layout() {
+  local rows=$1 cols=$2 scale=1
   read -r CELL_WIDTH CELL_HEIGHT < <(progress_icon_cell_size "$ICON_TTY" 2>/dev/null || printf '8 16\n')
   (( rows >= 34 && cols >= 49 )) && scale=2
   (( rows >= 50 && cols >= 64 )) && scale=3
@@ -282,14 +358,6 @@ progress_icon_layout() {
     progress_icon_column "$scale"
   done
   progress_icon_build "$scale"
-  top=$(( (rows - ICON_HEIGHT - 5) / 2 ))
-  (( top < 0 )) && top=0
-  ICON_TOP=$((top + 1))
-  ICON_LEFT=$(( (cols - ICON_WIDTH) / 2 + 1 ))
-  (( ICON_LEFT < 1 )) && ICON_LEFT=1
-  ICON_TEXT_WIDTH=$((cols - 2))
-  (( ICON_TEXT_WIDTH > ICON_TEXT_LIMIT )) && ICON_TEXT_WIDTH=$ICON_TEXT_LIMIT
-  return 0
 }
 
 progress_icon_static() {

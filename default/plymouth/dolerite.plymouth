@@ -6,6 +6,6 @@ ModuleName=script
 [script]
 ImageDir=/usr/share/plymouth/themes/dolerite
 ScriptFile=/usr/share/plymouth/themes/dolerite/dolerite.script
-ConsoleLogBackgroundColor=0x1a1b26
+ConsoleLogBackgroundColor=0x242628
 MonospaceFont=Cantarell 11
 Font=Cantarell 11

@@ -156,7 +156,7 @@ dolerite_persist_input_selection() {
 dolerite_prompt_username() {
   local status
   while true; do
-    username=$(gum input --placeholder "$(dolerite_form_text setupForm.usernamePlaceholder)" --prompt.foreground="#845DF9" --prompt "$(dolerite_form_text setupForm.usernamePrompt)") && status=0 || status=$?
+    username=$(gum input --placeholder "$(dolerite_form_text setupForm.usernamePlaceholder)" --prompt.foreground="${GUM_INPUT_PROMPT_FOREGROUND:-#845DF9}" --prompt "$(dolerite_form_text setupForm.usernamePrompt)") && status=0 || status=$?
     ((status == 0)) || return $status
 
     if [[ "$username" =~ $DOLERITE_USERNAME_PATTERN ]]; then
@@ -176,9 +176,9 @@ dolerite_prompt_username() {
 dolerite_prompt_password() {
   local status
   while true; do
-    password=$(gum input --placeholder "$(dolerite_form_text setupForm.passwordPlaceholder)" --prompt.foreground="#845DF9" --password --prompt "$(dolerite_form_text setupForm.passwordPrompt)") && status=0 || status=$?
+    password=$(gum input --placeholder "$(dolerite_form_text setupForm.passwordPlaceholder)" --prompt.foreground="${GUM_INPUT_PROMPT_FOREGROUND:-#845DF9}" --password --prompt "$(dolerite_form_text setupForm.passwordPrompt)") && status=0 || status=$?
     ((status == 0)) || return $status
-    password_confirmation=$(gum input --placeholder "$(dolerite_form_text setupForm.confirmPlaceholder)" --prompt.foreground="#845DF9" --password --prompt "$(dolerite_form_text setupForm.confirmPrompt)") && status=0 || status=$?
+    password_confirmation=$(gum input --placeholder "$(dolerite_form_text setupForm.confirmPlaceholder)" --prompt.foreground="${GUM_INPUT_PROMPT_FOREGROUND:-#845DF9}" --password --prompt "$(dolerite_form_text setupForm.confirmPrompt)") && status=0 || status=$?
     ((status == 0)) || return $status
 
     if [[ -n "$password" && "$password" == "$password_confirmation" ]]; then
@@ -196,16 +196,16 @@ dolerite_prompt_password() {
 # only Esc/Ctrl+C end the prompt early.
 dolerite_prompt_identity() {
   local status
-  full_name=$(gum input --placeholder "Used for git authentication (hit return to skip)" --prompt.foreground="#845DF9" --prompt "Full name> ") && status=0 || status=$?
+  full_name=$(gum input --placeholder "Used for git authentication (hit return to skip)" --prompt.foreground="${GUM_INPUT_PROMPT_FOREGROUND:-#845DF9}" --prompt "Full name> ") && status=0 || status=$?
   ((status == 0)) || return $status
-  email_address=$(gum input --placeholder "Used for git authentication (hit return to skip)" --prompt.foreground="#845DF9" --prompt "Email address> ") && status=0 || status=$?
+  email_address=$(gum input --placeholder "Used for git authentication (hit return to skip)" --prompt.foreground="${GUM_INPUT_PROMPT_FOREGROUND:-#845DF9}" --prompt "Email address> ") && status=0 || status=$?
   return $status
 }
 
 dolerite_prompt_hostname() {
   local status
   while true; do
-    hostname=$(gum input --placeholder "$(dolerite_form_text setupForm.hostnamePlaceholder)" --prompt.foreground="#845DF9" --prompt "$(dolerite_form_text setupForm.hostnamePrompt)") && status=0 || status=$?
+    hostname=$(gum input --placeholder "$(dolerite_form_text setupForm.hostnamePlaceholder)" --prompt.foreground="${GUM_INPUT_PROMPT_FOREGROUND:-#845DF9}" --prompt "$(dolerite_form_text setupForm.hostnamePrompt)") && status=0 || status=$?
     ((status == 0)) || return $status
 
     if [[ -z $hostname ]]; then

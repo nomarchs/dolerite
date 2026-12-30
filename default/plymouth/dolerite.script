@@ -1,7 +1,7 @@
 # Dolerite Plymouth Theme Script
 
-Window.SetBackgroundTopColor(0.101, 0.105, 0.149);
-Window.SetBackgroundBottomColor(0.101, 0.105, 0.149);
+Window.SetBackgroundTopColor(0.141177, 0.149020, 0.156863);
+Window.SetBackgroundBottomColor(0.141177, 0.149020, 0.156863);
 
 logo.image = Image("logo.png");
 logo.sprite = Sprite(logo.image);
